@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
-  "updatedOn": "2026-11-07",
-  "title": "Multidex — An offline Pokédex for Android and the web",
-  "description": "Multidex is an unofficial Pokédex for Android and the web. Browse species, moves, types and abilities, keep opened entries offline, and unlock extras with optional Multidex Plus.",
+  "updatedOn": "2026-11-23",
+  "title": "Multidex — An offline reference app for Android and the web",
+  "description": "Multidex is an unofficial, fan-made reference app for Android and the web. Browse species, moves, types and abilities, keep opened entries offline, and unlock extras with optional Multidex Plus.",
   "playUrl": "https://play.google.com/store/apps/details?id=io.github.kunal26das.multidex",
   "webUrl": "https://kunal26das.github.io/multidex/",
   "hero": {
-    "title": "Your Pokédex, ready offline.",
-    "description": "Species, moves, types and abilities from PokéAPI, in a fast Material You Pokédex. Every entry you open stays on your device.",
+    "title": "Your reference, ready offline.",
+    "description": "Species, moves, types and abilities in a fast Material You reference app. Every entry you open stays on your device.",
     "note": "Free to browse, with no account needed. Multidex Plus is optional."
   },
   "tools": [
     {
-      "title": "Species and Pokémon",
+      "title": "Species and forms",
       "description": "Browse every species and form with stats, abilities, evolutions and flavor text."
     },
     {
@@ -25,11 +25,11 @@
     },
     {
       "title": "Names in your language",
-      "description": "Pokémon names and descriptions in the languages PokéAPI provides."
+      "description": "Names and descriptions in the languages the source data provides."
     },
     {
       "title": "Phone, tablet and web",
-      "description": "Adaptive layouts for phones, tablets and the browser, with colors drawn from each Pokémon's artwork."
+      "description": "Adaptive layouts for phones, tablets and the browser, with colors drawn from each entry's artwork."
     },
     {
       "title": "Accounts when you want them",
@@ -37,20 +37,19 @@
     }
   ],
   "freeFeatures": [
-    "Species, Pokémon, moves, types and abilities",
+    "Species, forms, moves, types and abilities",
     "Offline entries after the first open",
     "Names and descriptions in multiple languages",
     "Optional sign-in and account switching"
   ],
   "plusFeatures": [
-    "Shiny artwork, with an encounter rate you control",
-    "Trading cards and Pokémon cries",
+    "Cries on every species page",
     "Visual themes, search placement and more"
   ],
   "faqs": [
     {
-      "question": "Is Multidex an official Pokémon app?",
-      "answer": "No. Multidex is a fan-made app and isn't affiliated with or endorsed by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Its data comes from PokéAPI."
+      "question": "Is Multidex an official app?",
+      "answer": "No. Multidex is an independent, fan-made app and isn't affiliated with, endorsed, sponsored or approved by Nintendo, Creatures, GAME FREAK or The Pokémon Company. Its data comes from PokéAPI."
     },
     {
       "question": "Do I need an account?",

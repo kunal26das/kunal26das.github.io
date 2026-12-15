@@ -1,0 +1,61 @@
+schema: spec-driven
+
+context: |
+  kunal26das.github.io is Kunal Das's portfolio for hiring managers, plus app product pages and the
+  policy pages Google Play links to. Follow CLAUDE.md and README.md for commands, build boundaries
+  and content rules; use tools/openspec (pinned CLI) for validation, never global configuration.
+  Portfolio pages are React in TypeScript, pre-rendered to static HTML and readable without
+  JavaScript. Games, 2048, Involute, the résumé shell and the Bounty, Multidex and Touché pages are
+  static files that share the same design system and theme contract.
+  Web code follows Clean Architecture with MVVM and SOLID: domain, application (use cases and
+  ports), adapters (content repositories, browser services, presenters) and presentation (view
+  models and views). Dependencies point inward, views hold no logic, view models own state and
+  commands, and the composition roots are the only places that choose implementations. Keep one
+  named type per file and put behaviour in named owners rather than free functions.
+  README.md ("Web source architecture") has the layer table and names the composition roots
+  (ServerComposition, BrowserComposition, StaticPagesComposition). npm run check --prefix web
+  type-checks the web source (and its inner layers without the DOM library) and runs its unit
+  tests, the architecture conformance test (web/test/architecture) and the résumé provenance test
+  (web/test/content); scripts/build.py runs it before rendering. npm run smoke --prefix web drives
+  the built dist/ in headless Chrome; CI runs it after the site check.
+  Every homepage figure comes from projects/resume/src/resume.html in the résumé's default view
+  (Wish hidden); keep qualifiers with their figures.
+  App privacy, terms, subscription, support and account-deletion URLs are registered with Google
+  Play: never move them, and never change approved notice text while restyling.
+  The owner rejected plain, calm, warm-neutral palettes that look like Claude's interface, and
+  dislikes brown; visual work must stay bold and distinctive. The design system is Bento: flat,
+  saturated tiles on a cool canvas (#eef0f8 light, #0b0e2a dark), Bricolage Grotesque, Figtree and
+  JetBrains Mono. Each colour has one meaning:
+  - employer families: Licious cobalt, Alle violet, Koo emerald, Powerplay pink;
+  - a solid fill marks Kunal's own work;
+  - sky marks libraries, experiments and articles; navy marks dark tiles, code and the footer;
+  - lime marks only the primary action;
+  - app colours stay on their own pages.
+  No published stylesheet, script or inline style may use brown, amber, orange, tan or cream (the
+  résumé document and DOOM are exempt). scripts/check.py enforces that, a −0.025em letter-spacing
+  floor and the font preloads.
+  Existing user authorization carries forward. A written proposal does not add approval gates;
+  ask only when a material decision (such as the visual direction) is unresolved.
+
+rules:
+  proposal:
+    - State the visitor or maintainer problem, observable success criteria, scope and non-goals.
+    - Separate verified current behaviour from proposed behaviour.
+  specs:
+    - Describe observable outcomes with WHEN/THEN scenarios, covering no-JavaScript, mobile and both themes where relevant.
+    - Link the check, test or script that verifies each requirement.
+  design:
+    - Name the layer of every new type and the port it depends on; justify any dependency that does not point inward.
+    - For visual changes, record rendered checks at desktop and mobile widths, in light and dark, and with reduced motion.
+  tasks:
+    - Give every task an observable verification (build, site check, test suite, screenshot or audit) and leave unverified work unchecked.
+
+operations:
+  apply:
+    guidance:
+      - Run npm run check --prefix web, python3 scripts/build.py, python3 scripts/check.py --check-js, npm run smoke --prefix web, the résumé self-tests and the Involute, 2048 and game-collection suites (the commands in .github/workflows/deploy.yml) before marking verification complete.
+      - Inspect rendered pages for visual changes instead of relying on structural checks alone.
+  archive:
+    guidance:
+      - Reconcile every task with evidence and validate with npm run --prefix tools/openspec validate before archiving.
+      - Keep visual work active until the owner has seen the rendered result.

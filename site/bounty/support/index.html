@@ -21,11 +21,15 @@
     <meta name="twitter:description" content="Contact support, protect local records and request account help.">
     <meta name="twitter:image" content="https://kunal26das.github.io/bounty/bounty-icon-512.png?v=f0dea35f1e37">
     <meta name="twitter:image:alt" content="Bounty’s six-segment citrus app icon">
-    <meta name="theme-color" content="#1B1916">
+    <meta name="theme-color" content="#eef0f8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0e2a" media="(prefers-color-scheme: dark)">
     <link rel="icon" type="image/svg+xml" sizes="any" href="/bounty/bounty-icon.svg?v=f0dea35f1e37">
     <link rel="apple-touch-icon" sizes="180x180" href="/bounty/bounty-icon-180.png?v=f0dea35f1e37">
-    <link rel="stylesheet" href="/blog/blog.css">
-    <link rel="stylesheet" href="/bounty/bounty.css">
+    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/product.css">
     <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -44,28 +48,28 @@
     ]
 }
     </script>
-    <script src="/blog/blog.js" defer></script>
+    <script src="/assets/site.js" defer></script>
 </head>
-<body class="bounty-page">
+<body class="product-page product-bounty">
 <a class="skip-link" href="#main">Skip to Bounty content</a>
 <div class="reading-progress" aria-hidden="true" data-reading-progress></div>
-<header class="site-header">
+<header class="site-header product-header">
     <div class="shell header-inner">
-        <a class="brand" href="/" aria-label="Kunal Das — home"><span class="brand-mark" aria-hidden="true">KD</span><span class="brand-name">Kunal Das</span></a>
-        <nav class="header-nav" aria-label="Main navigation"><a href="/">Portfolio</a><a href="/bounty/">Bounty</a></nav>
-        <button class="theme-toggle" type="button" hidden data-theme-toggle aria-label="Switch color theme">Theme</button>
+        <a class="brand product-brand" href="/bounty/"><img src="/bounty/bounty-icon.svg?v=f0dea35f1e37" width="40" height="40" alt=""><span class="brand-name">Bounty</span></a>
+        <nav class="header-nav product-nav" aria-label="Bounty navigation"><a href="/bounty/support/" aria-current="page">Support</a><a href="/bounty/privacy/">Privacy</a><a class="product-owner" href="/">Kunal Das</a></nav>
+        <button class="theme-toggle" type="button" hidden data-theme-toggle>Dark</button>
     </div>
 </header>
 <main id="main" class="shell article-page">
-    <header class="article-header">
-        <a class="back-link" href="/bounty/">← Bounty information</a>
-        <p class="eyebrow bounty-eyebrow"><a class="bounty-app-brand" href="/bounty/"><img src="/bounty/bounty-icon.svg?v=f0dea35f1e37" width="32" height="32" alt=""><span>Bounty</span></a><span aria-hidden="true">·</span><span>Bounty notice</span></p>
-        <h1 class="article-title" id="document-title">Support<span class="bounty-title-dot">.</span></h1>
+    <header class="article-header tone-product">
+        <a class="back-link" href="/bounty/">Bounty information</a>
+        <p class="eyebrow">Bounty notice</p>
+        <h1 class="article-title" id="document-title">Support</h1>
         <p class="article-subtitle">Contact support, protect local records and request account help.</p>
-        <div class="article-meta"><span>Content reviewed 29 October 2026</span><span>io.github.kunal26das.bounty</span></div>
+        <div class="article-meta"><span>Content reviewed 29 October 2026</span><span>io.<wbr>github.<wbr>kunal26das.<wbr>bounty</span></div>
     </header>
 
-    <nav class="bounty-document-nav" aria-label="Bounty documents"><a href="/bounty/privacy/">Privacy policy</a>
+    <nav class="product-document-nav" aria-label="Bounty documents"><a href="/bounty/privacy/">Privacy policy</a>
                 <a href="/bounty/terms/">Terms of use</a>
                 <a href="/bounty/subscriptions/">Subscription information</a>
                 <a href="/bounty/support/" aria-current="page">Support</a>
@@ -93,11 +97,14 @@
             <h2 id="section-3">Subscriptions and account deletion</h2>
             <p>Use Restore purchases while signed in to the intended Bounty identity, or Manage subscriptions for Google Play renewal controls. A purchase reference can help investigate access, but never send card details or a store password.</p>
             <p>For account or associated-data removal, choose Request account deletion in Your corner or use Account and data deletion. Support accepts manual requests and independently verifies ownership before changes. Automatic Cloud cleanup is unavailable; actual results and retained data are confirmed separately. Cancelling a subscription and deleting an account are separate actions.</p>
-            <div class="bounty-contact"><a class="bounty-contact-link" href="mailto:kunal26das@gmail.com?subject=Bounty%20support">Prepare a support email <span aria-hidden="true">↗</span></a><p>Opens your email app. Review the message before sending; no request is submitted by this page. Sending a message does not confirm deletion or cancel a subscription.</p></div>
-            <div class="article-end"><a href="/bounty/">← All Bounty information</a><a href="/bounty/support/">Get help ↗</a></div>
+            <div class="product-contact"><a class="button" href="mailto:kunal26das@gmail.com?subject=Bounty%20support">Prepare a support email</a><p>Opens your email app. Review the message before sending; no request is submitted by this page. Sending a message does not confirm deletion or cancel a subscription.</p></div>
+            <div class="article-end"><a href="/bounty/">All Bounty information</a><a href="/bounty/support/">Get help</a></div>
         </article>
     </div>
 </main>
-<footer class="site-footer shell"><span>© 2026 Kunal Das</span><nav aria-label="Footer navigation"><a href="/bounty/">Bounty</a><a href="/bounty/support/">App support</a><a href="/privacy/">Website privacy</a><a href="mailto:kunal26das@gmail.com">Contact</a></nav></footer>
+<footer class="site-footer shell product-footer">
+    <p>Bounty is published on Google Play by Kudos Labs and operated by Kunal Das.</p>
+    <nav aria-label="Bounty policies and support"><a href="/bounty/privacy/">Privacy policy</a><a href="/bounty/terms/">Terms of use</a><a href="/bounty/subscriptions/">Subscription information</a><a href="/bounty/support/" aria-current="page">Support</a><a href="/bounty/delete-account/">Account and data deletion</a><a href="/privacy/">Website privacy</a><a href="mailto:kunal26das@gmail.com">Contact</a></nav>
+</footer>
 </body>
 </html>

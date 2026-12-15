@@ -58,9 +58,16 @@
   var siteTheme = "dark", inertRegions = [];
   var printTask = null;
 
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+
+  /* The website's shared preference: an explicit choice, otherwise the system setting. */
   function readSiteTheme() {
-    try { return localStorage.getItem("theme") === "light" ? "light" : "dark"; }
+    var stored;
+    try { stored = localStorage.getItem("theme"); }
     catch (e) { return siteTheme; }
+    return stored === "light" || stored === "dark" ? stored : systemTheme();
   }
 
   function persistTheme(theme) {
@@ -80,8 +87,8 @@
       button.textContent = next;
       button.setAttribute("aria-label", "Switch to " + next.toLowerCase() + " theme");
     }
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#1B1916" : "#F3F0E9");
+    var metas = document.querySelectorAll('meta[name="theme-color"]');
+    for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", dark ? "#0b0e2a" : "#eef0f8");
   }
 
   function defaults() {
@@ -264,19 +271,22 @@
     for (i = 0; i < list.length; i++) {
       list[i].innerHTML = window.atob(list[i].getAttribute("data-real"));
       list[i].removeAttribute("data-real");
-      list[i].removeAttribute("tabindex");
-      list[i].removeAttribute("role");
-      list[i].removeAttribute("aria-label");
     }
   }
 
+  // A masked detail stays an item of the contact list; the masked text inside it becomes a button
+  // that reveals the details. The button's name starts with the text it shows, then says what
+  // pressing it does, so speech and voice control match what is on screen.
   function contactControls(root) {
     var list = root.querySelectorAll(".contact li[data-real]");
     for (var i = 0; i < list.length; i++) {
-      list[i].setAttribute("tabindex", "0");
-      list[i].setAttribute("role", "button");
-      list[i].setAttribute("aria-label", list[i].textContent.indexOf("@") >= 0 ?
-        "Show email address" : "Show phone number");
+      var shown = list[i].textContent, button = document.createElement("button");
+      button.type = "button";
+      button.textContent = shown;
+      button.setAttribute("aria-label", shown + ", " +
+        (shown.indexOf("@") >= 0 ? "show email address" : "show phone number"));
+      list[i].textContent = "";
+      list[i].appendChild(button);
     }
   }
 
@@ -729,12 +739,45 @@
     return !window.matchMedia("(min-width:1180px)").matches;
   }
 
+  // Closes the small-screen menu and reports whether it was open. Escape asks for focus back on
+  // the Menu button, wherever focus had gone.
   function closeMenu(restoreFocus) {
     var menu = document.querySelector("details.resume-menu");
-    if (!menu || !menu.open) return;
-    var inside = menu.contains(document.activeElement);
+    if (!menu || !menu.open) return false;
     menu.open = false;
-    if (restoreFocus && inside) menu.querySelector("summary").focus();
+    if (restoreFocus) menu.querySelector("summary").focus();
+    return true;
+  }
+
+  // As on the site's other pages, the open menu's sheet dims the page, and the first press or
+  // click outside it only closes it: nothing under the veil is followed or activated. A press is
+  // stopped while it travels down to its target, and so are its release, a long press's context
+  // menu and the click that follows. Focus leaving the menu closes it too, so Tab never reaches
+  // controls under the veil.
+  function bindMenu(menu) {
+    var spent = false;
+    function onScreen() { return menu.open && menu.getClientRects().length > 0; }
+    function stop(e) { e.preventDefault(); e.stopPropagation(); }
+    document.addEventListener("pointerdown", function (e) {
+      spent = false;
+      if (!e.isPrimary || e.button !== 0 || !onScreen() || menu.contains(e.target)) return;
+      spent = true;
+      stop(e);
+      closeMenu(false);
+    }, true);
+    document.addEventListener("pointerup", function (e) { if (spent) stop(e); }, true);
+    document.addEventListener("contextmenu", function (e) { if (spent) stop(e); }, true);
+    document.addEventListener("click", function (e) {
+      if (spent) { spent = false; stop(e); return; }
+      // A click from a pointer counts at least one; one from the keyboard counts none.
+      if (e.detail > 0 && onScreen() && !menu.contains(e.target)) { stop(e); closeMenu(false); }
+    }, true);
+    menu.addEventListener("focusout", function (e) {
+      if (menu.open && e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener("toggle", function () {
+      if (menu.open) setPanel(false);
+    });
   }
 
   function copyLink(btn) {
@@ -891,7 +934,7 @@
     var open = document.documentElement.getAttribute("data-panel") === "open";
     if (e.key === "Escape") {
       if (open) { e.preventDefault(); setPanel(false); }
-      else closeMenu(true);
+      else if (closeMenu(true)) e.preventDefault();
       return;
     }
     if (e.key !== "Tab" || !open || !overlaid()) return;
@@ -949,13 +992,19 @@
     window.addEventListener("resize", function () { syncPanelAccessibility(); onScroll(); });
     window.addEventListener("storage", function (e) {
       if (e.key !== "theme" && e.key !== null) return;
-      siteTheme = e.key === "theme" ? (e.newValue === "light" ? "light" : "dark") : readSiteTheme();
+      siteTheme = e.key === "theme" && (e.newValue === "light" || e.newValue === "dark") ? e.newValue : readSiteTheme();
       syncTheme();
     });
+    if (window.matchMedia) {
+      var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+      var followSystem = function () {
+        var next = readSiteTheme();
+        if (next !== siteTheme) { siteTheme = next; syncTheme(); }
+      };
+      if (systemDark.addEventListener) systemDark.addEventListener("change", followSystem);
+    }
     var menu = document.querySelector("details.resume-menu");
-    if (menu) menu.addEventListener("toggle", function () {
-      if (menu.open) setPanel(false);
-    });
+    if (menu) bindMenu(menu);
     window.addEventListener("beforeprint", preparePrint);
     window.addEventListener("afterprint", function () {
       if (cfg.contact !== "show") render();

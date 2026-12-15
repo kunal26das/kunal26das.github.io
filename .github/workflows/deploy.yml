@@ -23,6 +23,29 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            tools/openspec/package-lock.json
+
+      - name: Install the web dependencies
+        run: npm ci --prefix web --ignore-scripts --no-audit --no-fund
+
+      - name: Install the pinned OpenSpec CLI
+        run: npm ci --prefix tools/openspec --ignore-scripts --no-audit --no-fund
+
+      - name: Validate OpenSpec specs and changes
+        env:
+          OPENSPEC_TELEMETRY: "0"
+          DO_NOT_TRACK: "1"
+        run: npm run --prefix tools/openspec validate
+
+      - name: Type-check and test the web source (unit, architecture and résumé provenance tests)
+        run: npm run check --prefix web
+
       - name: Verify résumé filtering and exports
         working-directory: projects/resume
         run: |
@@ -38,11 +61,14 @@ jobs:
       - name: Verify game collection rules and solvers
         run: node --test projects/games/tests/*.test.cjs
 
-      - name: Build static site
+      - name: Build static site (checks and renders the web source)
         run: python3 scripts/build.py
 
       - name: Validate links, assets, metadata, and JavaScript
         run: python3 scripts/check.py --check-js
+
+      - name: Exercise the built pages in headless Chrome (hydration, islands, theme, menu and reading tools)
+        run: npm run smoke --prefix web
 
       - name: Upload Pages artifact
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')

@@ -59,11 +59,9 @@ function render() {
     if (square === start) label += ', starting square';
     if (position >= 0) label += kind === 'knight' ? `, visit ${position + 1}${hasPiece ? ', knight here' : ''}` : `, ${names[kind]} ${position + 1}`;
     cell.setAttribute('aria-label', label);
+    // Rank numbers sit in a static overlay (index.html), outside the squares, so each square's
+    // visible text matches its accessible name.
     cell.replaceChildren();
-    if (square % 8 === 0) {
-      const rank = document.createElement('span'); rank.className = 'rank';
-      rank.textContent = 8 - Math.floor(square / 8); rank.setAttribute('aria-hidden', 'true'); cell.append(rank);
-    }
     if (hasPiece || position >= 0) {
       const symbol = document.createElement('span'); symbol.setAttribute('aria-hidden', 'true');
       symbol.className = hasPiece ? 'piece' : 'step-number';

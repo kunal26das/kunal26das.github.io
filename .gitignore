@@ -16,3 +16,10 @@ build/
 
 # Local config
 local.properties
+
+# React build (web/)
+web/node_modules/
+web/dist/
+
+# Pinned OpenSpec CLI (tools/openspec/)
+tools/openspec/node_modules/

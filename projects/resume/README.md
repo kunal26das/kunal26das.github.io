@@ -13,8 +13,9 @@ plain text, Markdown or JSON — is built in your browser at the moment you ask 
 are inlined, so the document renders identically offline, from `file://`, or
 behind any host, with nothing to break when a CDN changes.
 
-The screen view shares the portfolio's Lora headings, warm palette, navigation and theme
-preference. Its shell and screen styles are separate from the resume itself: saved files
+The screen view shares the portfolio's header, navigation, palette and theme preference; its
+shell takes the portfolio's Bricolage Grotesque and Figtree from `/assets/fonts/`, while the
+document keeps the Archivo it embeds. Its shell and screen styles are separate from the resume itself: saved files
 and print retain the original document layouts without the website navigation or controls.
 
 ## The page filters itself
@@ -67,7 +68,9 @@ page you land on shows four companies. `?hide=none` brings all five back, and so
 chip. Hiding a company hides it in your copy of the page, not in the page as served: the
 markup is still there. If it needs to be gone, save the file rather than sending the link.
 
-With JavaScript off, the page is the full resume. The engine only ever removes.
+With JavaScript off, the page is the full resume except the companies that start hidden: a rule
+in the site styles keeps any role marked `data-off` (and everything tagged with its company) out
+of the page until the engine runs, on screen and in print. The engine only ever removes.
 
 ## The file is made at the moment you ask for it
 
@@ -136,8 +139,7 @@ python3 src/selftest.py  # 42 checks, including blank-PDF rejection and backup r
 node src/formats-selftest.js
 ```
 
-The screen build reads the shared Lora font from `site/assets/fonts/lora-semibold.ttf` in the
-portfolio repository. It needs no dependencies beyond Python 3, and a local Chrome or Chromium — without one the build prints
+The build needs no dependencies beyond Python 3, and a local Chrome or Chromium — without one the build prints
 `SKIPPED` and still succeeds. Composing the page takes well under a second; the rest of that
 time is ten headless Chrome runs — nine PDFs, and one that drives the download generators over
 five different views.
@@ -162,7 +164,8 @@ regenerate the resume. Commit changes normally, preserving the repository's hist
 A push to `master` runs the shared GitHub Pages workflow and publishes the resume together
 with the portfolio. There is no separate resume repository, Pages deployment or force-push step.
 
-The generated page embeds its fonts and scripts; that single file is the resume website.
+The generated page embeds the document's fonts and its scripts; that single file is the resume
+website. Only its shell's fonts come from the portfolio's `/assets/fonts/`.
 
 ## How the versions stay honest
 
@@ -201,15 +204,16 @@ the content that the filtering engine processes. Print hides the website shell, 
 downloads use only the original `style[data-doc]` and selected layout. Neither the website
 chrome nor its font enters exported documents.
 
-Amber is reserved for measured quantities and nothing else, which is what makes the numbers
+The signal colour (amber in the printed document, cobalt in the website palette on screen)
+is reserved for measured quantities and nothing else, which is what makes the numbers
 scannable at a glance; ordinary emphasis is bold. The `plain` layout has no colour at all,
 which keeps the reservation by having nothing to reserve. A layout file may not touch `:root`
 and the build refuses one that does: a layout restyles the document, never the controls
 around it.
 
-The website uses [Lora](https://github.com/cyrealtype/Lora-Cyrillic) for its display type, embedded
-from the portfolio's shared font asset; its SIL OFL licence is in `site/assets/fonts/OFL-Lora.txt`.
-The document and exports retain [Archivo](https://github.com/Omnibus-Type/Archivo) for display,
+The website shell (header, tools, panel and footer) loads the portfolio's Bricolage Grotesque
+and Figtree from `/assets/fonts/`, as every other page does, so nothing extra is inlined; offline
+it falls back to system fonts. On screen the document keeps its own Archivo. The document and exports retain [Archivo](https://github.com/Omnibus-Type/Archivo) for display,
 [IBM Plex Sans](https://github.com/IBM/plex) for body and IBM Plex Mono for labels and data —
 147 KB of woff2, inlined. Both are SIL OFL 1.1 and the licences ship in `src/fonts/`. The
 `plain` layout uses system fonts instead, and the ATS-plain PDF is rendered from it.

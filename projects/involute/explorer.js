@@ -24,6 +24,20 @@
     attr(element, attributes);
     return element;
   }
+  // The sliders draw their filled part from --fill, the value's share of the slider's range.
+  const ranges = [radiusRange, unwindInput, intervalInput];
+  function syncRanges() {
+    for (const range of ranges) range.style.setProperty('--fill', `${(range.value - range.min) / (range.max - range.min) * 100}%`);
+  }
+  // The diagram's labels divide their size by the drawing's scale, so they stay readable however
+  // small the drawing gets.
+  const graph = $('graph');
+  function scaleLabels() {
+    const width = graph.getBoundingClientRect().width;
+    if (width) graph.style.setProperty('--graph-scale', (width / 700).toFixed(4));
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(scaleLabels).observe(graph);
+  scaleLabels();
   function path(points) { return points.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x).toFixed(3)},${sy(p.y).toFixed(3)}`).join(' '); }
   function setPoint(element, point) { attr(element, { cx: sx(point.x), cy: sy(point.y) }); }
   function line(element, start, end) { attr(element, { x1: sx(start.x), y1: sy(start.y), x2: sx(end.x), y2: sy(end.y) }); }
@@ -61,10 +75,12 @@
     $('stat-distance').textContent = m.distance.toFixed(2);
     $('stat-polar').textContent = `${m.polar.toFixed(2)}°`;
     $('stat-arc').textContent = m.arc.toFixed(2);
+    syncRanges();
     $('graph-description').textContent = `Circle radius ${state.radius}. Unwound angle ${state.unwind} degrees. Point P is ${m.distance.toFixed(2)} units from the centre, at polar angle ${m.polar.toFixed(2)} degrees. The tangent string has length ${m.arc.toFixed(2)} units.`;
   }
   function renderSamples() {
     rows = G.samples(state.radius, state.interval);
+    syncRanges();
     $('delta-value').textContent = `${state.interval}°`;
     intervalInput.setAttribute('aria-valuetext', `${state.interval} degrees of polar angle`);
     $('table-note').textContent = `Distances from the centre for radius ${state.radius}, sampled every ${state.interval}° of polar angle.`;
@@ -83,8 +99,11 @@
     // Do not move the page or the table when the user changes a slider.
     $('export-status').textContent = '';
   }
+  // The icon is drawn in CSS from data-icon: the font subsets have no arrows or play symbols.
   function updatePlayButton() {
-    $('play').textContent = reducedMotion.matches ? 'Step forward 15° →' : frame === null ? '▷ Animate the string' : 'Ⅱ Pause animation';
+    const mode = reducedMotion.matches ? 'step' : frame === null ? 'play' : 'pause';
+    $('play').dataset.icon = mode;
+    $('play').textContent = { step: 'Step forward 15°', play: 'Animate the string', pause: 'Pause animation' }[mode];
   }
   function stop() {
     if (frame !== null) cancelAnimationFrame(frame);

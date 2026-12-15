@@ -37,11 +37,13 @@ Involute is part of the [portfolio repository](../../README.md). Its root
 on pushes to `master`; there is no separate Involute deployment. The public address remains
 `https://kunal26das.github.io/involute/`.
 
-The root build publishes only `index.html`, `explorer.html`, `styles.css`, `theme.js`,
-`geometry.js`, `explorer.js`, `og-image.jpg`, `robots.txt`, `sitemap.xml` and `assets/`.
+The root build publishes only `index.html`, `explorer.html`, `styles.css`, `geometry.js`,
+`explorer.js`, `og-image.jpg`, `robots.txt` and `sitemap.xml`. The page uses the portfolio's
+shared design system (`/assets/site.css` and `/assets/site.js`) for its type, colours, header,
+footer and theme; `styles.css` only lays out the explorer.
 Original Python, CAD and packaged binary artifacts remain in this source directory and Git
 history, alongside the tests and license. They are not included in the published site.
 
 `main.py` remains the original command-line calculator. Its historical 22/7 approximation and averaged angle bins differ from the exact-angle calculations now used on the website.
 
-Typography: Lora, distributed under the SIL Open Font License; see `assets/OFL-Lora.txt`.
+Typography: Bricolage Grotesque, Figtree and JetBrains Mono from the portfolio, under the SIL Open Font License; see `site/assets/fonts/` in the repository root.

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "isDraft": false,
-  "reviewedOn": "7 November 2026",
+  "reviewedOn": "23 November 2026",
   "supportEmail": "kunal26das@gmail.com",
   "appName": "Multidex",
-  "storeTitle": "Multidex – Pokédex & Dex Guide",
+  "storeTitle": "Multidex",
   "appId": "io.github.kunal26das.multidex",
   "developerName": "Kudos Labs",
   "operatorName": "Kunal Das",
@@ -18,14 +18,14 @@
         {
           "heading": "Multidex and your choices",
           "paragraphs": [
-            "Multidex – Pokédex & Dex Guide (Multidex) is an unofficial Pokédex for Android, also available as a web app at kunal26das.github.io/multidex. It is published on Google Play by Kudos Labs and operated by Kunal Das (we). This policy explains what Multidex collects, why, who processes it and how long it is kept.",
+            "Multidex is an unofficial, fan-made reference app for Android, also available as a web app at kunal26das.github.io/multidex. It is published on Google Play by Kudos Labs and operated by Kunal Das (we). This policy explains what Multidex collects, why, who processes it and how long it is kept.",
             "You can browse Multidex without an account. Signing in, Multidex Plus and support requests are optional, and each section below describes the extra information they involve."
           ]
         },
         {
           "heading": "Audience and children",
           "paragraphs": [
-            "Multidex is made for Pokémon fans of all ages, including children. It shows no ads, does not use the Android advertising ID and does not sell personal information.",
+            "Multidex is made for people of all ages, including children. It shows no ads, does not use the Android advertising ID and does not sell personal information.",
             "Browsing needs no personal information. A child who wants to sign in or subscribe should do so with a parent or guardian: sign-in uses the child's Google account, and purchases go through Google Play, where family purchase approvals and parental controls apply. A parent or guardian can contact us to review or delete information associated with a child's Multidex account."
           ]
         },
@@ -54,9 +54,9 @@
           ]
         },
         {
-          "heading": "Pokédex content and processing on your device",
+          "heading": "Reference content and processing on your device",
           "paragraphs": [
-            "Pokémon data comes from PokéAPI (pokeapi.co), artwork from PokéAPI's sprite repository on GitHub and trading-card information from TCGdex. When Multidex fetches content, those services receive your IP address and the requested address, as with any website you visit. They operate independently under their own policies.",
+            "Reference data comes from PokéAPI (pokeapi.co), artwork from PokéAPI's sprite repository on GitHub and trading-card information from TCGdex. When Multidex fetches content, those services receive your IP address and the requested address, as with any website you visit. They operate independently under their own policies.",
             "Entries you open are stored on your device so they work offline, together with your app settings and feature choices. The web app keeps the same information in your browser's storage and a service-worker cache.",
             "On supported Android devices, Multidex can rewrite descriptions with Google ML Kit's on-device AI. The text is processed on your device and is not sent to us."
           ]
@@ -89,13 +89,13 @@
     {
       "slug": "terms",
       "title": "Terms of use",
-      "summary": "Using Multidex, its Pokédex content and the optional Multidex Plus subscription.",
+      "summary": "Using Multidex, its reference content and the optional Multidex Plus subscription.",
       "sections": [
         {
           "heading": "About Multidex",
           "paragraphs": [
-            "Multidex is an unofficial Pokédex and reference app for Android and the web, published on Google Play by Kudos Labs and operated by Kunal Das. By using Multidex, you agree to these terms.",
-            "Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Multidex is a fan-made app and is not affiliated with, sponsored by or endorsed by them. Pokémon data comes from PokéAPI and card information from TCGdex; Multidex shows it as provided and cannot guarantee that it is complete or current."
+            "Multidex is an unofficial, fan-made reference app for Android and the web, published on Google Play by Kudos Labs and operated by Kunal Das. By using Multidex, you agree to these terms.",
+            "Pokémon and Pokémon character names are trademarks of Nintendo, Creatures Inc., GAME FREAK inc. and The Pokémon Company. Multidex is a fan-made app and is not affiliated with, sponsored by or endorsed by them. Reference data comes from PokéAPI and card information from TCGdex; Multidex shows it as provided and cannot guarantee that it is complete or current."
           ]
         },
         {
@@ -130,8 +130,8 @@
         {
           "heading": "What Multidex Plus includes",
           "paragraphs": [
-            "Multidex Plus unlocks the app's extras: shiny artwork with an encounter rate you control, trading cards and Pokémon cries, and visual themes, search placement and more. The Plus screen in the app lists everything included.",
-            "Browsing, offline entries and the rest of the Pokédex stay free. Monthly and annual plans include the same features."
+            "Multidex Plus unlocks the app's extras: cries, visual themes, search placement and more. The Plus screen in the app lists everything included.",
+            "Browsing, offline entries and everything else in Multidex stay free. Monthly and annual plans include the same features."
           ]
         },
         {
@@ -228,7 +228,7 @@
           "heading": "Subscriptions and data on your device",
           "paragraphs": [
             "Deleting your account doesn't cancel a Google Play subscription. Cancel it in Google Play first.",
-            "Pokédex entries and settings on your device stay until you uninstall the app, clear its storage or clear the site's data in your browser."
+            "Reference entries and settings on your device stay until you uninstall the app, clear its storage or clear the site's data in your browser."
           ]
         }
       ]

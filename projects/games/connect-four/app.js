@@ -35,7 +35,7 @@ const columns = Array.from({ length: COLUMNS }, (_, column) => {
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.column = column;
-  button.innerHTML = `<span aria-hidden="true">↓</span><span class="column-number" aria-hidden="true">${column + 1}</span>`;
+  button.innerHTML = `<span class="column-arrow" aria-hidden="true"></span><span class="column-number" aria-hidden="true">${column + 1}</span>`;
   button.addEventListener('click', () => move(column));
   button.addEventListener('focus', () => { focusColumn = column; updateFocus(); });
   button.addEventListener('keydown', event => {

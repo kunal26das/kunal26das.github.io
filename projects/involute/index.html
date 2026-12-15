@@ -25,7 +25,11 @@
     <meta name="twitter:title" content="Involute Explorer — Kunal Das" />
     <meta name="twitter:description" content="Compute radial distances to points on a circle involute at any angle interval, with a live interactive graph." />
     <meta name="twitter:image" content="https://kunal26das.github.io/involute/og-image.jpg" />
-    <meta name="theme-color" content="#1b1916" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#eef0f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0e2a" media="(prefers-color-scheme: dark)" />
 
     <script type="application/ld+json">
     {
@@ -41,28 +45,33 @@
       "author": { "@type": "Person", "name": "Kunal Das" }
     }
     </script>
+    <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+    <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="stylesheet" href="/assets/site.css">
     <link rel="stylesheet" href="styles.css">
-    <script src="theme.js"></script>
+    <script src="/assets/site.js" defer></script>
     <script src="geometry.js" defer></script>
     <script src="explorer.js" defer></script>
   </head>
-  <body>
+  <body class="involute-page">
     <a class="skip-link" href="#explorer">Skip to explorer</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href="https://kunal26das.github.io/" aria-label="Kunal Das — homepage"><span class="brand-mark">KD</span><span class="brand-name">Kunal Das</span></a>
-        <nav class="header-nav" aria-label="Main navigation"><a href="https://kunal26das.github.io/">Portfolio</a><a href="https://kunal26das.github.io/blog/">Writing</a></nav>
-        <button class="theme-toggle" type="button" data-theme-toggle hidden>Light</button>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">KD</span><span class="brand-name">Kunal Das</span></a>
+        <nav class="header-nav home-nav" aria-label="Main navigation"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/blog/">Writing</a><a href="/#about">About</a><a class="nav-cta" href="/resume/">Résumé</a></nav>
+        <details class="home-menu"><summary>Menu</summary><nav aria-label="Mobile navigation"><a href="/#experience">Experience</a><a href="/#projects">Projects</a><a href="/blog/">Writing</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/resume/">Résumé</a></nav></details>
+        <button class="theme-toggle" type="button" hidden data-theme-toggle>Dark</button>
       </div>
     </header>
     <main class="shell">
-      <section class="intro" aria-labelledby="page-title">
-        <div><p class="eyebrow"><span class="small-rule"></span>A study in motion / Geometry</p><h1 id="page-title">Involute <em>explorer.</em></h1></div>
-        <div class="intro-copy"><p>A circle. A taut string. A curve that reveals itself as you unwind.</p><a href="#how-it-works">See the mathematics <span aria-hidden="true">↘</span></a></div>
+      <section class="intro page-intro tone-sky" aria-labelledby="page-title">
+        <div><h1 id="page-title">Involute Explorer</h1></div>
+        <div class="intro-copy"><p>A circle. A taut string. A curve that reveals itself as you unwind.</p><a href="#how-it-works">See the mathematics</a></div>
       </section>
       <noscript><p class="notice">Enable JavaScript to use the sliders, plot the curve and calculate distances. The mathematics below is available without it.</p></noscript>
       <section id="explorer" class="workspace" aria-label="Interactive involute calculator">
-        <div class="control-rail">
+        <div class="control-rail bento-tile">
           <div class="rail-heading"><h2>Make it yours</h2><button class="quiet-button" id="reset" type="button" disabled>Reset</button></div>
           <div class="field">
             <label for="radius">Circle radius <span class="symbol">r</span></label>
@@ -75,7 +84,7 @@
             <input id="unwind" type="range" min="0" max="360" step="1" value="180" aria-describedby="unwind-hint" disabled>
             <div class="range-limits" aria-hidden="true"><span>0°</span><span>360°</span></div>
             <p class="hint" id="unwind-hint">Turn around the circle to move point P.</p>
-            <button class="play-button" id="play" type="button" disabled><span aria-hidden="true">▷</span> Animate the string</button>
+            <button class="play-button" id="play" type="button" data-icon="play" disabled>Animate the string</button>
           </div>
           <div class="field sampling-field">
             <label for="delta">Sample interval <output id="delta-value" for="delta">15°</output></label>
@@ -85,8 +94,8 @@
           <label class="check-field"><input id="show-samples" type="checkbox" checked disabled> Show sampled points</label>
           <p class="rail-note">Try the arrow keys for small, precise changes.</p>
         </div>
-        <div class="drawing">
-          <div class="drawing-top"><span class="eyebrow">01 / Live geometry</span><span id="scale-note">Fitted to the curve</span></div>
+        <div class="drawing bento-tile">
+          <div class="drawing-top"><span>Live geometry</span><span id="scale-note">Fitted to the curve</span></div>
           <svg id="graph" viewBox="0 0 700 490" role="img" aria-labelledby="graph-title graph-description">
             <title id="graph-title">A circle and its involute</title>
             <desc id="graph-description">The end of a taut string traces the involute as it unwinds from the circle. Use the controls to explore the curve.</desc>
@@ -113,17 +122,16 @@
         </div>
       </section>
       <section class="details-layout" id="how-it-works" aria-label="Understanding the curve and its distances">
-        <div class="explanation">
-          <p class="eyebrow">02 / Behind the curve</p>
-          <h2>One simple motion.<br><em>A beautiful result.</em></h2>
+        <div class="explanation bento-tile">
+          <h2>One simple motion, a beautiful result</h2>
           <p>Imagine a string wrapped around a circle. Keep it taut as you unwrap it. The free end, <strong>P</strong>, traces an involute. The string always leaves the circle at a tangent, <strong>T</strong>.</p>
           <p>The unwound angle <strong>θ</strong> measures how far you have turned around the circle. The polar angle <strong>φ</strong> locates P as seen from the centre, O. They are different angles.</p>
           <div class="formula"><span>Centre distance</span><strong>d = r √(1 + θ²)</strong><small>θ in radians · string length = rθ</small></div>
           <details class="math-details"><summary>Follow the coordinates</summary><div><p>For a base circle of radius r and an unwound angle θ in radians:</p><p class="equations">x = r(cos θ + θ sin θ)<br>y = r(sin θ − θ cos θ)<br>φ = θ − arctan θ</p><p>The table solves the last equation for θ at each polar angle, then calculates the centre distance. Values are rounded only for display. The plot fits the curve to the available space as the radius changes.</p></div></details>
-          <a class="source-link" href="https://github.com/kunal26das/kunal26das.github.io/tree/master/projects/involute">Explore the source <span aria-hidden="true">↗</span></a>
+          <a class="source-link" href="https://github.com/kunal26das/kunal26das.github.io/tree/master/projects/involute">Explore the source</a>
         </div>
-        <div class="results-section">
-          <div class="results-heading"><div><p class="eyebrow">03 / The numbers</p><h2>Along the curve.</h2></div><button class="outline-button" id="download" type="button" disabled>Export CSV <span aria-hidden="true">↓</span></button></div>
+        <div class="results-section bento-tile">
+          <div class="results-heading"><div><h2>Along the curve</h2></div><button class="outline-button" id="download" type="button" disabled>Export CSV</button></div>
           <p class="table-note" id="table-note">Distances from the centre, sampled every 15° of polar angle.</p>
           <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable sampled distances">
             <table><caption class="sr-only">Distance from the circle centre at each sampled polar angle</caption><thead><tr><th scope="col">Polar angle φ</th><th scope="col">Centre distance</th></tr></thead><tbody id="results"></tbody></table>
@@ -133,6 +141,6 @@
         </div>
       </section>
     </main>
-    <footer class="site-footer shell"><a href="https://kunal26das.github.io/">← Back to the portfolio</a><span>A small experiment by Kunal Das.</span><a href="https://github.com/kunal26das/kunal26das.github.io/tree/master/projects/involute">Source on GitHub ↗</a></footer>
+    <footer class="site-footer shell"><p>A small experiment by Kunal Das</p><nav aria-label="Footer"><a href="/">Portfolio</a><a href="/blog/">Writing</a><a href="/games/">Games</a><a href="/privacy/">Privacy</a><a href="https://github.com/kunal26das/kunal26das.github.io/tree/master/projects/involute">Source on GitHub</a></nav></footer>
   </body>
 </html>

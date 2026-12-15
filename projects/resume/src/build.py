@@ -10,9 +10,10 @@ by deleting annotated subtrees and joining what is left, never by writing a
 second copy of any sentence. That is what makes a figure unable to drift between
 versions -- there is only ever one copy of each, in `src/resume.html`.
 
-The page is self-contained: fonts are inlined, so it has no network dependencies
-and works offline or from a file:// URL. Its screen shell follows the portfolio;
-the document styles remain the source for print and standalone downloads.
+The document is self-contained: its fonts are inlined, so it has no network
+dependencies and works offline or from a file:// URL. Its screen shell follows the
+portfolio and takes the portfolio's fonts from /assets/fonts/, falling back to system
+fonts offline; the document styles remain the source for print and standalone downloads.
 
 Usage:  python3 src/build.py
 """
@@ -37,7 +38,6 @@ SRC = pathlib.Path(__file__).resolve().parent
 ROOT = SRC.parent
 FONTS = SRC / "fonts"
 LAYOUT_CSS = SRC / "layout"
-SITE_FONT = ROOT.parent.parent / "site" / "assets" / "fonts" / "lora-semibold.ttf"
 
 SITE_URL = "https://kunal26das.github.io/resume/"
 STEM = "kunal-das-resume"
@@ -45,6 +45,9 @@ PAPER = "A4"
 A4_PT = (595, 842)
 DESC = ("Senior mobile platform engineer working across Android, iOS, React Native "
         "and Kotlin Multiplatform. Six years, five production codebases.")
+# Link previews use the site's social card, as the homepage does.
+SOCIAL_IMAGE = "https://kunal26das.github.io/assets/images/social-card.png"
+SOCIAL_ALT = "Kunal Das, senior mobile platform engineer"
 
 FONT_TOKENS = [("__ARCHIVO__", "archivo.woff2"),
                ("__PLEXSANS__", "plexsans.woff2"),
@@ -446,26 +449,44 @@ def split_title(body):
 FAVICON = ("data:image/svg+xml,"
            "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
            "<text y='.9em' font-size='90'>&#128208;</text></svg>")
-SITE_FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
-                "viewBox='0 0 64 64'%3E%3Crect width='64' height='64' "
-                "fill='%231B1916'/%3E%3Ctext x='32' y='42' text-anchor='middle' "
-                "font-family='Georgia,serif' font-size='29' font-weight='bold' "
-                "fill='%23F3F0E9'%3EKD%3C/text%3E%3C/svg%3E")
+# The site's favicon (site/favicon.svg): the cobalt KD tile, its letters outlined from Bricolage
+# Grotesque at weight 800 and optical size 15, on the 16px grid.
+SITE_FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 "
+                "512 512'%3E%3Crect width='512' height='512' rx='102.4' fill='%232440ff'/%3"
+                "E%3Cpath fill='%23ffffff' d='M64 352V160H110.85V244Q125.09 237.66 137.25 2"
+                "28.1Q149.41 218.54 158.8 207.2Q168.19 195.86 174.54 183.77Q180.88 171.68 1"
+                "83.78 160H237.85Q234.36 173.5 226.41 187.35Q218.46 201.19 207.45 213.83Q19"
+                "6.44 226.47 183.77 236.35Q171.1 246.22 158.16 252.05V256.34Q171.42 256.29 "
+                "181.79 259.23Q192.17 262.16 200.14 268.3Q208.11 274.44 214.02 283.59Q219.9"
+                "2 292.75 224.51 305.41L241.05 352H187.84L177.07 313.72Q173.61 301.01 167.6"
+                "9 293.62Q161.77 286.23 152.24 282.9Q142.71 279.57 127.71 279.57H110.85V352"
+                "ZM288 352V160H357.62Q393.34 160 415.99 171.35Q438.64 182.69 449.24 203.78Q"
+                "459.84 224.87 459.84 254.25Q459.84 276.95 454.33 293.53Q448.82 310.11 439."
+                "52 321.31Q430.22 332.52 418.18 339.35Q406.13 346.18 392.91 349.09Q379.69 3"
+                "52 366.62 352ZM334.85 314.13H365.16Q380.43 314.13 390.58 307.79Q400.74 301"
+                ".45 405.85 288.68Q410.97 275.91 410.97 256.58Q410.97 241.13 407.77 230.08Q"
+                "404.57 219.02 398.19 211.92Q391.8 204.81 382.1 201.34Q372.39 197.87 359.38"
+                " 197.87H334.85Z'/%3E%3C/svg%3E")
 
-LIVE_HEAD = """<meta name="theme-color" content="#1B1916">
+LIVE_HEAD = """<meta name="theme-color" content="#eef0f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0e2a" media="(prefers-color-scheme: dark)">
 <script>
 (function () {
-  var root = document.documentElement, theme = "dark";
-  try { if (localStorage.getItem("theme") === "light") theme = "light"; }
-  catch (e) {}
+  var root = document.documentElement, theme = null;
+  try { theme = localStorage.getItem("theme"); } catch (e) {}
+  if (theme !== "light" && theme !== "dark") {
+    theme = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
   root.setAttribute("data-site-theme", theme);
   var explicit = new URLSearchParams(location.search).get("theme");
   if (/^(light|dark|paper|contrast|slate|terminal)$/.test(explicit || "")) {
     root.setAttribute("data-theme", explicit);
     theme = /^(dark|slate|terminal)$/.test(explicit) ? "dark" : "light";
   }
-  document.querySelector('meta[name="theme-color"]').setAttribute(
-    "content", theme === "dark" ? "#1B1916" : "#F3F0E9");
+  var color = theme === "dark" ? "#0b0e2a" : "#eef0f8";
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+    meta.setAttribute("content", color);
+  });
 }());
 </script>"""
 
@@ -551,11 +572,29 @@ def live_shell(body):
     css = (SRC / "screen.css").read_text()
     if any(ord(c) >= 128 for c in css):
         raise SystemExit("screen.css contains non-ASCII characters")
-    if css.count("__LORA__") != 1:
-        raise SystemExit("screen.css must contain exactly one __LORA__ font placeholder")
-    css = css.replace("__LORA__", base64.b64encode(SITE_FONT.read_bytes()).decode())
+    css += hidden_until_engine(document)
     return (styles + f'<style data-site>\n{css}\n</style>\n' +
             shell.replace(marker, start + document))
+
+
+def hidden_until_engine(document):
+    """Hide the companies that start hidden (a role marked data-off) until versions.js runs.
+
+    The engine removes them from the default view and marks <html data-versions="on"> when it
+    starts; before that, and with JavaScript off, this rule keeps them out of the page on screen
+    and in print, so no reader sees a company the default view leaves out. The rule lives in the
+    site styles, which saved copies do not carry."""
+    off = []
+    for tag in re.findall(r"<article\b[^>]*>", document):
+        org = re.search(r'\bdata-org="([^"]*)"', tag)
+        if re.search(r"\sdata-off\b", tag) and org and org.group(1).split():
+            slug = org.group(1).split()[0]
+            if slug not in off:
+                off.append(slug)
+    if not off:
+        return ""
+    selectors = ", ".join(f':root:not([data-versions="on"]) [data-org~="{slug}"]' for slug in off)
+    return f"\n/* Companies that start hidden, until the engine runs. */\n{selectors} {{ display: none !important; }}\n"
 
 
 def emit_live(source_body, title_src):
@@ -595,7 +634,12 @@ def page(body, title, *, url, canonical, attrs="", extra_head="", favicon=FAVICO
         f'<meta property="og:title" content="{title}">',
         f'<meta property="og:description" content="{DESC}">',
         f'<meta property="og:url" content="{url}">',
-        '<meta name="twitter:card" content="summary">',
+        f'<meta property="og:image" content="{SOCIAL_IMAGE}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        f'<meta property="og:image:alt" content="{SOCIAL_ALT}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        f'<meta name="twitter:image" content="{SOCIAL_IMAGE}">',
     ]
     if extra_head:
         head.append(extra_head)
