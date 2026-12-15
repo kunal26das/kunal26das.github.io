@@ -73,7 +73,8 @@ FOCUSES = {
 }
 FOCUS_LENGTH = "short"
 
-SHOW_ALL = "hide=none&contact=show"
+# The private PDFs show every company except Flickerwall, which stays out while it is hidden.
+PDF_VIEW = "hide=flickerwall&contact=show"
 PDF_JOBS = [
     (f"{STEM}.pdf",            "len=full", 8),
     (f"{STEM}-short.pdf",      "len=short", 2),
@@ -1054,7 +1055,7 @@ def publish(source, source_numbers, source_body):
                           private_details(source), expected_shapes(source_body))
             for name, query, want_pages in PDF_JOBS:
                 pdf = ROOT / name
-                url = f"{base}/page.html?" + "&".join(q for q in (query, SHOW_ALL) if q)
+                url = f"{base}/page.html?" + "&".join(q for q in (query, PDF_VIEW) if q)
                 chrome = subprocess.Popen(
                     [chrome_bin, "--headless", "--disable-gpu", "--no-pdf-header-footer",
                      f"--print-to-pdf={pdf}", url],

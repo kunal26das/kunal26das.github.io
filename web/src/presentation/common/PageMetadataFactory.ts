@@ -188,7 +188,7 @@ export class PageMetadataFactory {
         };
     }
 
-    /** Kunal as a schema.org Person, the author every page's structured data points at. */
+    /** Kunal as a schema.org Person, the author every page's structured data points at; between roles it names no employer. */
     private person(): Record<string, unknown> {
         const profile = this.profile;
         return {
@@ -198,7 +198,7 @@ export class PageMetadataFactory {
             url: this.url(this.routes.home),
             email: `mailto:${profile.email}`,
             jobTitle: profile.jobTitle,
-            worksFor: { '@type': 'Organization', name: profile.employer },
+            ...(profile.employer === null ? {} : { worksFor: { '@type': 'Organization', name: profile.employer } }),
             alumniOf: { '@type': 'CollegeOrUniversity', name: profile.almaMater },
             address: { '@type': 'PostalAddress', addressLocality: profile.locality, addressCountry: profile.countryCode },
             sameAs: [profile.github, profile.linkedIn],

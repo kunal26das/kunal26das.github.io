@@ -7,7 +7,8 @@ export interface ProfileRecord {
     readonly github: string;
     /** Full address of the LinkedIn profile. */
     readonly linkedIn: string;
-    readonly employer: string;
+    /** The current employer, or null between roles. */
+    readonly employer: string | null;
     readonly almaMater: string;
     readonly locality: string;
     /** Two-letter ISO country code. */

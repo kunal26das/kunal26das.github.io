@@ -10,8 +10,8 @@ export class Profile {
     readonly github: string;
     /** The LinkedIn profile's address. */
     readonly linkedIn: string;
-    /** The current employer. */
-    readonly employer: string;
+    /** The current employer, or null between roles. */
+    readonly employer: string | null;
     /** The university Kunal graduated from. */
     readonly almaMater: string;
     /** The city Kunal works from. */
@@ -29,7 +29,7 @@ export class Profile {
         readonly email: string;
         readonly github: string;
         readonly linkedIn: string;
-        readonly employer: string;
+        readonly employer: string | null;
         readonly almaMater: string;
         readonly locality: string;
         readonly countryCode: string;
@@ -41,7 +41,7 @@ export class Profile {
         this.email = Guard.email(details.email, 'Profile email');
         this.github = Guard.webAddress(details.github, 'Profile GitHub address');
         this.linkedIn = Guard.webAddress(details.linkedIn, 'Profile LinkedIn address');
-        this.employer = Guard.text(details.employer, 'Profile employer');
+        this.employer = details.employer === null ? null : Guard.text(details.employer, 'Profile employer');
         this.almaMater = Guard.text(details.almaMater, 'Profile university');
         this.locality = Guard.text(details.locality, 'Profile locality');
         if (typeof details.countryCode !== 'string' || !/^[A-Z]{2}$/.test(details.countryCode)) {

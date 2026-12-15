@@ -58,7 +58,7 @@ before deploying `dist/` on pushes to `master`.
   `experiments.ts`, `skills.ts` and `profile.ts`, and its own words (hero, introductions, About,
   contact, title and descriptions) in `homePage.ts`; views hold no page content. Every figure must come from
   `projects/resume/src/resume.html`, keep qualifiers such as "green on the branch" with their
-  figures, and follow the résumé's default view (Wish stays hidden); the résumé provenance test
+  figures, and follow the résumé's default view (Wish and Flickerwall stay hidden); the résumé provenance test
   checks this. Keep the legacy `#work`, `#code` and `#journey` anchors.
 - Articles: body in `web/src/adapters/content/article/<slug>.html`, entry in
   `web/src/adapters/content/record/articles.ts`. The homepage, blog index and RSS feed follow from

@@ -1,8 +1,8 @@
 import type { RoleRecord } from '../schema/RoleRecord.ts';
 
 // Every figure here comes from projects/resume/src/resume.html, following the résumé's
-// default view: Wish starts hidden there, so it is not listed here. Dates are ISO 8601 (to the
-// month or the year); the page formats them, and a null end reads as "present".
+// default view: the roles it hides by default (marked data-off) are not listed here. Dates are ISO
+// 8601 (to the month or the year); the page formats them, and a null end reads as "present".
 //
 // Each employer owns one colour family on the homepage. A role's primary figures (the strongest
 // few, each in a figure tile) lead its groups, or are listed in figures for a role without groups;
@@ -15,7 +15,7 @@ export const experience: readonly RoleRecord[] = [
         title: 'Senior Mobile Engineer',
         family: 'cobalt',
         start: '2024-04',
-        end: null,
+        end: '2026-12',
         place: 'Bengaluru, hybrid',
         context: 'Licious delivers fresh meat and seafood through one hybrid app, with Android, iOS and React Native in a single repository.',
         modules: { total: 14, mine: 13, caption: '13 of the app’s 14 modules' },

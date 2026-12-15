@@ -29,6 +29,10 @@ describe('Profile', () => {
         assert.ok(Object.isFrozen(profile) && Object.isFrozen(profile.expertise));
     });
 
+    it('holds no employer between roles', () => {
+        assert.equal(new Profile(ProfileDetails.of({ employer: null })).employer, null);
+    });
+
     it('rejects contact details that are not addresses', () => {
         assert.throws(() => new Profile(ProfileDetails.of({ email: 'ada.example.com' })), { message: /Profile email must be an email address/ });
         assert.throws(() => new Profile(ProfileDetails.of({ github: 'http://github.com/ada' })), { message: /Profile GitHub address must be an https/ });

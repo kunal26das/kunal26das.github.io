@@ -21,7 +21,7 @@ export const homePage: HomePageRecord = {
     profiles: { linkedIn: 'LinkedIn', github: 'GitHub' },
     stack: {
         title: 'The Licious app,',
-        subtitle: 'where I work now',
+        subtitle: 'my most recent role',
         features: 'Product features',
         layers: 'Platform layers I’ve built or run',
         runtimes: 'Runtimes',
@@ -53,7 +53,7 @@ export const homePage: HomePageRecord = {
     about: {
         title: 'About',
         lead: 'I started as a founding Android engineer. Today I work on the parts other engineers build on: module structure, build and release tooling, the bridge between native code and React Native, and the monitoring that says when something is wrong.',
-        text: 'I like leaving a codebase simpler than I found it. At Licious that has meant decommissioning six third-party SDKs and deleting a 71-file local-database layer once it was clear nothing in it needed to survive a restart, all while the app kept shipping.',
+        text: 'I like leaving a codebase simpler than I found it. At Licious that meant decommissioning six third-party SDKs and deleting a 71-file local-database layer once it was clear nothing in it needed to survive a restart, all while the app kept shipping.',
         educationTitle: 'Education',
         degree: 'B.Tech in Computer Science and Engineering',
         school: 'Jaypee Institute of Information Technology, Noida, 2015 to 2019',

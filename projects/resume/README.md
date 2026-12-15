@@ -63,10 +63,11 @@ bullet one step up or down the priority order, so at a shorter length the work y
 survives a cut it would otherwise lose, and the spine of the document stays put. *Only show*
 is the blunt instrument: it filters, and the counts in the panel tell you how much is left.
 
-Wish starts hidden — it was a contract engagement and most readers do not need it — so the
-page you land on shows four companies. `?hide=none` brings all five back, and so does the
-chip. Hiding a company hides it in your copy of the page, not in the page as served: the
-markup is still there. If it needs to be gone, save the file rather than sending the link.
+Wish and Flickerwall start hidden — most readers do not need them — so the page you land on
+shows four companies. `?hide=none` brings all six back, and so do their chips. Hiding a
+company hides it in your copy of the page, not in the page as served: the markup is still
+there. If it needs to be gone, save the file rather than sending the link. The PDFs the build
+prints show every company except Flickerwall.
 
 With JavaScript off, the page is the full resume except the companies that start hidden: a rule
 in the site styles keeps any role marked `data-off` (and everything tagged with its company) out

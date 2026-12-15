@@ -40,11 +40,17 @@ describe('The page copy agrees with the profile and the experience records', () 
         assert.ok(homePage.contact.meta.includes(`${zone.name}, ${new LocalTimeFormatter().offset(zone)}`), homePage.contact.meta);
     });
 
-    it('names the current employer where the homepage says where Kunal works now', () => {
+    it('names the current employer in the profile, and none between roles', () => {
         const current = experience.find(role => role.end === null);
-        assert.equal(current?.company, profile.employer);
-        assert.ok(homePage.hero.rank.text.includes(`at ${profile.employer}`), homePage.hero.rank.text);
-        assert.ok(homePage.stack.title.startsWith(`The ${profile.employer} app`), homePage.stack.title);
+        assert.equal(profile.employer, current?.company ?? null);
+    });
+
+    it('shows the most recent role where the homepage shows Kunal’s latest work, saying "now" only while it is current', () => {
+        const [latest] = experience;
+        assert.ok(latest);
+        assert.ok(homePage.hero.rank.text.includes(`at ${latest.company}`), homePage.hero.rank.text);
+        assert.ok(homePage.stack.title.startsWith(`The ${latest.company} app`), homePage.stack.title);
+        assert.equal(/\bnow\b/.test(homePage.stack.subtitle), latest.end === null, homePage.stack.subtitle);
     });
 
     it('brands the header, and describes the social card, with the profile’s name', () => {

@@ -5,6 +5,7 @@ import { PageMetadataFactory } from '../../../src/presentation/common/PageMetada
 import { SiteRoutes } from '../../../src/presentation/common/SiteRoutes.ts';
 import { ThemePalette } from '../../../src/presentation/common/ThemePalette.ts';
 import { ArticleFixture } from '../../fixture/ArticleFixture.ts';
+import { PortfolioFixture } from '../../fixture/PortfolioFixture.ts';
 import { PresentationFixture } from '../../fixture/PresentationFixture.ts';
 
 const factory = (overrides: Partial<ConstructorParameters<typeof PageMetadataFactory>[0]> = {}): PageMetadataFactory =>
@@ -49,6 +50,13 @@ describe('PageMetadataFactory', () => {
             sameAs: ['https://github.com/ada', 'https://linkedin.com/in/ada'],
             knowsAbout: ['Android', 'iOS'],
         });
+    });
+
+    it('names no employer in the Person between roles', () => {
+        const profile = PresentationFixture.getProfile({ profile: PortfolioFixture.profile({ employer: null }) });
+        const person = JSON.parse(factory({ profile }).home(homeCopy).jsonLd ?? '') as Record<string, unknown>;
+        assert.equal('worksFor' in person, false);
+        assert.equal(person['jobTitle'], 'Platform Engineer');
     });
 
     it('gives every page the shared fields: author, site name, feed, palette colours and boot script', () => {

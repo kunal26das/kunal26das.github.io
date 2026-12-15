@@ -111,7 +111,7 @@ or the gate suites below did not:
 - the résumé provenance test (`web/test/content`), which fails, naming the figure and its source,
   when a figure in the experience, platform-stack, project, skill or homepage copy records, or in
   what the homepage view model and its metadata render, is missing from the résumé's default view
-  (`projects/resume/src/resume.html`, Wish hidden), and when a homepage view writes a figure of its
+  (`projects/resume/src/resume.html`, Wish and Flickerwall hidden), and when a homepage view writes a figure of its
   own. A role's figures must appear in what the résumé says about that company. Article dates and
   reading times, and the footer's year, are not résumé figures and are not checked. A content test
   checks that the page copy names the profile's name, job title and city and every company.
@@ -212,7 +212,7 @@ use Kotlin independently; do not edit its generated files in this repository.
   are `homePage.ts`; the writing index's and the 404 page's are `writingPage.ts` and
   `notFoundPage.ts`; the header brand is `brand.ts`. The homepage is written for hiring managers.
   Take every figure from `projects/resume/src/resume.html` and follow the résumé's default view
-  (Wish stays hidden); the résumé provenance test fails the check when one is missing there. A
+  (Wish and Flickerwall stay hidden); the résumé provenance test fails the check when one is missing there. A
   role's module caption must state exactly its owned and total module counts. Keep the legacy
   `#work`, `#code` and `#journey` anchors, which the views own.
 - **Privacy notice:** edit `web/src/adapters/content/privacy.html` and its record,

@@ -94,11 +94,13 @@ describe('Homepage figures come from the résumé', () => {
         assert.ok(views.length >= 5, `only ${views.length} homepage views were read`);
     });
 
-    it('reads the résumé’s default view: the full length, with Wish hidden', () => {
-        assert.deepEqual(resume.orgs, ['licious', 'wish', 'alle', 'koo', 'powerplay']);
-        assert.deepEqual(resume.hiddenOrgs, ['wish']);
+    it('reads the résumé’s default view: the full length, with Wish and Flickerwall hidden', () => {
+        assert.deepEqual(resume.orgs, ['flickerwall', 'licious', 'wish', 'alle', 'koo', 'powerplay']);
+        assert.deepEqual(resume.hiddenOrgs, ['flickerwall', 'wish']);
         assert.equal(resume.textOf('wish'), null);
+        assert.equal(resume.textOf('flickerwall'), null);
         assert.ok(!resume.text().includes('ContextLogic'), 'the Wish role is hidden');
+        assert.ok(!resume.text().includes('Flickerwall'), 'the Flickerwall role is hidden');
         assert.ok(resume.textOf('licious')?.includes('Reviewed and approved'));
     });
 

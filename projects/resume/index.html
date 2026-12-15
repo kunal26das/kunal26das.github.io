@@ -1448,7 +1448,7 @@ mark{background:var(--signal-wash);color:var(--ink);border-radius:1px;}
 }
 
 /* Companies that start hidden, until the engine runs. */
-:root:not([data-versions="on"]) [data-org~="wish"] { display: none !important; }
+:root:not([data-versions="on"]) [data-org~="flickerwall"], :root:not([data-versions="on"]) [data-org~="wish"] { display: none !important; }
 
 </style>
 <a class="resume-skip" href="#resume-content">Skip to r&eacute;sum&eacute;</a>
@@ -1492,12 +1492,12 @@ mark{background:var(--signal-wash);color:var(--ink);border-radius:1px;}
   <section class="summary" data-td="3">
     <p class="positioning" data-t="0">I build the platforms mobile teams ship on.</p>
     <p data-t="0"><span class="n-years">Six</span> years of mobile engineering across Android, iOS and React&nbsp;Native. Created the module architecture of four production codebases and shipped shared infrastructure in Kotlin, Swift and TypeScript.</p>
-    <p>At <strong>Licious</strong>, I am the <strong>#1 contributor to both the Android and iOS codebases</strong>, having joined for Android. I have migrated a production codebase entirely from Java to Kotlin and independently built two companies&rsquo; chat products.<c data-org="wish"> On contract at <strong>Wish</strong>, I merged the Android and iOS repositories, built their shared <strong>Kotlin Multiplatform layer</strong> and shipped a Compose Multiplatform screen to both app stores.</c></p>
+    <p>At <strong>Licious</strong>, I became the <strong>#1 contributor to both the Android and iOS codebases</strong>, having joined for Android. I have migrated a production codebase entirely from Java to Kotlin and independently built two companies&rsquo; chat products.<c data-org="flickerwall"> Part&#8209;time at <strong>Flickerwall</strong>, I built its new digital&#8209;signage player from the first commit &mdash; <strong>one React&nbsp;Native codebase for five TV, web and desktop platforms</strong> &mdash; and have shipped every one of its releases.</c><c data-org="wish"> On contract at <strong>Wish</strong>, I merged the Android and iOS repositories, built their shared <strong>Kotlin Multiplatform layer</strong> and shipped a Compose Multiplatform screen to both app stores.</c></p>
     <p>Simplified production infrastructure by removing <strong>six third&#8209;party SDKs</strong> and a custom crash handler that concealed failures. Introduced and later removed an entire monitoring vendor through a shared interface, without changing product code.</p>
   </section>
 
   <section class="band">
-    <p class="band-cap"><span class="n-roles">Five</span> production codebases &mdash; <span class="n-span">six years</span>, <span class="n-from">2020</span> &rarr; present</p>
+    <p class="band-cap"><span class="n-roles">Six</span> production codebases &mdash; <span class="n-span">six years</span>, <span class="n-from">2020</span> &rarr; present</p>
     <div class="metric" data-org="licious"><span class="v"><small>#</small>1</span><span class="l">Contributor on both Android and iOS at Licious</span></div>
     <div class="metric" data-org="licious"><span class="v">13<small>/</small>14</span><span class="l">Licious app modules I created from a 1,679&#8209;file monolith</span></div>
     <div class="metric" data-org="licious"><span class="v">8</span><span class="l">Other engineers shipped 7 more trackers on my startup package</span></div>
@@ -1506,8 +1506,9 @@ mark{background:var(--signal-wash);color:var(--ink);border-radius:1px;}
   <section data-t="3">
     <div class="sec-head"><h2>Selected Highlights</h2></div>
     <div class="hi">
-      <h3>The <span class="n-hi">eight</span> I would lead with</h3>
+      <h3>The <span class="n-hi">nine</span> I would lead with</h3>
       <ul>
+        <li data-tag="rn platform" data-org="flickerwall"><span class="k">5</span><span>Platforms on one React&nbsp;Native codebase I built from the first commit at <strong>Flickerwall</strong> &mdash; Android&nbsp;TV and Fire&nbsp;TV, LG webOS, Samsung Tizen, the browser and Electron desktop.</span></li>
         <li data-tag="rn build platform"><span class="k">RN</span><span>Shipped React&nbsp;Native <strong>0.72.3 &rarr; 0.86.3</strong> to production at <strong>Licious</strong>, including React&nbsp;19 and the <strong>New&nbsp;Architecture migration</strong> across a hybrid Android and iOS app.</span></li>
         <li data-tag="kmp build ui platform" data-org="wish"><span class="k">2&rarr;1</span><span>Repositories merged into one at <strong>Wish</strong>, then an 8&#8209;module <strong>Kotlin Multiplatform</strong> layer built between them and a <strong>Compose Multiplatform</strong> screen shipped to both stores from one source.</span></li>
         <li data-tag="android build platform" data-org="alle"><span class="k">68%</span><span>Of the 28 Gradle modules in <strong>Alle</strong> are framework&#8209;free JVM libraries with no Android dependency &mdash; the layering enforced by the build graph, not by convention.</span></li>
@@ -1522,9 +1523,50 @@ mark{background:var(--signal-wash);color:var(--ink);border-radius:1px;}
 
   <section>
     <div class="sec-head"><h2>Experience</h2><span class="count">2020 &#8212; Present</span></div>
+    <article class="role" data-org="flickerwall" data-off="">
+      <div class="role-meta">
+        <div class="dates">Aug 2026 &mdash; Present</div>
+        <div class="tag">Part&#8209;time</div>
+        <div class="where">Bengaluru</div>
+        <div class="stacks"><span class="on">React Native</span><span class="on">TypeScript</span><span class="on">Kotlin</span></div>
+      </div>
+      <div>
+        <div class="role-head"><h3>Senior Mobile Platform Engineer</h3><span class="org">Flickerwall</span></div>
+        <p class="role-note">Digital&#8209;signage SaaS &mdash; a new screen player, written to replace the Kotlin Android&nbsp;TV app and the Next.js web player</p>
+
+        <div class="group">
+          <h4 class="group-head" data-t="3">One Codebase, Five Platforms</h4>
+          <ul class="bullets" data-td="3">
+            <li data-tag="rn platform release" data-t="0"><strong>Built the player from the first commit as one React&nbsp;Native codebase for five platforms</strong> &mdash; Android&nbsp;TV and Fire&nbsp;TV, LG webOS, Samsung Tizen, the browser and Electron desktop &mdash; and shipped every one of its releases since September 2026.</li>
+            <li data-lead="platform" data-tag="platform build" data-t="1" data-join=" ">Split it into <strong>73 workspaces</strong> with boundaries the build enforces, so a wrong dependency fails the build rather than eroding the layering.<c data-t="3"> The rules are checked three ways: <span class="n">296</span> project references between <span class="n">72</span> TypeScript projects, <span class="n">42</span> lint zones, and a test that resolves every import against a <span class="n">69</span>&#8209;row allow&#8209;list.</c></li>
+            <li data-tag="platform perf">Kept the domain free of frameworks &mdash; <span class="n">25</span> slices with no React, React&nbsp;Native or vendor SDK import &mdash; and made startup a dependency graph of <span class="n">13</span> initialisers with cycle detection, retryable failures and reverse&#8209;order disposal. Every step is timed in one trace, sent to Sentry on every platform and to Firebase Performance on Android, and a failed start is reported while the screen still renders.</li>
+            <li data-tag="platform build">Built the platform adapters: LG&rsquo;s Luna and IDCAP services and Samsung&rsquo;s Tizen and B2B APIs drive volume, backlight, screenshots, rotation, reboot and working&#8209;hours power timers on signage panels, and a sandboxed Electron shell brings its own mDNS discovery to the desktop. Compiled the web build down to Chromium&nbsp;53 for older TV panels, with every bundle re&#8209;parsed as ES2016 in CI to prove it.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4 class="group-head" data-t="3">React Native &amp; Native Android</h4>
+          <ul class="bullets" data-td="3">
+            <li data-lead="rn" data-tag="rn build" data-t="1">Shipped React&nbsp;Native <span class="n">0.73 &rarr; 0.89</span> in two releases within a week, including <strong>React&nbsp;19, the New Architecture and Hermes&nbsp;V1</strong>.<c data-t="3"> Moved one minor version at a time, testing each of the <span class="n">16</span> steps on an Android&nbsp;TV emulator and a physical Fire&nbsp;TV, and kept screens on older Android versions on the last release line they can install.</c></li>
+            <li data-lead="android" data-tag="android reliability" data-t="2" data-join=" ">Built the app&rsquo;s native Android layer in Kotlin, including a self&#8209;updater for sideloaded screens that starts before React&nbsp;Native, so even a release that crashes in JavaScript can still be replaced.<c data-t="3"> That layer also covers <span class="n">3</span> native modules exposing <span class="n">39</span> methods to JavaScript, launcher, boot and kiosk behaviour, UI and WebView watchdogs and crash relaunch.</c></li>
+            <li data-tag="android release">Built the self&#8209;updater as its own Gradle module &mdash; <span class="n">98</span> Kotlin files in domain, data and presentation layers. About every six hours it reads its brand&rsquo;s release feed, picks the newest release that screen&rsquo;s Android version can install, and checks size, SHA&#8209;256, package name, version code and signing certificate before installing through a PackageInstaller session, unattended wherever Android allows it. A CI harness checks that it refuses an APK from another signer.</li>
+            <li data-tag="release rn">Added signed over&#8209;the&#8209;air JavaScript updates for sideloaded Android screens on Hot&nbsp;Updater &mdash; checked against an RSA&#8209;3072 key built into the app, published per brand and rolled back automatically if a bundle fails before its first screen &mdash; with the release and bundle workflows both refusing a bundle for a release that changed native code or dependencies. Since 3.4, every patch release has gone out to Android screens this way, with no new APK.</li>
+          </ul>
+        </div>
+
+        <div class="group">
+          <h4 class="group-head" data-t="3">Releases, Monitoring &amp; Testing</h4>
+          <ul class="bullets" data-td="3">
+            <li data-lead="platform" data-tag="release build platform">Built CI and the release pipeline on self&#8209;hosted runners, so a release is one button: the workflow refuses to start without green CI and an advancing version, builds every package &mdash; <span class="n">40</span> across <span class="n">5</span> brands for release 5.1.0, from Android and Fire&nbsp;TV APKs to LG and Samsung packages and desktop installers &mdash; checks each against its SHA&#8209;256, publishes an immutable release and deploys staging before production.</li>
+            <li data-tag="reliability platform">Built the monitoring an unattended fleet needs, with each vendor behind an interface &mdash; Sentry on every platform and Crashlytics on Android, each vendor&rsquo;s JavaScript SDK confined by tests to one adapter per platform. Every minute a video item plays is checked for seven kinds of degradation, a connection monitor tells a server outage from a local network fault and reports a heartbeat every five minutes, and per&#8209;screen report budgets keep the fleet inside its Sentry quota.</li>
+            <li data-tag="ai reliability">Developed it with AI coding agents in the loop and set up the guardrails they work within: agent guides and project skills in the repository, changes planned as <span class="n">61</span> OpenSpec proposals, more than <span class="n">400</span> test suites with about one and a half lines of test for every line of TypeScript in the app, and <span class="n">151</span> recorded test runs against a <span class="n">108</span>&#8209;case acceptance catalogue &mdash; most of them run by those agents, on a Fire&nbsp;TV, Samsung and LG signage panels, emulators and a Windows VM.</li>
+          </ul>
+        </div>
+      </div>
+    </article>
     <article class="role" data-org="licious">
       <div class="role-meta">
-        <div class="dates">Apr 2024 &mdash; Present</div>
+        <div class="dates">Apr 2024 &mdash; Dec 2026</div>
         <div class="where">Bengaluru &middot; Hybrid</div>
         <div class="stacks"><span class="on">Android</span><span class="on">iOS</span><span class="on">React Native</span></div>
       </div>
@@ -1876,6 +1918,7 @@ mark{background:var(--signal-wash);color:var(--ink);border-radius:1px;}
     <div data-t="1">
       <h3>Shipped</h3>
       <ul>
+        <li data-org="flickerwall"><span class="t">Flickerwall &#8212; Signage Player</span><span class="s"><a href="https://www.flickerwall.com/">Website</a> &#183; TV, web &amp; desktop</span></li>
         <li data-org="licious"><span class="t">Licious</span><span class="s"><a href="https://play.google.com/store/apps/details?id=com.licious">Google Play</a> &#183; <a href="https://apps.apple.com/in/app/licious-chicken-fish-meat/id1052440342">App Store</a></span></li>
         <li data-org="wish"><span class="t">Wish</span><span class="s"><a href="https://play.google.com/store/apps/details?id=com.contextlogic.wish">Google Play</a> &#183; <a href="https://apps.apple.com/us/app/wish-shopping-made-fun/id530621395">App Store</a></span></li>
         <li data-org="powerplay"><span class="t">Powerplay</span><span class="s"><a href="https://play.google.com/store/apps/details?id=in.powerplay.android.fieldapp">Google Play</a></span></li>

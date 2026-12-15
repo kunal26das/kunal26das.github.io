@@ -8,15 +8,15 @@ The portfolio pages written for hiring managers: the homepage, the writing index
 
 ### Requirement: Homepage figures come from the résumé's default view
 
-Every figure the homepage states about Kunal's experience and results (counts, percentages, versions, dates and durations) SHALL come from the résumé source, `projects/resume/src/resume.html`, together with the qualifier the résumé attaches to it, and the experience the homepage shows SHALL follow the résumé's default view, in which the Wish contract role is hidden.
+Every figure the homepage states about Kunal's experience and results (counts, percentages, versions, dates and durations) SHALL come from the résumé source, `projects/resume/src/resume.html`, together with the qualifier the résumé attaches to it, and the experience the homepage shows SHALL follow the résumé's default view, in which the Wish contract role and the part-time Flickerwall role are hidden.
 
 #### Scenario: A figure keeps its qualifier
 - **WHEN** a hiring manager compares a homepage figure with the résumé
 - **THEN** the résumé states the same value with the same qualifier, for example "418 pull requests from 26 engineers over two years" and "100% of reports for seven months"
 
-#### Scenario: Wish stays hidden
+#### Scenario: Wish and Flickerwall stay hidden
 - **WHEN** the homepage lists experience or summarises it in its description
-- **THEN** it names Licious, Alle, Koo and Powerplay, the four companies the résumé's default view shows, and contains no Wish role and no figure that belongs only to Wish
+- **THEN** it names Licious, Alle, Koo and Powerplay, the four companies the résumé's default view shows, and contains no Wish or Flickerwall role and no figure that belongs only to either
 
 #### Scenario: Stack figure links to its evidence
 - **WHEN** a hiring manager selects a platform layer in the Licious stack figure (release train, monitoring, React Native hosting or build)
@@ -26,7 +26,7 @@ Every figure the homepage states about Kunal's experience and results (counts, p
 - **WHEN** the homepage's Writing section shows an article's date and reading time
 - **THEN** they come from that article's record, the same record that feeds the writing index and the feed, not from the résumé
 
-Verified by: manual review (compare each homepage figure with the résumé source in its default view; no automated check links the two); [scripts/check.py](../../../scripts/check.py) (fails when a stack-figure layer, like any other in-page link, targets an ID that is missing from the page).
+Verified by: [web/test/content/ResumeProvenance.test.ts](../../../web/test/content/ResumeProvenance.test.ts) (reads the résumé's default view with its hidden roles left out and fails when a figure or role date in the homepage's records, rendered views or metadata is missing from it); [scripts/check.py](../../../scripts/check.py) (fails when a stack-figure layer, like any other in-page link, targets an ID that is missing from the page).
 
 ### Requirement: Legacy homepage links keep working
 
