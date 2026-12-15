@@ -26,9 +26,9 @@ function render() {
   const tokens = getComputedStyle(document.documentElement);
   const light = document.documentElement.dataset.theme === 'light';
   const size = canvas.width / state.size;
-  context.fillStyle = tokens.getPropertyValue('--surface');
+  context.fillStyle = tokens.getPropertyValue('--sheet');
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = tokens.getPropertyValue('--line');
+  context.strokeStyle = tokens.getPropertyValue('--rule');
   context.lineWidth = .5;
   for (let n = 1; n < state.size; n++) {
     context.beginPath(); context.moveTo(n * size, 0); context.lineTo(n * size, canvas.height); context.stroke();
@@ -39,18 +39,20 @@ function render() {
     const x = (state.food.x + .5) * size;
     const y = (state.food.y + .5) * size;
     const radius = size * .34;
-    context.fillStyle = tokens.getPropertyValue('--clay');
+    context.fillStyle = tokens.getPropertyValue('--signal-fill');
     context.beginPath(); context.moveTo(x, y - radius); context.lineTo(x + radius, y); context.lineTo(x, y + radius); context.lineTo(x - radius, y); context.closePath(); context.fill();
   }
+  // An emerald body behind an ink head, with eyes in the board colour.
+  const headColor = tokens.getPropertyValue('--ink');
   state.snake.forEach((cell, index) => {
-    context.fillStyle = light ? (index ? '#637f4b' : '#3c5829') : (index ? '#97ad81' : '#bdcdaa');
+    context.fillStyle = index ? (light ? '#007a52' : '#1ed18c') : headColor;
     context.fillRect(cell.x * size + 1.5, cell.y * size + 1.5, size - 3, size - 3);
   });
   const head = state.snake[0];
   const vector = DIRECTIONS[state.direction];
   const eyeX = (head.x + .5 + vector.x * .2) * size;
   const eyeY = (head.y + .5 + vector.y * .2) * size;
-  context.fillStyle = light ? '#fbfaf6' : '#24301b';
+  context.fillStyle = tokens.getPropertyValue('--sheet');
   for (const side of [-1, 1]) {
     context.beginPath();
     context.arc(eyeX + vector.y * side * size * .19, eyeY + vector.x * side * size * .19, size * .065, 0, Math.PI * 2);

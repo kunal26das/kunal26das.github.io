@@ -26,8 +26,12 @@ The three additions are original implementations for this collection, not
 ports from the historical Game Algorithms repository.
 
 Each game separates rules in `engine.mjs` from its interface in `app.js`.
-Shared colors and typography come from the portfolio; `styles.css` supplies
-the collection and common game layout. Everything runs locally in the browser
+Shared colours, typography, tiles, header and theme come from the portfolio's
+`/assets/site.css` and `/assets/site.js`; `styles.css` supplies the collection and
+its previews, and the chrome every game shares: a sky title tile, the board tile
+(a console from 1200px, with the board beside its scores and controls), the help
+tile, buttons, direction pads drawn with CSS arrows, and key guides. Canvas games read the
+`--sheet`, `--rule` and `--signal-fill` tokens and redraw when `<html data-theme>` changes. Everything runs locally in the browser
 without dependencies, accounts or a game server.
 
 Flow Free’s **Original remix** adapts the five-pair board in

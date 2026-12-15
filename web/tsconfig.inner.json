@@ -1,0 +1,18 @@
+// The inner layers, type-checked without the DOM library or any ambient types, so using a browser
+// API there is a compile error. npm run check runs this after tsconfig.json.
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "lib": ["es2022"],
+        "types": []
+    },
+    "include": [
+        "src/domain/**/*.ts",
+        "src/application/**/*.ts",
+        "src/adapters/content/**/*.ts",
+        "src/adapters/memory/**/*.ts",
+        "src/adapters/feed/**/*.ts",
+        "src/presentation/common/**/*.ts",
+        "src/presentation/viewmodel/**/*.ts"
+    ]
+}

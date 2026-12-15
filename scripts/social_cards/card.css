@@ -1,0 +1,73 @@
+/* Social cards: 1200x630, light theme, on the design system's tokens and tiles. Loaded after
+   /assets/site.css (and /assets/product.css for an app's card) by the templates beside this file. */
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
+.card {
+    box-sizing: border-box; width: 1200px; height: 630px; padding: 40px 44px 44px;
+    display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 22px;
+    color: var(--ink); font-family: var(--font-sans);
+}
+.card p, .card h1, .card ul { margin: 0; }
+.card-top { display: flex; align-items: center; gap: 18px; }
+.card-mark { display: block; width: 64px; height: 64px; }
+.card-name { font: 800 34px/1 var(--font-display); letter-spacing: -0.01em; }
+.card-url { margin-left: auto !important; color: var(--ink-2); font: 700 22px/1 var(--font-sans); }
+.card .bento-tile { --pad: 36px; }
+.card .bento-tile.rank-hero { --pad: 44px; }
+
+/* Site card: the headline tile over one tile per employer, each in its family. */
+.card-site { grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px 0; }
+.card-site .card-hero { justify-content: space-between; gap: 18px; }
+.card-role { font: 700 24px/1.2 var(--font-sans); }
+.card-site .card-title { font: 800 96px/0.95 var(--font-display); letter-spacing: -0.01em; }
+.card-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.card-roles .role { --pad: 22px 24px; gap: 6px; border-radius: var(--radius-l); }
+.role-company { font: 800 34px/1 var(--font-display); letter-spacing: -0.01em; }
+.role-title { font: 700 17px/1.25 var(--font-sans); }
+.role-dates { font: 600 15px/1.25 var(--font-sans); }
+
+/* Article cards: the sky title tile beside the reading time and the date. */
+.card-grid { display: grid; grid-template-columns: minmax(0, 1fr) 316px; grid-template-rows: minmax(0, 1fr) auto; gap: 12px; min-height: 0; }
+.card-article .card-hero { grid-row: 1 / span 2; gap: 0; }
+.card-topic { font: 700 22px/1.2 var(--font-sans); }
+.card-words { display: grid; gap: 22px; margin-top: auto; }
+.card-article .card-title { font: 800 var(--title-size, 76px)/0.98 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+.card-subtitle { max-width: 34em; font: 500 26px/1.32 var(--font-sans); text-wrap: pretty; }
+.card-read { justify-content: flex-end; gap: 10px; }
+.card-read .num { --num-max: 150px; --fit: 0.6; }
+.card-read-label { font: 700 22px/1.2 var(--font-sans); }
+.card-date { --pad: 28px 32px; gap: 6px; }
+.card-date-label { color: var(--fg-2); font: 700 18px/1.2 var(--font-sans); }
+.card-date-value { font: 800 27px/1.1 var(--font-display); letter-spacing: -0.01em; white-space: nowrap; }
+
+/* Experiment card (Involute Explorer): the sky title tile beside the live diagram on a sheet tile,
+   drawn as the explorer draws it in the light theme. */
+.card-experiment .card-grid { grid-template-columns: minmax(0, 1fr) 460px; grid-template-rows: minmax(0, 1fr); }
+.card-experiment .card-hero { grid-row: auto; gap: 0; }
+.card-experiment .card-title { font: 800 92px/0.95 var(--font-display); letter-spacing: -0.01em; }
+.card .card-diagram { --pad: 0; margin: 0; overflow: hidden; }
+.card-diagram svg { display: block; width: 100%; height: 100%; }
+.card-diagram .grid-line { stroke: var(--rule); stroke-width: 1; }
+.card-diagram .axis { stroke: var(--rule-strong); stroke-width: 1.2; }
+.card-diagram .base-circle { fill: #007a52; fill-opacity: .1; stroke: #007a52; stroke-width: 2.5; }
+.card-diagram .full-path { fill: none; stroke: var(--signal); stroke-width: 2; opacity: .3; }
+.card-diagram .involute-path { fill: none; stroke: var(--signal); stroke-width: 5; stroke-linecap: round; }
+.card-diagram .string-line { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.card-diagram .radial-line { stroke: var(--ink-3); stroke-width: 1.6; stroke-dasharray: 7 7; }
+.card-diagram .centre-dot { fill: var(--ink-3); }
+.card-diagram .tangent-dot { fill: #007a52; }
+.card-diagram .marker-halo { fill: var(--signal-fill); fill-opacity: .25; }
+.card-diagram .marker-dot { fill: var(--signal); }
+.card-diagram .svg-label { fill: var(--ink-2); font: 700 22px var(--font-sans); paint-order: stroke; stroke: var(--sheet); stroke-width: 6; stroke-linejoin: round; }
+.card-diagram .point-label { fill: var(--signal); font: 800 30px var(--font-display); paint-order: stroke; stroke: var(--sheet); stroke-width: 6; stroke-linejoin: round; }
+
+/* App card (Touché): the app's colour on its hero tile, with night text and the icon on a white
+   plate, as on its own page; its three benefits on sheet tiles below. */
+.card-app .card-mark { box-sizing: border-box; padding: 6px; border-radius: 16px; }
+.card-app { grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px 0; }
+.card-app .card-hero { flex-direction: row; align-items: center; gap: 36px; }
+.card-app .card-words { gap: 22px; margin-top: 0; flex: 1; min-width: 0; }
+.card-app .card-title { font: 800 92px/0.95 var(--font-display); letter-spacing: -0.01em; }
+.card-app .card-lede { max-width: 30em; font: 600 26px/1.3 var(--font-sans); }
+.card-app .card-icon { flex: none; width: 168px; height: 168px; box-sizing: border-box; padding: 18px; border-radius: 40px; }
+.card-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.card-benefits .bento-tile { --pad: 22px 24px; border-radius: var(--radius-l); font: 800 24px/1.15 var(--font-display); letter-spacing: -0.01em; }

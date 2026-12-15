@@ -328,14 +328,17 @@
           window.__versions.apply({});
           var contacts = document.querySelectorAll(".contact li[data-real]");
           var item = contacts[index];
-          assert(item && item.getAttribute("role") === "button" && item.tabIndex === 0,
-            "masked contact has no keyboard-accessible control");
-          assert(/^Show (email address|phone number)$/.test(item.getAttribute("aria-label")),
-            "masked contact has no descriptive accessible name");
-          item.focus();
-          assert(document.activeElement === item, "masked contact cannot receive focus");
+          var control = item && item.querySelector("button");
+          assert(control && control.type === "button" && !item.hasAttribute("role") &&
+            control.parentNode === item, "masked contact has no button inside its list item");
+          var name = control.getAttribute("aria-label") || "";
+          assert(name.indexOf(control.textContent) === 0 &&
+            /, show (email address|phone number)$/.test(name),
+            "masked contact's button has no accessible name that starts with its visible text");
+          control.focus();
+          assert(document.activeElement === control, "masked contact cannot receive focus");
           var event = new KeyboardEvent("keydown", { key: key, bubbles: true, cancelable: true });
-          item.dispatchEvent(event);
+          control.dispatchEvent(event);
           assert(event.defaultPrevented, "contact reveal did not prevent the key's default action");
           assert(!document.querySelector(".contact li[data-real]"), "keyboard action did not reveal contacts");
           assert(new URLSearchParams(location.search).get("contact") === "show",
@@ -343,7 +346,7 @@
           assert(document.activeElement.closest(".contact"),
             "revealing contact details lost keyboard focus");
           var downloaded = new DOMParser().parseFromString(window.__versions.page(), "text/html");
-          assert(!downloaded.querySelector('.contact [role="button"], [data-resume-focus]'),
+          assert(!downloaded.querySelector('.contact button, .contact [role="button"], [data-resume-focus]'),
             "temporary contact controls leaked into the downloaded resume");
         });
       });

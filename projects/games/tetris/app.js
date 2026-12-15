@@ -12,7 +12,7 @@ const overlay = document.querySelector('#tetris-overlay');
 const title = document.querySelector('#tetris-overlay-title');
 const detail = document.querySelector('#tetris-overlay-detail');
 const controls = [...document.querySelectorAll('[data-action]')];
-const colors = { I: '#88b9bc', J: '#879ebd', L: '#e1a06d', O: '#d8bd70', S: '#97ad81', T: '#b299b4', Z: '#d98b76' };
+const colors = { I: '#58c2ff', J: '#2440ff', L: '#7b2ff7', O: '#1ed18c', S: '#007a52', T: '#d6146a', Z: '#0b6fb8' };
 let previousTime = null;
 let previousPieces = 0;
 let lastState = '';
@@ -23,10 +23,9 @@ function block(ctx, x, y, color, size, ghost = false) {
     ctx.lineWidth = 1.5;
     ctx.strokeRect(x * size + 3, y * size + 3, size - 6, size - 6);
   } else {
+    // Flat fills, in the design system's family colours.
     ctx.fillStyle = color;
     ctx.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-    ctx.fillStyle = 'rgba(255,255,255,.16)';
-    ctx.fillRect(x * size + 2, y * size + 2, size - 4, 3);
   }
 }
 
@@ -34,9 +33,9 @@ function render() {
   const state = engine.snapshot();
   const tokens = getComputedStyle(document.documentElement);
   const size = canvas.width / WIDTH;
-  context.fillStyle = tokens.getPropertyValue('--surface');
+  context.fillStyle = tokens.getPropertyValue('--sheet');
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = tokens.getPropertyValue('--line');
+  context.strokeStyle = tokens.getPropertyValue('--rule');
   context.lineWidth = .5;
   for (let x = 1; x < WIDTH; x++) { context.beginPath(); context.moveTo(x * size, 0); context.lineTo(x * size, canvas.height); context.stroke(); }
   for (let y = 1; y < HEIGHT; y++) { context.beginPath(); context.moveTo(0, y * size); context.lineTo(canvas.width, y * size); context.stroke(); }

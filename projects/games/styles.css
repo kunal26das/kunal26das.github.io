@@ -1,83 +1,260 @@
-/* Games share the portfolio's Lora type, warm colors, and dark/light themes. */
-.games-page .game-breadcrumb { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; min-height: 74px; color: var(--muted); font-size: 12px; }
-.games-page .game-breadcrumb a { text-decoration: none; }
-.games-page .game-breadcrumb [aria-current] { color: var(--ink); }
-.game-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: start; gap: clamp(35px, 7vw, 100px); padding: 20px 0 64px; }
-.games-page .game-intro h1 { font: 600 clamp(46px, 5.8vw, 78px)/1.12 var(--font-serif); letter-spacing: -.05em; margin: 0 0 24px; }
-.games-page .game-intro > p { max-width: 39ch; font-size: 16px; line-height: 1.8; color: var(--muted); }
-.games-page .game-intro .game-deck { color: var(--ink); font: 600 26px/1.4 var(--font-serif); letter-spacing: -.025em; }
-.games-page .title-dot { color: var(--clay); }
-.game-panel { min-width: 0; }
-.game-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
-.games-page .game-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 10px 17px; border: 1px solid var(--clay); border-radius: 2px; color: var(--bg); background: var(--clay); font: 600 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; cursor: pointer; }
-.games-page .game-button:hover { background: var(--bg); color: var(--clay); }
-.games-page .game-button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
-.games-page .game-button.secondary:hover { border-color: var(--clay); color: var(--clay); }
+/* The game collection and the chrome every game shares. Builds on /assets/site.css, which supplies
+   the tokens, tiles, tones, type and focus ring.
+   Colour meanings: games are experiments, so a page opens on a sky title tile and its board sits
+   on a sky tint; lime marks the page's primary action; the family colours appear only inside the
+   boards and previews, where each game keeps its own set. */
+
+/* Drawn icons. The Latin font subsets have no arrows, so arrows are masks over currentColor. */
+.games-page {
+    --rotate-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.2 12a7.2 7.2 0 1 1-2.1-5.1' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M19.6 3.6v4.8h-4.8' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --snake-body: #007a52;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .games-page { --snake-body: #1ed18c; } }
+:root[data-theme="dark"] .games-page { --snake-body: #1ed18c; }
+
+/* Breadcrumb */
+.games-page .game-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 60px; color: var(--ink-3); font-size: var(--text-small); }
+.games-page .game-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px; color: var(--ink-2); font-weight: 600; }
+.games-page .game-breadcrumb a:hover { color: var(--ink); }
+.games-page .game-breadcrumb [aria-current] { color: var(--ink); font-weight: 700; }
+
+/* A game page: the title tile and the help tile on the left, the board tile on the right, their
+   edges aligned (each tile's content stays at its top). Below 861px the tiles stack in reading
+   order: title, board, help. */
+.game-layout {
+    display: grid; align-items: stretch; gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--board-tile, 560px), 62%));
+    grid-template-areas: "intro panel" "help panel";
+    grid-template-rows: auto 1fr;
+}
+.game-intro { grid-area: intro; }
+.game-panel { grid-area: panel; }
+.game-help { grid-area: help; }
+/* Between the stacked layout and the wide one the board tile is far taller than the help beside it,
+   so there the help ends at its content and stays in view under the header while the board scrolls
+   past, instead of stretching into an empty tile. */
+@media (min-width: 861px) and (max-width: 1199px) {
+    .game-help { align-self: start; position: sticky; top: calc(var(--header-h) + var(--gap)); }
+}
+.games-page .game-intro { gap: var(--space-4); }
+/* The page's H1, as large as the tile allows: 15cqi keeps "Minesweeper" inside its tile. */
+.games-page .game-intro h1 { font: 800 min(var(--display-xl), 15cqi)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.games-page .game-deck { font: 760 var(--title-m)/1.12 var(--font-display); letter-spacing: var(--track-title); }
+.games-page .game-intro > p:not(.game-deck) { max-width: 44ch; font-size: var(--text-lede); line-height: 1.5; }
+.games-page .game-panel { gap: var(--space-4); }
+.games-page .game-help h2 { font: 760 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); }
+.games-page .game-help p, .games-page .game-help li { color: var(--fg-2); font-size: 16px; line-height: 1.6; }
+.games-page .game-help ul { margin: 0; padding-left: 20px; }
+.games-page .game-credit { color: var(--fg-3); font-size: 16px; }
+.games-page noscript p { padding: 14px 16px; border: 1.5px solid currentColor; border-radius: var(--radius-m); }
+.games-page .game-help details { border-block: 1px solid var(--line); }
+.games-page .game-help summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 700; list-style: none; cursor: pointer; }
+.games-page .game-help summary::-webkit-details-marker { display: none; }
+.games-page .game-help summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 6px 0 0; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.games-page .game-help details[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.games-page .game-help details p { padding-bottom: 14px; }
+
+/* Options: labelled selects on any tile. */
+.game-options { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-4); }
+.game-options label { display: grid; gap: 6px; min-width: 0; font: 700 var(--text-label)/1.3 var(--font-sans); }
+.games-page select {
+    max-width: 100%; min-height: 44px; padding: 8px 12px;
+    border: 2px solid var(--ink-3); border-radius: var(--radius-s);
+    background-color: var(--sheet); color: var(--ink);
+    font: 600 15px/1.3 var(--font-sans); cursor: pointer;
+}
+.games-page select:hover:not(:disabled) { border-color: var(--ink); }
+.games-page select:disabled { opacity: .5; cursor: default; }
+.games-page input[type="radio"], .games-page input[type="checkbox"] { accent-color: var(--signal-edge); }
+
+/* Scores: white panels on the board tile, figures in the sky family's ink. */
+.game-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); gap: var(--space-2); margin: 0; }
+.game-stats > div { display: grid; align-content: start; gap: 4px; min-width: 0; padding: 12px 16px 14px; border-radius: var(--radius-m); background: var(--sheet); }
+.game-stats dt { color: var(--ink-2); font: 700 var(--text-label)/1.3 var(--font-sans); }
+.game-stats dd { margin: 0; color: var(--sky-ink); font: 800 clamp(30px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: var(--track-figure); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Buttons: the shared flat pills. Primary takes the tile's action colour (lime, or night on a
+   bright tile); secondary is a 2px outline in the tile's text colour. */
+.game-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.games-page .game-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 22px;
+    border: 2px solid var(--action-edge); border-radius: var(--radius-pill);
+    background: var(--action); color: var(--on-action);
+    font: 700 16px/1.2 var(--font-sans); text-align: center;
+}
+.games-page .game-button:hover:not(:disabled) { background: var(--white); color: var(--night); }
+.games-page .game-button.secondary { border-color: currentColor; background: transparent; color: var(--fg); }
+.games-page .game-button.secondary:hover:not(:disabled), .games-page .game-button.secondary[aria-pressed="true"] { background: var(--fg); color: var(--surface); }
 .games-page .game-button:disabled { opacity: .45; cursor: default; }
-.games-page select { max-width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); color: var(--ink); font: inherit; }
-.games-page input { accent-color: var(--clay); }
-.game-stats { display: flex; flex-wrap: wrap; gap: 18px 30px; margin: 0 0 18px; }
-.game-stats > div { min-width: 60px; }
-.game-stats dt { color: var(--muted); font-size: 12px; }
-.game-stats dd { margin: 2px 0 0; font: 600 27px/1.3 var(--font-serif); font-variant-numeric: tabular-nums; }
-.games-page .game-status { min-height: 3.4em; font-size: 14px; line-height: 1.7; margin: 16px 0; }
-.game-help { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 32px; }
-.game-help h2 { font-size: 21px; margin: 0 0 14px; }
-.game-help p, .game-help li { font-size: 13px; line-height: 1.8; color: var(--muted); }
-.game-help ul { padding-left: 18px; }
-.game-help a { color: var(--ink); }
-.games-page .game-credit { font-size: 11px; line-height: 1.8; color: var(--muted); }
-.games-page noscript p { padding: 16px; border: 1px solid var(--clay); }
-.games-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.games-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: end; padding: 22px 0 54px; }
-.games-hero h1 { font: 600 clamp(48px, 6.2vw, 82px)/1.1 var(--font-serif); letter-spacing: -.05em; margin: 0; max-width: 10ch; }
-.games-hero p { color: var(--muted); line-height: 1.9; max-width: 40ch; margin: 0 0 4px; }
-.games-catalogue { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; margin: 0; padding: 0; list-style: none; }
-.games-catalogue > li { border-top: 1px solid var(--line); }
-.game-entry { display: grid; grid-template-columns: 120px 1fr; gap: 28px; padding: 30px 0 34px; text-decoration: none; height: 100%; }
-.game-entry h2 { font: 600 28px/1.3 var(--font-serif); letter-spacing: -.035em; margin: 0 0 9px; }
-.game-entry p { font-size: 13px; line-height: 1.8; color: var(--muted); margin: 0 0 12px; }
-.game-entry .entry-action { color: var(--clay); font-size: 12px; display: inline-flex; align-items: center; min-height: 32px; }
-.game-entry:hover h2 { color: var(--clay); }
-.game-preview { display: grid; width: 120px; height: 120px; align-self: start; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
-.preview-tetris { grid-template-columns: repeat(5,1fr); grid-template-rows: repeat(5,1fr); gap: 3px; padding: 6px; }
-.preview-tetris i { background: #8c9e72; border-radius: 1px; }
-.preview-tetris i:nth-child(-n+4) { background: #e39a74; }
-.preview-chess { grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr); background: #d6bb94; color: #34281b; }
-.preview-chess i { display: grid; place-items: center; font: normal 26px/1 Georgia,serif; }
-.preview-chess i:nth-child(8n+2), .preview-chess i:nth-child(8n+4), .preview-chess i:nth-child(8n+5), .preview-chess i:nth-child(8n+7) { background: #e7decf; }
-.preview-flow { position: relative; background: var(--surface); }
-.preview-flow svg { width: 100%; height: 100%; }
-.preview-tictactoe { grid-template-columns: repeat(3,1fr); grid-template-rows: repeat(3,1fr); gap: 1px; background: var(--line); }
-.preview-tictactoe i { display: grid; place-items: center; font: normal 28px/1 var(--font-serif); background: var(--surface); color: var(--clay); }
-.preview-2048 { grid-template-columns: 1fr 1fr; gap: 5px; padding: 7px; }
-.preview-2048 i { display: grid; place-items: center; font: normal 600 23px/1 var(--font-serif); color: #342b21; background: #ddd4c5; border-radius: 2px; }
-.preview-2048 i:nth-child(2) { background: #d6bb94; }.preview-2048 i:nth-child(3) { background: #8c9e72; }.preview-2048 i:nth-child(4) { background: #f0d184; font-size: 17px; }
-.preview-doom { place-items: center; font: 600 32px/1 var(--font-serif); letter-spacing: -.06em; color: #e39a74; background: #24211d; }
-.preview-snake svg, .preview-connect svg { width: 100%; height: 100%; }
-.preview-mines { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2px; padding: 5px; }
-.preview-mines i { display: grid; place-items: center; font: normal 600 24px/1 var(--font-serif); color: var(--muted); }
-.preview-mines .covered { background: var(--surface-hi); border: 1px solid var(--line); border-radius: 2px; }
-.preview-mines .flagged { color: var(--clay); }
-.preview-connect .disc-0 { fill: var(--bg); stroke: var(--line); stroke-width: 1; }
-.preview-connect .disc-1 { fill: var(--clay); }
-.preview-connect .disc-2 { fill: none; stroke: var(--ink); stroke-width: 3; }
-.games-origin { border-block: 1px solid var(--line); padding: 28px 0; margin: 20px 0 56px; display: grid; grid-template-columns: 1fr 2fr; gap: 48px; }
-.games-origin h2 { font-size: 24px; margin: 0; }.games-origin p { font-size: 13px; line-height: 1.9; color: var(--muted); max-width: 70ch; margin: 0; }
+.games-page .game-status { min-height: 3.1em; font-size: 16px; line-height: 1.55; }
+
+/* The board frame: a white board with rounded corners on the tinted tile. */
+.game-frame { position: relative; overflow: hidden; border-radius: var(--radius-m); background: var(--sheet); }
+.game-side { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+
+/* From 1200px the board tile is a console: the board on the left; its readouts, controls and pad
+   in a column on the right; notes and status across the foot. The DOM keeps reading order
+   (readouts, controls, board, pad), which is how the tile stacks on smaller screens. Rows pack at
+   the top, so when the tile stretches to its neighbours the spare height falls below the notes. */
+@media (min-width: 1200px) {
+    .game-layout { --board-tile: 780px; }
+    /* The stats and controls come before the board in the markup (and on phones, above it), so
+       beside the board they stand on its left: reading and Tab order run from the controls to the
+       board, and the touch pad sits under the controls. */
+    .game-console { display: grid; grid-template-columns: var(--side, 12rem) minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; align-items: start; gap: var(--space-4); }
+    .game-console > * { grid-column: 1 / -1; }
+    .game-console > .game-side { grid-column: 1; grid-row: 1; }
+    .game-console > .game-pad { grid-column: 1; grid-row: 2; width: 100%; }
+    .game-console > .game-board-area { grid-column: 2; grid-row: 1 / span 3; }
+    /* Chess puts its board first in the markup, so there the board keeps the left. */
+    .chess-panel.game-console { grid-template-columns: minmax(0, 1fr) var(--side, 12rem); }
+    .chess-panel.game-console > .game-side { grid-column: 2; }
+    .chess-panel.game-console > .game-board-area { grid-column: 1; }
+    .game-console .game-stats { grid-template-columns: minmax(0, 1fr); }
+    .game-console .game-side .game-controls { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Direction pads and touch controls: white keys on the tint with drawn arrows. */
+.game-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); width: min(100%, 248px); margin-inline: auto; }
+.game-pad [data-direction="up"] { grid-column: 2; }
+.game-pad [data-direction="left"] { grid-column: 1; }
+.game-pad button {
+    display: grid; place-items: center; min-width: 0; min-height: 52px; padding: 0;
+    border: 0; border-radius: var(--radius-m); background: var(--sheet); color: var(--ink);
+    touch-action: manipulation;
+}
+.game-pad button::before, .key-arrow::before {
+    content: ""; width: 22px; height: 22px; background: currentColor;
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+    transform: rotate(var(--turn, 0deg));
+}
+.game-pad button:hover:not(:disabled) { background: var(--ink); color: var(--sheet); }
+.game-pad button:disabled { opacity: .5; cursor: default; }
+[data-direction="up"], [data-action="up"], .key-arrow.up { --turn: -90deg; }
+[data-direction="down"], [data-action="down"], .key-arrow.down { --turn: 90deg; }
+[data-direction="left"], [data-action="left"], .key-arrow.left { --turn: 180deg; }
+
+/* Key guides: the key on the left in a small cap, what it does on the right. */
+.game-keys { display: grid; gap: 0; margin: 0; }
+.game-keys > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); align-items: center; gap: 12px; min-height: 44px; padding-block: 6px; border-top: 1px solid var(--line); }
+.game-keys > div:last-child { border-bottom: 1px solid var(--line); }
+.game-keys dt { color: var(--fg-2); font-weight: 700; font-size: var(--text-small); line-height: 2.2; }
+.game-keys dd { margin: 0; font-size: 16px; }
+.game-keys kbd {
+    display: inline-grid; place-items: center; min-width: 30px; min-height: 28px; padding: 0 8px; vertical-align: middle;
+    border: 1.5px solid var(--fg-3); border-radius: var(--radius-s); color: var(--fg);
+    font: 700 var(--text-label)/1 var(--font-sans);
+}
+.key-arrow::before { width: 15px; height: 15px; }
+
+/* The footer's way back, with a drawn arrow. */
+.games-back { gap: 10px; }
+.games-back::before {
+    content: ""; flex: none; width: 16px; height: 16px; background: currentColor;
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+    transform: scaleX(-1);
+}
+
+/* The collection: a sky title tile, one tile per game, and a note on where the games began. */
+.games-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: var(--space-5) var(--space-7); margin-top: 0; }
+.games-hero h1 { max-width: 11ch; }
+.page-intro.games-hero > p { margin: 0 0 6px; }
+.games-catalogue { margin: var(--gap) 0 0; padding: 0; list-style: none; }
+.games-catalogue > li { grid-column: span 4; }
+.game-tile { gap: var(--space-3); }
+.game-stage { display: grid; place-items: center; height: clamp(176px, 15vw, 212px); margin-bottom: var(--space-2); border-radius: var(--radius-m); background: var(--sunk); }
+.game-tile h2 { font: 760 var(--title-m)/1.08 var(--font-display); letter-spacing: var(--track-title); }
+.game-tile p { color: var(--fg-2); line-height: 1.5; }
+.game-play { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; min-height: 44px; margin-top: auto; font-weight: 700; }
+/* ::after is the whole-tile overlay (site.css), so the arrow is ::before, ordered after the text. */
+.game-play::before {
+    content: ""; order: 1; flex: none; width: 16px; height: 16px; background: currentColor;
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+}
+.games-origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--space-3) var(--space-7); margin-top: var(--gap); }
+.games-origin h2 { font: 760 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); }
+.games-origin p { max-width: 68ch; font-size: var(--text-body); line-height: 1.6; }
+
+/* Previews: small boards drawn in each game's own colours. */
+.game-preview { display: block; width: clamp(128px, 10.5vw, 152px); height: auto; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius-s); background: var(--sheet); }
+.game-preview svg { display: block; width: 100%; height: 100%; }
+.game-preview .cell { fill: var(--sunk); stroke: var(--rule); }
+.game-preview .ink { fill: var(--ink); }
+.game-preview .ink-2 { fill: var(--ink-2); }
+.game-preview .ink-line { fill: none; stroke: var(--ink); }
+.game-preview .night-line { fill: none; stroke: var(--night); }
+.game-preview .rule-line { fill: none; stroke: var(--rule-strong); }
+.game-preview .signal { fill: var(--signal-fill); }
+.game-preview .signal-text { fill: var(--signal); }
+.game-preview .sheet { fill: var(--sheet); }
+.game-preview .white { fill: var(--white); }
+.game-preview .night { fill: var(--night); }
+.game-preview text { font-family: var(--font-display); font-weight: 800; letter-spacing: var(--track-figure); text-anchor: middle; dominant-baseline: central; }
+.preview-snake .body { fill: none; stroke: var(--snake-body); }
+.preview-connect .hole { fill: var(--paper); stroke: var(--rule-strong); }
+.preview-connect .ring { fill: none; stroke: var(--ink); }
+.preview-flow { --flow-a: #b0105a; --flow-b: #0b6fb8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .preview-flow { --flow-a: #ffa3d6; --flow-b: #92d8ff; } }
+:root[data-theme="dark"] .preview-flow { --flow-a: #ffa3d6; --flow-b: #92d8ff; }
+.preview-flow .path-a { fill: none; stroke: var(--flow-a); }
+.preview-flow .path-b { fill: none; stroke: var(--flow-b); }
+.preview-flow .dot-a { fill: var(--flow-a); }
+.preview-flow .dot-b { fill: var(--flow-b); }
+.preview-flow .letter { fill: var(--sheet); font-family: var(--font-sans); font-weight: 700; letter-spacing: 0; }
+.preview-tetris .t { fill: #d6146a; }
+.preview-tetris .i { fill: #58c2ff; }
+.preview-tetris .o { fill: #1ed18c; }
+.preview-tetris .j { fill: #2440ff; }
+.preview-tetris .ghost { fill: none; stroke: #d6146a; stroke-width: 1.5; }
+.preview-chess .light { fill: #ebddff; }
+.preview-chess .dark { fill: #b082fa; }
+.preview-chess .current { fill: #58c2ff; }
+.preview-chess .piece { fill: #0b0f2e; font: 26px/1 Georgia, "Times New Roman", serif; letter-spacing: 0; }
+.preview-tictactoe .win { fill: var(--signal-fill); }
+.preview-tictactoe .x-win { fill: none; stroke: var(--white); }
+.preview-tictactoe .o { fill: none; stroke: var(--ink); }
+.preview-2048 .two { fill: #e3e6f3; }
+.preview-2048 .four { fill: #d3eeff; }
+.preview-2048 .pink { fill: #d6146a; }
+.preview-2048 .cobalt { fill: #2440ff; }
+.preview-doom { border-color: var(--navy-edge); background: var(--navy); }
+.preview-doom text { letter-spacing: var(--track-display); }
+
+@media (max-width: 1099px) {
+    .games-catalogue > li { grid-column: span 2; }
+    .games-origin { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 860px) {
-  .game-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 6px; }
-  .games-page .game-intro h1 { font-size: clamp(40px, 8vw, 64px); margin-bottom: 15px; }
-  .games-page .game-intro > p { max-width: 60ch; font-size: 14px; }
-  .games-page .game-intro .game-deck { font-size: 23px; }
-  .game-panel { width: 100%; max-width: 540px; margin-inline: auto; }
-  .games-hero { gap: 30px; }.games-catalogue { column-gap: 30px; }
-  .game-entry { grid-template-columns: 86px 1fr; gap: 18px; }.game-preview { width: 86px; height: 86px; }
-  .game-entry h2 { font-size: 23px; }.preview-2048 i { font-size: 18px; }.preview-2048 i:nth-child(4) { font-size: 12px; }.preview-doom { font-size: 24px; }
+    .game-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "panel" "help"; grid-template-rows: auto; }
+    /* A full-width board would outgrow a tablet's screen. */
+    .game-board-area { width: 100%; max-width: 560px; margin-inline: auto; }
+    .games-hero { grid-template-columns: minmax(0, 1fr); }
+    .games-catalogue > li { grid-column: span 3; }
 }
-@media (max-width: 620px) {
-  .games-page .game-breadcrumb { min-height: 56px; font-size: 11px; }
-  .games-hero { grid-template-columns: 1fr; gap: 22px; padding: 12px 0 36px; }.games-hero p { font-size: 14px; }
-  .games-catalogue { grid-template-columns: 1fr; }.game-entry { grid-template-columns: 90px 1fr; gap: 20px; padding-block: 24px; }
-  .game-preview { width: 90px; height: 90px; }.games-origin { grid-template-columns: 1fr; gap: 16px; margin-bottom: 35px; }
+/* Nine games in two columns leave one over: it takes the full width, preview beside text. */
+@media (min-width: 640px) and (max-width: 860px) {
+    .games-catalogue > li:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-content: start; column-gap: var(--space-5); }
+    .games-catalogue > li:last-child:nth-child(odd) .game-stage { grid-row: 1 / span 3; margin: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .games-page *, .games-page *::before, .games-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 639px) {
+    .games-page .game-panel { --pad: 12px; }
+    .games-page .game-stats > div { padding: 10px 12px 12px; }
+    .game-tile { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto 1fr; align-items: start; column-gap: var(--space-4); row-gap: 6px; }
+    .game-stage { grid-row: 1 / span 3; height: auto; margin: 0; background: none; }
+    .game-preview { width: 88px; }
+    .game-tile h2 { font-size: 22px; }
+    .game-tile p { font-size: 16px; }
+    .game-play { margin-top: 0; }
+}
+@media (max-width: 380px) {
+    .game-tile { grid-template-columns: 72px minmax(0, 1fr); column-gap: var(--space-3); }
+    .game-preview { width: 72px; }
+}
+@media (forced-colors: active) {
+    .game-pad button::before, .key-arrow::before, .games-back::before, .game-play::before { forced-color-adjust: none; background: CanvasText; }
+    .game-stats > div, .game-frame, .game-pad button { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .games-page *, .games-page *::before, .games-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

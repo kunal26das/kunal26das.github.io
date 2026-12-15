@@ -1,18 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="clay" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#C2613F"/>
-      <stop offset="0.55" stop-color="#DB7E5A"/>
-      <stop offset="1" stop-color="#E3954E"/>
-    </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="16" y="16" width="480" height="480" rx="132" fill="url(#clay)"/>
-  <rect x="16" y="16" width="480" height="480" rx="132" fill="url(#sheen)"/>
-  <text x="256" y="352" text-anchor="middle"
-        font-family="Georgia, 'Times New Roman', serif" font-weight="700"
-        font-size="288" letter-spacing="-14" fill="#FBF7EF">KD</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><title>Kunal Das</title><rect width="512" height="512" rx="102.4" fill="#2440ff"/><path fill="#ffffff" d="M64 352V160H110.85V244Q125.09 237.66 137.25 228.1Q149.41 218.54 158.8 207.2Q168.19 195.86 174.54 183.77Q180.88 171.68 183.78 160H237.85Q234.36 173.5 226.41 187.35Q218.46 201.19 207.45 213.83Q196.44 226.47 183.77 236.35Q171.1 246.22 158.16 252.05V256.34Q171.42 256.29 181.79 259.23Q192.17 262.16 200.14 268.3Q208.11 274.44 214.02 283.59Q219.92 292.75 224.51 305.41L241.05 352H187.84L177.07 313.72Q173.61 301.01 167.69 293.62Q161.77 286.23 152.24 282.9Q142.71 279.57 127.71 279.57H110.85V352ZM288 352V160H357.62Q393.34 160 415.99 171.35Q438.64 182.69 449.24 203.78Q459.84 224.87 459.84 254.25Q459.84 276.95 454.33 293.53Q448.82 310.11 439.52 321.31Q430.22 332.52 418.18 339.35Q406.13 346.18 392.91 349.09Q379.69 352 366.62 352ZM334.85 314.13H365.16Q380.43 314.13 390.58 307.79Q400.74 301.45 405.85 288.68Q410.97 275.91 410.97 256.58Q410.97 241.13 407.77 230.08Q404.57 219.02 398.19 211.92Q391.8 204.81 382.1 201.34Q372.39 197.87 359.38 197.87H334.85Z"/></svg>
