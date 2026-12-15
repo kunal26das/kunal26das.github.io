@@ -1,0 +1,379 @@
+/* Homepage. Builds on the Bento design system in site.css: tiles, tones, figures, chips, module
+   grids, buttons and the focus ring come from there. This file places the homepage's bentos (each
+   written in reading order, which is also the phone order) and styles what only the homepage has:
+   the hero, the platform stack, the role blocks, the app tiles and the article tiles.
+
+   Colour meanings: each employer's tiles are in its own family (Flickerwall magenta, Licious
+   cobalt, Wish teal, Alle violet, Koo emerald, Powerplay pink); the stack is cobalt only; libraries and articles are sky; apps sit on
+   neutral sheets with their own icons and screenshots; navy is dark tiles; lime is the primary
+   action alone. */
+
+
+/* Hero ------------------------------------------------------------------------------------ */
+
+/* Reading order headline, "#1", city, stack; placed by named areas. It fits a 1440×800 window
+   under the header: the headline in two lines, "#1" beside its sentence, a content-sized stack. */
+.hero { padding-top: var(--gap); }
+.hero-grid {
+    grid-template-areas:
+        "head head head head head head head head stack stack stack stack"
+        "one  one  one  one  one  city city city stack stack stack stack";
+}
+.hero-head { grid-area: head; }
+.hero-one { grid-area: one; --num-max: 128px; }
+.hero-city { grid-area: city; }
+.hero-stack { grid-area: stack; }
+.hero-id { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.hero-id strong { font: 800 clamp(22px, 1.9vw, 27px)/1.1 var(--font-display); }
+.hero-id span { font-weight: 600; font-size: var(--text-body); }
+.hero-title { max-width: 12.5em; font: 800 var(--display-xl)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.hero-head .lede { max-width: 54ch; }
+.hero-head .button-row { margin-top: auto; }
+.hero-one .stat-text { max-width: 30ch; font-size: var(--text-lede); line-height: 1.4; }
+.hero-city { justify-content: space-between; }
+.hero-city .num.small { font-variant-numeric: tabular-nums; }
+.hero-city .stat-text { font-size: var(--text-small); font-weight: 600; }
+
+
+/* The platform stack: cobalt shades only. Solid layers are work Kunal built or runs, each a link
+   with its work named and a drawn chevron; product features are outlined chips; the runtimes are
+   one flat navy band. */
+.stack { gap: 8px; }
+.stack-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.stack-title { font: 800 var(--title-s)/1.15 var(--font-display); }
+.stack-subtitle { color: var(--fg-2); font-weight: 600; }
+.stack-features { display: grid; gap: 6px; padding: 10px 12px 12px; border: 1.5px solid var(--rule-strong); border-radius: var(--radius-m); }
+.stack-features p { color: var(--fg-2); font-size: var(--text-label); font-weight: 700; }
+.stack-features .chip { min-height: 28px; padding: 2px 10px; }
+.stack-layers { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.stack-layers a {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2px 10px;
+    min-height: 64px; padding: 10px 16px 11px;
+    border-radius: var(--radius-m); background: var(--cobalt); color: var(--white); text-decoration: none;
+}
+.stack-layers a::after {
+    content: ""; grid-column: 3; grid-row: 1 / span 2; width: 9px; height: 9px; margin-right: 4px;
+    border: solid currentColor; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg);
+}
+.stack-layers strong { grid-column: 1; grid-row: 1; font: 760 clamp(18px, 1.4vw, 20px)/1.15 var(--font-display); }
+.stack-proof { grid-column: 1 / span 2; grid-row: 2; font-size: var(--text-label); line-height: 1.32; }
+/* Built or ran: a small pill on the name's line, so the proof keeps the full width beneath. */
+.stack-work {
+    grid-column: 2; grid-row: 1; justify-self: end; padding: 2px 9px; border-radius: var(--radius-pill);
+    background: rgb(11 15 46 / 0.24); font: 700 var(--text-label)/1.25 var(--font-sans);
+}
+.stack-layers a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+.stack-base {
+    display: flex; justify-content: space-around; gap: 8px; margin: 0; padding: 11px 12px; list-style: none;
+    border: 1px solid var(--navy-edge); border-radius: var(--radius-m); background: var(--navy); color: var(--white);
+    font: 700 var(--text-label)/1.3 var(--font-sans);
+}
+.stack figcaption { margin-top: auto; color: var(--fg-2); font-size: 16px; line-height: 1.45; }
+
+
+/* Sections -------------------------------------------------------------------------------- */
+
+.home-section { padding-top: var(--section-space); }
+.section-head {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3) var(--gap);
+    align-items: end; margin-bottom: clamp(20px, 2.6vw, 36px);
+}
+.section-head h2 { font: 800 var(--display-l)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.section-intro { display: grid; gap: var(--space-3); padding-bottom: 6px; }
+.section-intro > p:first-child { max-width: 50ch; color: var(--ink-2); font-size: var(--text-lede); line-height: 1.5; }
+.section-intro .module-legend .module-grid { width: 40px; }
+.section-more { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: var(--space-4); font-weight: 700; }
+.section-more a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px; }
+.group-title { margin: var(--space-7) 0 var(--space-4); font: 800 var(--title-l)/1.05 var(--font-display); letter-spacing: var(--track-title); }
+.section-head + .group-title { margin-top: 0; }
+
+
+/* Experience: one block of tiles per role ------------------------------------------------- */
+
+/* The role tile in the family's fill, a figure tile in its deep shade for each primary figure,
+   and one list tile in its tint. Every other role is mirrored, so the role tiles zigzag. */
+.roles { display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.role-block > .role-tile { grid-area: role; }
+.role-block > :nth-child(1 of .role-figure) { grid-area: f1; }
+.role-block > :nth-child(2 of .role-figure) { grid-area: f2; }
+.role-block > :nth-child(3 of .role-figure) { grid-area: f3; }
+.role-block > .role-more { grid-area: more; }
+/* Each row pairs tiles of similar height, so no tile is left with an empty middle. With three
+   figures, both rows share one column split: seven and five, then eight and four once the shell
+   is at its widest, where the third figure's shorter words need the narrower column. */
+.role-block.figures-3 {
+    grid-template-areas:
+        "role role role role role role role f1 f1 f1 f1 f1"
+        "f2 f2 f2 f2 f2 f2 f2 f3 f3 f3 f3 f3"
+        "more more more more more more more more more more more more";
+}
+.role-block.figures-3.flip {
+    grid-template-areas:
+        "f1 f1 f1 f1 f1 role role role role role role role"
+        "f2 f2 f2 f2 f2 f3 f3 f3 f3 f3 f3 f3"
+        "more more more more more more more more more more more more";
+}
+@media (min-width: 1440px) {
+    .role-block.figures-3 {
+        grid-template-areas:
+            "role role role role role role role role f1 f1 f1 f1"
+            "f2 f2 f2 f2 f2 f2 f2 f2 f3 f3 f3 f3"
+            "more more more more more more more more more more more more";
+    }
+    .role-block.figures-3.flip {
+        grid-template-areas:
+            "f1 f1 f1 f1 role role role role role role role role"
+            "f2 f2 f2 f2 f3 f3 f3 f3 f3 f3 f3 f3"
+            "more more more more more more more more more more more more";
+    }
+}
+.role-block.figures-2 {
+    grid-template-areas:
+        "role role role role role role role f1 f1 f1 f1 f1"
+        "role role role role role role role f2 f2 f2 f2 f2"
+        "more more more more more more more more more more more more";
+}
+.role-block.figures-2.flip {
+    grid-template-areas:
+        "f1 f1 f1 f1 f1 role role role role role role role"
+        "f2 f2 f2 f2 f2 role role role role role role role"
+        "more more more more more more more more more more more more";
+}
+.role-block.figures-1 {
+    grid-template-areas:
+        "role role role role role role role f1 f1 f1 f1 f1"
+        "role role role role role role role more more more more more";
+}
+.role-block.figures-1.flip {
+    grid-template-areas:
+        "f1 f1 f1 f1 f1 role role role role role role role"
+        "more more more more more role role role role role role role";
+}
+.role-block.figures-0 { grid-template-areas: "role role role role role role role role role role role role" "more more more more more more more more more more more more"; }
+
+.role-company { font: 800 var(--display-m)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.role-title { margin-top: -6px; font: 700 var(--title-s)/1.2 var(--font-sans); }
+.role-context { max-width: 48ch; }
+.role-notes { max-width: 56ch; }
+.role-grid { display: grid; justify-items: start; gap: var(--space-2); padding-top: var(--space-2); }
+.role-grid .module-grid { --grid-width: 100%; }
+.role-tile .chips { margin-top: var(--space-1); }
+.role-links { margin-top: -6px; }
+/* A codebase too big for one row keeps its squares near the size of the others'. */
+.role-block.figures-0 > .role-tile {
+    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-content: start; column-gap: var(--space-7);
+}
+.role-block.figures-0 > .role-tile > * { grid-column: 1; }
+.role-block.figures-0 > .role-tile > .role-grid { grid-column: 2; grid-row: 1 / span 6; align-self: center; margin: 0; padding: 0; }
+
+.role-figure .num { margin-top: var(--space-1); }
+.role-figure > .stat-text { font-size: var(--text-lede); line-height: 1.4; }
+.role-more { gap: var(--space-5); }
+.role-group { display: grid; gap: var(--space-2); }
+.figure-set { display: grid; gap: var(--space-3); }
+.stat-list.compact { --stat-min: 5.5rem; }
+.role-points { display: grid; gap: var(--space-2); max-width: 60ch; margin: 0; padding: 0; list-style: none; }
+.role-points li { position: relative; padding-left: 20px; }
+.role-points li::before {
+    content: ""; position: absolute; left: 1px; top: 0.6em; width: 8px; height: 8px;
+    border-radius: 2px; background: var(--figure);
+}
+.role-figure .role-points { margin-top: var(--space-1); font-size: 16px; line-height: 1.5; }
+/* A list tile across the whole block sets its parts side by side, and its figures across its width. */
+.role-block:is(.figures-3, .figures-2, .figures-0) > .role-more {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-content: start; align-items: start; gap: var(--space-5) var(--space-7);
+}
+.role-block:is(.figures-3, .figures-2, .figures-0) > .role-more .stat-list { max-width: none; }
+
+
+/* Projects: apps on neutral sheets, then libraries and experiments in sky -------------------- */
+
+.apps, .experiments, .articles { margin: 0; padding: 0; list-style: none; }
+.apps > * { grid-column: span 6; }
+.app-tile { overflow: hidden; }
+.app-copy { display: grid; align-content: start; gap: var(--space-3); }
+.app-name { display: flex; align-items: center; gap: 16px; }
+.app-name h4 { font: 800 var(--display-m)/1 var(--font-display); letter-spacing: var(--track-display); }
+.app-icon { flex: none; width: 64px; height: 64px; border-radius: 16px; }
+.app-built { margin-top: -4px; color: var(--fg-2); font-size: var(--text-small); font-weight: 700; }
+.app-copy .link-row { margin-top: -4px; }
+/* Screenshots stand in a row like phones, running off the tile's bottom edge. */
+.app-screens {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: var(--space-4);
+    margin: auto 0 calc(-1 * var(--pad) - 48px); padding: var(--space-3) 0 0; list-style: none;
+}
+.app-screens img {
+    display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+    border: 5px solid var(--night); border-radius: 26px; background: var(--night);
+}
+.app-screens li:nth-child(2) { margin-top: -16px; }
+/* One screenshot stands beside the words; an app with none shows its icon large. */
+.app-tile.one-screen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 12.5rem); column-gap: var(--space-6); }
+.app-tile.one-screen .app-screens { grid-template-columns: minmax(0, 1fr); margin: 0 0 calc(-1 * var(--pad) - 72px); padding: 0; }
+.app-tile:not(.has-screens) .app-copy { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-6); }
+.app-tile:not(.has-screens) .app-copy > * { grid-column: 1; }
+.app-tile:not(.has-screens) .app-name { display: contents; }
+.app-tile:not(.has-screens) .app-icon { grid-column: 2; grid-row: 1 / span 4; width: 112px; height: 112px; border-radius: 28px; }
+
+.experiments > * { grid-column: span 4; }
+.experiment h4 { font: 800 var(--title-l)/1.05 var(--font-display); letter-spacing: var(--track-title); }
+.experiment .tile-text { max-width: 40ch; }
+.experiment .link-row { margin-top: auto; }
+/* GitHub closes the libraries as a navy band across the row, its title and link on one line
+   where they fit. The libraries go three to a row; the last two share a row, or one alone takes it. */
+.github-tile { flex-flow: row wrap; align-items: baseline; justify-content: space-between; column-gap: var(--space-5); }
+@media (min-width: 1100px) {
+    .experiments > .github-tile, .experiments > :nth-child(3n + 1):nth-last-child(2) { grid-column: 1 / -1; }
+    .experiments > :nth-child(3n + 1):nth-last-child(3), .experiments > :nth-child(3n + 2):nth-last-child(2) { grid-column: span 6; }
+}
+.github-tile a { font: 800 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); overflow-wrap: anywhere; }
+
+
+/* Writing: the newest article large, with its sections; the rest smaller -------------------- */
+
+.articles > :nth-child(1) { grid-column: span 6; grid-row: span 2; }
+.articles > :nth-child(2) { grid-column: span 6; }
+.articles > :nth-child(n + 3) { grid-column: span 3; }
+.article-name { font: 800 var(--title-m)/1.08 var(--font-display); letter-spacing: var(--track-title); }
+.article-tile.newest .article-name { font-size: var(--title-l); }
+.article-tile.newest .tile-text { font-size: var(--text-lede); }
+.article-outline { display: grid; gap: var(--space-2); }
+.article-outline ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; counter-reset: section; }
+.article-outline li { counter-increment: section; display: flex; align-items: center; gap: 12px; }
+.article-outline li::before {
+    content: counter(section); display: grid; place-items: center; flex: none; width: 30px; height: 30px;
+    border-radius: var(--radius-s); background: var(--chip); font: 800 15px/1 var(--font-display);
+}
+.article-outline a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.article-facts {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: auto; padding-top: var(--space-3);
+    border-top: 2px solid var(--line); font-size: var(--text-small); font-weight: 700;
+}
+
+
+/* About, on neutral sheets ----------------------------------------------------------------- */
+
+/* About and education on the left, the skills down the right, so the columns end together:
+   halves on wide screens, the skills wider as the window narrows towards the tablet layout. */
+.about-grid {
+    grid-template-areas:
+        "about about about about about about skills skills skills skills skills skills"
+        "edu edu edu edu edu edu skills skills skills skills skills skills";
+}
+@media (min-width: 1100px) and (max-width: 1219px) {
+    .about-grid {
+        grid-template-areas:
+            "about about about about about skills skills skills skills skills skills skills"
+            "edu edu edu edu edu skills skills skills skills skills skills skills";
+    }
+}
+.about-tile { grid-area: about; }
+.education-tile { grid-area: edu; }
+.skills-tile { grid-area: skills; gap: var(--space-5); }
+.about-lead { font: 700 clamp(21px, 1.9vw, 27px)/1.3 var(--font-display); letter-spacing: var(--track-title); }
+.education-degree { font: 800 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); }
+.skills-tile h3 { font: 800 var(--title-l)/1 var(--font-display); letter-spacing: var(--track-title); }
+.skills-tile dl { display: grid; gap: var(--space-4); margin: 0; }
+.skills-tile dt { font: 760 var(--title-s)/1.2 var(--font-display); }
+.skills-tile dd { margin: 4px 0 0; color: var(--fg-2); font-size: 16px; line-height: 1.5; }
+
+
+/* Contact: the cobalt that opens the hero closes the page --------------------------------- */
+
+.contact-tile { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-5) var(--gap); align-items: end; }
+.contact-tile h2 { font: 800 var(--display-l)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.contact-intro { max-width: 44ch; }
+.contact-actions { grid-column: 1 / -1; margin-top: var(--space-4); }
+.contact-actions .button:first-child { max-width: 100%; min-height: 64px; padding: 0 clamp(18px, 5vw, 32px); font-size: clamp(16px, 4.4vw, 20px); }
+.contact-meta { grid-column: 1 / -1; font-weight: 600; font-size: var(--text-small); }
+
+
+/* Motion: one load sequence. The hero's tiles settle, then the stack builds from its base up,
+   all within 700ms. Nothing moves on scroll or on hover, and nothing moves at all for visitors
+   who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-head, .hero-one, .hero-city, .hero-stack { animation: tile-settle 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    .hero-one { animation-delay: 50ms; }
+    .hero-city { animation-delay: 100ms; }
+    .hero-stack { animation-delay: 40ms; }
+    .stack-base, .stack-layers li, .stack-features {
+        animation: layer-build 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        animation-delay: calc(160ms + var(--order, 0) * 56ms);
+    }
+}
+@keyframes tile-settle { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+@keyframes layer-build { from { opacity: 0; transform: translateY(-14px); } }
+
+
+/* Responsive ------------------------------------------------------------------------------ */
+
+@media (max-width: 1099px) {
+    .hero-grid {
+        grid-template-areas:
+            "head head head head head head"
+            "one one one one city city"
+            "stack stack stack stack stack stack";
+    }
+    /* Three figures: the first and third, of similar length, side by side; the second, the
+       longest, and the list across the block. */
+    .role-block.figures-3, .role-block.figures-3.flip {
+        grid-template-areas: "role role role role role role" "f1 f1 f1 f3 f3 f3" "f2 f2 f2 f2 f2 f2" "more more more more more more";
+    }
+    .role-block.figures-2, .role-block.figures-2.flip { grid-template-areas: "role role role role role role" "f1 f1 f1 f2 f2 f2" "more more more more more more"; }
+    .role-block.figures-1, .role-block.figures-1.flip { grid-template-areas: "role role role role role role" "f1 f1 f1 more more more"; }
+    /* Beside a figure tile, a list tile stacks its figures, so the two end level. */
+    .role-block.figures-1 > .role-more .stat-list { grid-template-columns: minmax(0, 1fr); }
+    .role-block.figures-0 { grid-template-areas: "role role role role role role" "more more more more more more"; }
+    .apps > * { grid-column: 1 / -1; }
+    /* A full-width app tile sets its phones beside its words rather than under them. */
+    .app-tile.has-screens:not(.one-screen) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: var(--space-6); }
+    .app-tile.has-screens:not(.one-screen) .app-screens { margin-top: 0; padding-top: 0; }
+    /* Two to a row; one left over takes the row, above the GitHub band. */
+    .experiments > * { grid-column: span 3; }
+    .experiments > .github-tile, .experiments > :nth-last-child(2):nth-child(odd) { grid-column: 1 / -1; }
+    .articles > :nth-child(1), .articles > :nth-child(2) { grid-column: 1 / -1; grid-row: auto; }
+    .articles > :nth-child(n + 3) { grid-column: span 3; }
+    .about-grid { grid-template-areas: "about about about about about about" "edu edu edu edu edu edu" "skills skills skills skills skills skills"; }
+    .skills-tile dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
+}
+@media (max-width: 860px) {
+    .section-head, .contact-tile { grid-template-columns: minmax(0, 1fr); }
+    .role-block.figures-3, .role-block.figures-3.flip {
+        grid-template-areas: "role role role role role role" "f1 f1 f1 f1 f1 f1" "f2 f2 f2 f2 f2 f2" "f3 f3 f3 f3 f3 f3" "more more more more more more";
+    }
+    .role-block.figures-0 > .role-tile { grid-template-columns: minmax(0, 1fr); }
+    .role-block.figures-0 > .role-tile > .role-grid { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 639px) {
+    .hero-one { --num-max: 104px; }
+    .app-tile.has-screens:not(.one-screen) { display: flex; }
+    .app-tile.has-screens:not(.one-screen) .app-screens { margin-top: auto; padding-top: var(--space-3); }
+    /* On a phone the words take the tile's width: a single screenshot stands under them, running
+       off the bottom edge, and an app without screenshots seats its icon in its heading row. */
+    .app-tile.one-screen { display: flex; }
+    .app-tile.one-screen .app-screens { width: min(11rem, 56%); margin: auto auto calc(-1 * var(--pad) - 96px); padding-top: var(--space-3); }
+    .app-tile:not(.has-screens) .app-copy { grid-template-columns: minmax(0, 1fr); }
+    .app-tile:not(.has-screens) .app-name { display: flex; }
+    .app-screens { gap: var(--space-2); }
+    .app-screens img { border-width: 3px; border-radius: 16px; }
+    .app-name h4 { font-size: 34px; }
+    .app-icon, .app-tile:not(.has-screens) .app-icon { grid-column: auto; grid-row: auto; width: 52px; height: 52px; border-radius: 13px; }
+    .skills-tile dl { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+    /* The email button takes its row; the three other links share the next one equally. */
+    .contact-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .contact-actions .button:first-child { grid-column: 1 / -1; }
+    .contact-actions .button:not(:first-child) { padding-inline: var(--space-2); }
+}
+/* The narrowest phones keep "#1" beside its sentence by setting it smaller, so the sentence keeps
+   a readable column; the GitHub handle steps down so it stays on one line; the contact links each
+   take a row. */
+@media (max-width: 359px) {
+    .hero-one { --num-max: 64px; }
+    .hero-one.beside { column-gap: var(--space-3); }
+    .github-tile a { font-size: 20px; }
+    .contact-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+    .app-screens, .stack-work { display: none; }
+    .stack-layers a { border: 1px solid #000; }
+}

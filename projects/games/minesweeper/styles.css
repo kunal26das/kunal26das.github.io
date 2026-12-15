@@ -1,0 +1,20 @@
+/* Minesweeper: covered squares are wells on the white board; opened squares join the board. */
+.mines-layout { --side: 13.5rem; }
+.mines-size select { width: 100%; }
+.mines-board { --columns: 8; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 3px; padding: 6px; border-radius: var(--radius-m); background: var(--sheet); user-select: none; -webkit-user-select: none; }
+.mines-board button { display: grid; place-items: center; min-width: 0; aspect-ratio: 1; padding: 0; border: 1px solid var(--rule); border-radius: 5px; background: var(--sunk); color: var(--ink); font: 800 clamp(14px, 2vw, 24px)/1 var(--font-display); touch-action: manipulation; }
+.mines-board button[data-state='covered']:hover, .mines-board button[data-state='flagged']:hover { border-color: var(--signal); }
+.mines-board button[data-state='open'] { border-color: transparent; background: transparent; cursor: default; }
+.mines-board button[data-state='flagged'], .mines-board button[data-state='correct-flag'] { color: var(--signal); }
+.mines-board button[data-count='1'] { color: var(--ink); }
+.mines-board button[data-count='2'] { color: var(--signal); }
+.mines-board button[data-count='3'], .mines-board button[data-count='4'], .mines-board button[data-count='5'], .mines-board button[data-count='6'], .mines-board button[data-count='7'], .mines-board button[data-count='8'] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.mines-board button[data-state='mine'], .mines-board button[data-state='incorrect-flag'] { background: var(--sheet); color: var(--signal); }
+.mines-board button[data-state='exploded'] { border-color: var(--signal-edge); background: var(--signal-fill); color: var(--on-signal); }
+/* The ring overlaps the neighbouring squares, so the focused square paints above them. */
+.mines-board button:focus-visible { position: relative; z-index: 1; }
+.mines-panel[data-outcome='won'] .mines-board { box-shadow: inset 0 0 0 3px var(--signal-fill); }
+.mines-panel[data-outcome='lost'] .mines-board button, .mines-panel[data-outcome='won'] .mines-board button { cursor: default; }
+.mines-mode { color: var(--fg-2); font-size: var(--text-small); font-weight: 600; }
+.mines-review { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--fg-2); font-size: var(--text-small); }
+@media (max-width: 380px) { .mines-board { gap: 2px; padding: 3px; } }

@@ -1,0 +1,29 @@
+/* Tetris: a tall board with the next piece beside it, and a pad for touch screens. */
+.tetris-layout { --board-tile: 720px; }
+.tetris-actions .game-button { flex: 1 1 0; }
+.tetris-playfield { display: grid; grid-template-columns: minmax(0, 320px) minmax(76px, 112px); justify-content: center; align-items: start; gap: var(--space-4); }
+.tetris-board-wrap { min-width: 0; }
+#tetris-board { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; background: var(--sheet); outline-offset: -4px; }
+.tetris-next { display: grid; gap: 10px; }
+.tetris-next > p { font: 700 var(--text-label)/1.3 var(--font-sans); }
+#tetris-next { display: block; width: 100%; height: auto; border-radius: var(--radius-s); background: var(--sheet); }
+.tetris-next > .tetris-next-hint { padding-top: 6px; color: var(--fg-2); font-weight: 600; line-height: 1.6; }
+.tetris-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 16px; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--sheet) 90%, transparent); color: var(--ink); }
+.tetris-overlay[hidden] { display: none; }
+/* The overlay covers the board, so while the board has focus it repeats the board's inset ring. */
+#tetris-board:focus-visible + .tetris-overlay { box-shadow: inset 0 0 0 4px var(--sheet), inset 0 0 0 6px var(--ink); }
+.tetris-overlay p { max-width: 10ch; font: 800 var(--title-m)/1.08 var(--font-display); letter-spacing: var(--track-title); }
+.tetris-overlay span { max-width: 18ch; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+/* Rotate sits where Up would be, as on the keyboard; Drop runs across the foot. */
+.tetris-touch [data-action="rotate"] { grid-column: 2; }
+.tetris-touch [data-action="rotate"]::before { -webkit-mask-image: var(--rotate-icon); mask-image: var(--rotate-icon); }
+.tetris-touch [data-action="left"] { grid-column: 1; }
+.tetris-touch [data-action="drop"] { grid-column: 1 / -1; font: 700 16px/1.2 var(--font-sans); }
+.tetris-touch [data-action="drop"]::before { content: none; }
+.tetris-instructions { color: var(--fg-2); font-size: 16px; line-height: 1.55; }
+.tetris-help .game-keys { margin: var(--space-2) 0 var(--space-3); }
+@media (max-width: 860px) { .tetris-help { display: none; } }
+@media (max-width: 639px) {
+    .tetris-playfield { grid-template-columns: minmax(0, 1fr) 76px; gap: 12px; }
+    .tetris-next > .tetris-next-hint { display: none; }
+}

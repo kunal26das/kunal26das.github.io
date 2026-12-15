@@ -1,0 +1,204 @@
+/* Involute Explorer. Tokens, type, tiles, header and footer come from /assets/site.css; this file
+   lays out the explorer. It opens on a sky title tile (an experiment); the traced curve takes the
+   signal colour and the base circle emerald, deep in the light theme and its ink in the dark. */
+.involute-page { --curve: var(--signal); --circle: #007a52; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .involute-page { --circle: #5ae6ab; } }
+:root[data-theme="dark"] .involute-page { --circle: #5ae6ab; }
+.involute-page button:disabled, .involute-page input:disabled { opacity: .5; cursor: not-allowed; }
+
+/* The title tile: the name on the left, the line and the way to the mathematics on the right. */
+.intro { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; gap: var(--space-4) var(--space-7); }
+.intro h1 { max-width: 12ch; }
+.intro-copy p { max-width: 34ch; margin-bottom: 4px; font-size: var(--text-lede); line-height: 1.5; }
+.intro-copy a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px; font-weight: 700; }
+.notice { margin: var(--gap) 0 0; padding: 16px 20px; border: 1.5px solid var(--signal-edge); border-radius: var(--radius-m); }
+
+/* The workspace: controls in one tile, the drawing and its measurements in another. */
+.workspace { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: stretch; gap: var(--gap); margin-top: var(--gap); }
+.control-rail { gap: 0; }
+/* Beside the drawing the controls end at their content instead of stretching to the drawing's
+   height, and stay in view under the header while the drawing scrolls past. */
+@media (min-width: 761px) {
+    .control-rail { align-self: start; position: sticky; top: calc(var(--header-h) + var(--gap)); }
+}
+.rail-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.rail-heading h2 { font: 760 var(--title-s)/1.2 var(--font-display); letter-spacing: 0; }
+.field { margin-bottom: 22px; }
+.field label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font: 700 15px/1.3 var(--font-sans); }
+.field output, .symbol { color: var(--curve); font: 700 15px/1.3 var(--font-sans); font-variant-numeric: tabular-nums; }
+.number-field { display: flex; align-items: center; padding-right: 12px; border: 2px solid var(--ink-3); border-radius: var(--radius-s); background: var(--sheet); }
+.number-field:hover { border-color: var(--ink); }
+.number-field input { width: 100%; min-width: 0; padding: 7px 12px; border: 0; border-radius: var(--radius-s); background: none; color: var(--ink); font: 600 20px/1.5 var(--font-sans); font-variant-numeric: tabular-nums; }
+.number-field span { color: var(--ink-3); font: 600 var(--text-label)/1.3 var(--font-sans); }
+.involute-page input[type="range"] {
+    display: block; width: 100%; height: 44px; margin: 0; padding: 0;
+    -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+}
+#radius-range { --fill: 44.44%; }
+#unwind { --fill: 50%; }
+#delta { --fill: 15.73%; }
+.involute-page input[type="range"]::-webkit-slider-runnable-track {
+    box-sizing: border-box; height: 10px; border: 1.5px solid var(--ink-3); border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--signal-fill) var(--fill, 0%), var(--sunk) var(--fill, 0%));
+}
+.involute-page input[type="range"]::-moz-range-track {
+    box-sizing: border-box; height: 10px; border: 1.5px solid var(--ink-3); border-radius: var(--radius-pill); background: var(--sunk);
+}
+.involute-page input[type="range"]::-moz-range-progress { height: 10px; border-radius: var(--radius-pill); background: var(--signal-fill); }
+.involute-page input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 24px; height: 24px; margin-top: -8.5px;
+    border: 3px solid var(--surface); border-radius: 50%; background: var(--signal);
+}
+.involute-page input[type="range"]::-moz-range-thumb {
+    box-sizing: border-box; width: 24px; height: 24px; border: 3px solid var(--surface); border-radius: 50%; background: var(--signal);
+}
+.involute-page input:invalid { outline: 2px solid var(--signal-edge); }
+.hint, .rail-note { margin: 4px 0 0; color: var(--ink-3); font-size: 16px; line-height: 1.5; }
+.range-limits { display: flex; justify-content: space-between; color: var(--ink-3); font: 600 var(--text-label)/1.5 var(--font-sans); font-variant-numeric: tabular-nums; }
+/* The page's primary action: a lime pill with a drawn icon (play, pause, or a step arrow). */
+.play-button {
+    display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; min-height: 48px; margin-top: 16px; padding: 0 20px;
+    border: 2px solid var(--action-edge); border-radius: var(--radius-pill); background: var(--action); color: var(--on-action);
+    font: 700 16px/1.2 var(--font-sans);
+}
+.play-button:hover:not(:disabled) { background: var(--white); color: var(--night); }
+.play-button::before { content: ""; flex: none; width: 14px; height: 14px; background: currentColor; }
+.play-button[data-icon="play"]::before { clip-path: polygon(8% 0, 100% 50%, 8% 100%); }
+.play-button[data-icon="pause"]::before { background: linear-gradient(90deg, currentColor 0 34%, transparent 34% 66%, currentColor 66%); }
+.play-button[data-icon="step"]::before { content: none; }
+.play-button[data-icon="step"]::after { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; }
+.sampling-field { margin-bottom: 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+.check-field { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 16px; font-weight: 600; cursor: pointer; }
+/* The checkbox, drawn from the palette in both themes: an ink-3 square; checked, a signal fill with
+   a white tick inside a signal edge (which keeps 3:1 against the dark sheet). */
+.check-field input {
+    flex: none; box-sizing: border-box; width: 20px; height: 20px; margin: 0;
+    -webkit-appearance: none; appearance: none; border: 2px solid var(--ink-3); border-radius: 5px; background: var(--sheet); cursor: pointer;
+}
+.check-field input:checked {
+    border-color: var(--signal);
+    background: var(--signal-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.rail-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+
+.drawing { gap: 0; padding: 0; overflow: hidden; }
+.drawing-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px 6px; color: var(--ink-3); font-size: var(--text-small); }
+.drawing-top > span:first-child { color: var(--ink); font: 760 var(--title-s)/1.2 var(--font-display); }
+#graph { display: block; flex: 1; width: 100%; min-height: 0; aspect-ratio: 700 / 490; overflow: visible; }
+.grid-line { stroke: var(--rule); stroke-width: .6; opacity: .8; }
+.axis { stroke: var(--rule-strong); stroke-width: 1; }
+.base-circle { fill: var(--circle); fill-opacity: .1; stroke: var(--circle); stroke-width: 1.8; }
+.full-path { fill: none; stroke: var(--curve); stroke-width: 1.5; opacity: .3; }
+.involute-path { fill: none; stroke: var(--curve); stroke-width: 3; stroke-linecap: round; }
+.string-line { stroke: var(--ink); stroke-width: 1.8; }
+.radial-line { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 5 5; }
+.interval-dot { fill: var(--sheet); stroke: var(--curve); stroke-width: 1.3; opacity: .75; }
+.marker-dot { fill: var(--curve); }
+.marker-halo { fill: var(--signal-fill); fill-opacity: .25; }
+.tangent-dot { fill: var(--circle); }
+.centre-dot { fill: var(--ink-3); }
+.svg-label, .point-label { fill: var(--ink-2); font: 600 max(13px, calc(14px / var(--graph-scale, 1))) var(--font-sans); paint-order: stroke; stroke: var(--sheet); stroke-width: 4; stroke-linejoin: round; }
+.point-label { fill: var(--curve); font: 800 max(16px, calc(16px / var(--graph-scale, 1))) var(--font-display); }
+.legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; padding: 8px 20px 18px; color: var(--ink-2); font-size: var(--text-small); font-weight: 600; }
+.legend span { display: flex; align-items: center; gap: 8px; }
+.legend i { display: block; width: 18px; border-top: 2.5px solid; }
+.legend .legend-curve { color: var(--curve); }
+.legend .legend-circle { width: 12px; height: 12px; border: 2px solid var(--circle); border-radius: 50%; }
+.legend .legend-string { color: var(--ink); }
+.legend .legend-radius { border-top: 1.5px dashed var(--ink-3); }
+/* The three measurements: figures on sky-tint panels across the foot of the drawing. */
+.measurements { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding: 0 16px 16px; }
+.measurements > div { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 14px 18px 16px; border-radius: var(--radius-m); background: var(--sky-tint); }
+.measurements dt { display: flex; justify-content: space-between; gap: 8px; color: var(--ink-2); font: 700 var(--text-label)/1.3 var(--font-sans); }
+.measurements dt span { font: 700 var(--text-label)/1.3 var(--font-sans); }
+.measurements dd { margin: 0; color: var(--sky-ink); font: 800 clamp(28px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: var(--track-figure); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The mathematics and the sampled distances, each on its own tile. */
+.details-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: var(--gap); margin-top: var(--gap); }
+.explanation h2 { font: 760 var(--title-l)/1.08 var(--font-display); letter-spacing: var(--track-title); }
+.explanation > p { color: var(--ink-2); }
+.explanation strong { color: var(--ink); font-weight: 700; }
+/* The formula on a navy panel, in the site's text face (JetBrains Mono is for article code). */
+.formula { display: grid; gap: 4px; margin: 6px 0; padding: 18px 22px; border: 1px solid var(--navy-edge); border-radius: var(--radius-m); background: var(--navy); color: var(--white); }
+.formula > span, .formula > small { color: rgb(255 255 255 / 0.8); font: 600 var(--text-label)/1.5 var(--font-sans); }
+.formula > strong { color: var(--white); font: 700 26px/1.4 var(--font-sans); font-variant-numeric: tabular-nums; }
+.math-details { border-block: 1px solid var(--rule); }
+.math-details summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 8px 0; cursor: pointer; font-weight: 700; list-style: none; }
+.math-details summary::-webkit-details-marker { display: none; }
+.math-details summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: -4px 6px 0 0; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.math-details[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.math-details > div { display: grid; gap: 10px; padding: 2px 0 16px; color: var(--ink-2); font-size: 16px; line-height: 1.65; }
+.equations { color: var(--ink); font: 600 17px/1.9 var(--font-sans); font-variant-numeric: tabular-nums; }
+.source-link { display: inline-flex; align-self: flex-start; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px; font-weight: 700; }
+.results-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.results-heading h2 { font: 760 var(--title-l)/1.08 var(--font-display); letter-spacing: var(--track-title); }
+.outline-button {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px;
+    border: 2px solid currentColor; border-radius: var(--radius-pill); background: none; color: var(--fg);
+    font: 700 16px/1.2 var(--font-sans); white-space: nowrap;
+}
+.outline-button::after { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transform: rotate(90deg); }
+.outline-button:hover:not(:disabled) { background: var(--fg); color: var(--surface); }
+.table-note { color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.table-wrap { max-height: 365px; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--rule); border-radius: var(--radius-m); scrollbar-color: var(--rule-strong) var(--sheet); scrollbar-width: thin; }
+.table-wrap table { width: 100%; border-collapse: collapse; font: 500 16px/1.5 var(--font-sans); font-variant-numeric: tabular-nums; }
+.table-wrap th, .table-wrap td { padding: 11px 16px; border-bottom: 1px solid var(--rule); text-align: right; }
+.table-wrap th:first-child, .table-wrap td:first-child { text-align: left; }
+.table-wrap th { position: sticky; top: 0; background: var(--sheet); color: var(--ink-2); font: 700 var(--text-label)/1.6 var(--font-sans); }
+.table-wrap tbody tr:last-child td { border: 0; }
+.table-wrap tbody tr:hover { background: var(--sunk); }
+.table-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 15px; color: var(--ink-3); font-size: var(--text-small); }
+.involute-page .action-status { margin: 0; color: var(--curve); }
+
+@media (max-width: 1000px) {
+    .workspace { grid-template-columns: minmax(0, 250px) minmax(0, 1fr); }
+    .drawing-top { flex-wrap: wrap; padding-inline: 18px; }
+    .drawing-top > span:last-child { display: none; }
+    .measurements > div { padding: 12px 12px 14px; }
+    .measurements dt span { display: none; }
+    .measurements dd { font-size: 24px; }
+    .legend { gap: 8px 16px; }
+}
+@media (max-width: 860px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .details-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+    .svg-label { font-size: max(22px, calc(14px / var(--graph-scale, 1))); }
+    .point-label { font-size: max(26px, calc(16px / var(--graph-scale, 1))); }
+    .workspace { grid-template-columns: minmax(0, 1fr); }
+    .drawing { grid-row: 1; }
+    .drawing-top { padding: 16px 18px 6px; }
+    #graph { flex: none; }
+    .legend { gap: 8px 18px; padding: 8px 18px 16px; }
+    .control-rail { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+    .rail-heading { grid-column: 1 / -1; }
+    .field { margin-bottom: 15px; }
+    .field:nth-of-type(3) { grid-column: 2; grid-row: 2 / 4; }
+    .sampling-field { padding-top: 0; border: 0; }
+    .check-field { grid-column: 2; }
+    .rail-note { grid-column: 1 / -1; }
+    .table-wrap { max-height: 330px; }
+}
+@media (max-width: 480px) {
+    .measurements { gap: 6px; padding: 0 10px 10px; }
+    .measurements > div { padding: 10px 10px 12px; }
+    .measurements dt { min-height: 36px; align-items: start; font-size: var(--text-label); }
+    .measurements dd { font-size: 20px; }
+    .control-rail { display: flex; }
+    .field { margin-bottom: 22px; }
+    .sampling-field { margin-bottom: 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+    .play-button { width: auto; align-self: flex-start; min-width: 200px; }
+}
+@media (forced-colors: active) {
+    .play-button::before, .play-button::after, .outline-button::after { forced-color-adjust: none; background: ButtonText; }
+    .measurements > div, .formula { border: 1px solid CanvasText; }
+    .check-field input { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; }
+    .check-field input:checked { border-color: Highlight; background-color: Highlight; }
+    .involute-page input[type="range"] { forced-color-adjust: none; }
+    .involute-page input[type="range"]::-webkit-slider-runnable-track { border-color: CanvasText; background: linear-gradient(90deg, Highlight var(--fill, 0%), Canvas var(--fill, 0%)); }
+    .involute-page input[type="range"]::-moz-range-track { border-color: CanvasText; background: Canvas; }
+    .involute-page input[type="range"]::-moz-range-progress { background: Highlight; }
+    .involute-page input[type="range"]::-webkit-slider-thumb { border-color: Canvas; background: Highlight; }
+    .involute-page input[type="range"]::-moz-range-thumb { border-color: Canvas; background: Highlight; }
+}
