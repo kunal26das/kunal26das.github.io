@@ -83,12 +83,17 @@ def build():
     check_multidex()
     source = ROOT / "site"
     doom = ROOT / "doom-dist"
+    bounty_app = ROOT / "bounty-dist"
     output = ROOT / "dist"
     projects = project_files()
 
     # Validate inputs before replacing the previous build.
     if not (doom / "index.html").is_file():
         raise SystemExit("Missing build input: doom-dist/index.html")
+    if not (bounty_app / "index.html").is_file():
+        raise SystemExit("Missing build input: bounty-dist/index.html")
+    if (source / "bounty" / "home").exists():
+        raise SystemExit("site/bounty/home must not shadow the Bounty web app published from bounty-dist/")
     for route in ("doom", *PROJECT_ASSETS):
         if (source / route).exists():
             raise SystemExit(f"site/{route} must not shadow the separately managed /{route}/")
@@ -116,6 +121,8 @@ def build():
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, destination)
     shutil.copytree(doom, output / "doom")
+    # The Bounty web app, exported from kunal26das/bounty, sits beside its generated product page.
+    shutil.copytree(bounty_app, output / "bounty" / "home")
     for relative, source_file in projects.items():
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)

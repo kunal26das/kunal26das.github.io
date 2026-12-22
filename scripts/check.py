@@ -28,13 +28,23 @@ from build import PROJECT_ASSETS, ROOT, SEPARATE_PROJECTS, project_files
 
 
 ORIGIN = "https://kunal26das.github.io"
+# Upstream web apps the build copies unchanged: DOOM at /doom/ and the Bounty web app at /bounty/home/.
+UPSTREAM_APPS = {"doom": "doom-dist", "bounty/home": "bounty-dist"}
+
+
+def upstream(relative):
+    """Whether a path relative to the build output belongs to an upstream app."""
+    text = Path(relative).as_posix()
+    return any(text == prefix or text.startswith(prefix + "/") for prefix in UPSTREAM_APPS)
+
+
 CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
 # Addresses other people and stores rely on: app policies registered with Google Play,
 # support and account-deletion pages, product pages and legacy redirects. They must
 # always exist in the build, whatever else changes.
 PROTECTED_ROUTES = (
     "/", "/blog/", "/privacy/", "/resume/", "/games/", "/2048/", "/doom/",
-    "/involute/", "/involute/explorer.html",
+    "/involute/", "/involute/explorer.html", "/bounty/home/",
     "/touche/", "/touche/notification-history/",
     *(f"/{app}/{page}" for app in ("bounty", "multidex-app")
       for page in ("", "privacy/", "terms/", "subscriptions/", "support/", "delete-account/")),
@@ -366,7 +376,7 @@ def design_system_findings(output, pages):
 
     def scope(path):
         relative = path.relative_to(output).as_posix()
-        return relative.split("/", 1)[0] != "doom" and relative != RESUME_PAGE
+        return not upstream(relative) and relative != RESUME_PAGE
 
     def report(path, items):
         seen = set()
@@ -385,7 +395,7 @@ def design_system_findings(output, pages):
                 declared.update(urlsplit(urljoin(ORIGIN + DESIGN_STYLESHEET, url)).path
                                 for url in CSS_URL_PATH.findall(css[start:end]))
     for path, page in pages.items():
-        if path.relative_to(output).parts[0] == "doom":
+        if upstream(path.relative_to(output)):
             continue
         base = ORIGIN + "/" + path.relative_to(output).as_posix()
         preloads = {}
@@ -487,7 +497,7 @@ def check(check_js=False, output=ROOT / "dist"):
                 json.loads(block)
             except json.JSONDecodeError as error:
                 fail(path, f"invalid JSON-LD: {error}")
-        if path.relative_to(output).parts[0] != "doom":
+        if not upstream(path.relative_to(output)):
             for source in page.script_sources:
                 if "composeApp" in source or source.endswith(".wasm"):
                     fail(path, f"obsolete portfolio runtime: {source}")
@@ -499,7 +509,7 @@ def check(check_js=False, output=ROOT / "dist"):
         if not path.is_file():
             continue
         relative = path.relative_to(output)
-        if relative.parts[0] != "doom" and (
+        if not upstream(relative) and (
             path.suffix == ".wasm" or path.name == "composeApp.js"
         ):
             fail(path, "portfolio runtime must not be included")
@@ -627,7 +637,7 @@ def check(check_js=False, output=ROOT / "dist"):
 
     expected_navigation = navigation(output / "index.html", pages[output / "index.html"])
     for path, page in pages.items():
-        if page.main_nav is not None and path.relative_to(output).parts[0] != "doom":
+        if page.main_nav is not None and not upstream(path.relative_to(output)):
             if navigation(path, page) != expected_navigation:
                 fail(path, "main navigation differs from the homepage header")
 
@@ -667,6 +677,21 @@ def check(check_js=False, output=ROOT / "dist"):
     if not list(doom_destination.glob("*.wasm")):
         fail(doom_destination, "DOOM WebAssembly assets are missing")
 
+    bounty_source = ROOT / "bounty-dist"
+    bounty_destination = output / "bounty" / "home"
+    source_files = {path.relative_to(bounty_source) for path in bounty_source.rglob("*") if path.is_file()}
+    built_files = {path.relative_to(bounty_destination) for path in bounty_destination.rglob("*") if path.is_file()}
+    if source_files != built_files:
+        fail(bounty_destination, "Bounty web app file list differs from bounty-dist/")
+    for relative in source_files & built_files:
+        if digest(bounty_source / relative) != digest(bounty_destination / relative):
+            fail(bounty_destination / relative, "Bounty web app was changed during build")
+    for name in ("index.html", "bounty.js", "bounty-browser.js", "manifest.webmanifest"):
+        if not (bounty_destination / name).is_file():
+            fail(bounty_destination / name, "required Bounty web app file is missing")
+    if not list(bounty_destination.glob("*.wasm")):
+        fail(bounty_destination, "Bounty WebAssembly assets are missing")
+
     for path, message in design_system_findings(output, pages):
         if path.is_relative_to(output):
             fail(path, message)
@@ -679,7 +704,7 @@ def check(check_js=False, output=ROOT / "dist"):
             errors.append("Node.js is required for --check-js")
         else:
             for path in sorted(path for path in output.rglob("*") if path.suffix in {".js", ".mjs"}):
-                if path.relative_to(output).parts[0] == "doom":
+                if upstream(path.relative_to(output)):
                     continue
                 result = subprocess.run([node, "--check", str(path)], capture_output=True, text=True)
                 if result.returncode:
@@ -687,7 +712,7 @@ def check(check_js=False, output=ROOT / "dist"):
 
     if errors:
         raise SystemExit("Static site checks failed:\n" + "\n".join(f"- {error}" for error in errors))
-    print(f"Validated {len(pages)} HTML pages and {checked_links} local references; project assets and DOOM files "
+    print(f"Validated {len(pages)} HTML pages and {checked_links} local references; project assets, DOOM and the Bounty web app "
           "are unchanged, and fonts, tracking and colours follow the design system.")
 
 
