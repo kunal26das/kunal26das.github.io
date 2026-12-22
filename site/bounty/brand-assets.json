@@ -1,24 +1,24 @@
 {
   "brandMaster": "design/brand/bounty-icon.svg",
-  "brandSha256": "f0dea35f1e37864811edca78c5ffefa3191052e90b6340df1cc388cf9e20d9b4",
+  "brandSha256": "7b614ed700eb6d52aed2dc7fdf41254485579de18f78cf9ec9904a3a1ab4075c",
   "files": [
     {
       "file": "bounty-icon.svg",
       "source": "shared/src/wasmJsMain/resources/bounty-icon.svg",
-      "bytes": 2952,
-      "sha256": "f0dea35f1e37864811edca78c5ffefa3191052e90b6340df1cc388cf9e20d9b4"
+      "bytes": 4164,
+      "sha256": "7b614ed700eb6d52aed2dc7fdf41254485579de18f78cf9ec9904a3a1ab4075c"
     },
     {
       "file": "bounty-icon-180.png",
       "source": "shared/src/wasmJsMain/resources/bounty-icon-180.png",
-      "bytes": 5017,
-      "sha256": "6492ff91d731c8aa782adaabb9d1a98d68619f1f3a93060aef6abb8cfabe898c"
+      "bytes": 5667,
+      "sha256": "fb6f99527b9a65993853808c6fa82755509e1ef493964d2ac24b4d7e5705dc7e"
     },
     {
       "file": "bounty-icon-512.png",
       "source": "design/store/play/icon-512.png",
-      "bytes": 14504,
-      "sha256": "cc8a97ea77d177f08508218ab397c1750a1348266905fbb88be2be7b0c4654ef"
+      "bytes": 16086,
+      "sha256": "42ecd1939f7cb04ab22158e1b85bcc3e7976f6cf0cc4f6e2ed08d4b737a16496"
     }
   ]
 }

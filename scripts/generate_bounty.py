@@ -74,7 +74,8 @@ def load_marketing(data):
     # playListed says whether the app is listed on Google Play now; while it is not, the product
     # page shows no Google Play button and its structured data no install address.
     if (marketing.get("schemaVersion") != 1 or marketing.get("playUrl") != expected_play_url
-            or not isinstance(marketing.get("playListed"), bool)):
+            or not isinstance(marketing.get("playListed"), bool)
+            or not (marketing.get("webUrl") is None or str(marketing["webUrl"]).startswith("https://"))):
         raise SystemExit("Unsupported Bounty product content or Google Play app identifier.")
     date.fromisoformat(marketing["updatedOn"])
     return marketing
@@ -96,7 +97,12 @@ def structured_data(data, title, description, path):
             "installUrl": f'https://play.google.com/store/apps/details?id={data["appId"]}',
             "creator": {"@type": "Person", "name": data["operatorName"]},
         }
-        if not load_marketing(data)["playListed"]:
+        marketing = load_marketing(data)
+        # A web app address makes the product a web application; Google Play no longer lists Bounty.
+        if marketing.get("webUrl"):
+            application.update({"@type": "WebApplication", "url": marketing["webUrl"], "operatingSystem": "Any",
+                                "browserRequirements": "Requires JavaScript and WebAssembly in a current browser."})
+        if not marketing["playListed"]:
             del application["installUrl"]
         graph.insert(0, application)
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=4).replace("<", "\\u003c")
@@ -167,7 +173,7 @@ def layout(data, title, description, path, body, landing=False):
 {body}
 </main>
 <footer class="site-footer shell product-footer">
-    <p>Bounty is published on Google Play by {escape(data["developerName"])} and operated by {escape(data["operatorName"])}.</p>
+    <p>Bounty is published by {escape(data["developerName"])} and operated by {escape(data["operatorName"])}.</p>
     <nav aria-label="Bounty policies and support">{policies}<a href="/privacy/">Website privacy</a><a href="mailto:{escape(data["supportEmail"], quote=True)}">Contact</a></nav>
 </footer>
 </body>
@@ -243,15 +249,17 @@ def render_hub(data, marketing):
     notices = "\n".join(f'''            <a href="/bounty/{document["slug"]}/"><span>{escape(document["title"])}</span></a>''' for document in data["documents"])
     play_button = (f'<a class="button product-cta" href="{escape(marketing["playUrl"], quote=True)}">Get Bounty on Google Play</a>'
                    if marketing["playListed"] else "")
+    web_button = (f'<a class="button product-cta" href="{escape(marketing["webUrl"], quote=True)}">Open Bounty in your browser</a>'
+                  if marketing.get("webUrl") else "")
     body = f'''{status_notice(data)}
     <section class="product-hero" aria-labelledby="bounty-title">
         <div class="product-hero-copy bento-tile rank-hero tone-product">
-            <p class="product-name"><img src="/bounty/bounty-icon.svg?v={BRAND_VERSION}" width="56" height="56" alt=""><span>Bounty<small>Expense tracker for Android</small></span></p>
+            <p class="product-name"><img src="/bounty/bounty-icon.svg?v={BRAND_VERSION}" width="56" height="56" alt=""><span>Bounty<small>Shared-expense tracker</small></span></p>
             <h1 id="bounty-title">{escape(marketing["hero"]["title"])}</h1>
             <p class="product-lede">{escape(marketing["hero"]["description"])}</p>
-            <div class="product-actions button-row">{play_button}<a class="button secondary" href="#features">Explore the features</a></div>
+            <div class="product-actions button-row">{web_button}{play_button}<a class="button secondary" href="#features">Explore the features</a></div>
             <p class="product-note">{escape(marketing["hero"]["note"])}</p>
-            <p class="product-note">Cloud sharing is paused. <a href="#local-and-cloud">How Local works</a></p>
+            <p class="product-note">Your records stay on your device. <a href="#local-and-cloud">How Local works</a></p>
         </div>
         <figure class="product-example bento-tile tone-navy" aria-labelledby="example-caption">
             <figcaption id="example-caption">An example: dinner with friends</figcaption>
@@ -278,7 +286,7 @@ def render_hub(data, marketing):
         </div>
     </section>
     <section class="product-section" aria-labelledby="plans-title">
-        <div class="product-section-intro"><h2 id="plans-title">The essentials are free.</h2><p>Use the core expense tools for free. Choose Pro when you want more insight or less manual entry.</p></div>
+        <div class="product-section-intro"><h2 id="plans-title">The essentials are free.</h2><p>Use the core expense tools for free. Bounty Pro, for more insight and less manual entry, is coming soon.</p></div>
         <div class="product-plans">
             <div class="product-plan bento-tile">
                 <h3>Free</h3><p>The everyday tools for your shared expenses.</p>
@@ -287,12 +295,12 @@ def render_hub(data, marketing):
                 </ul>
             </div>
             <div class="product-plan product-plan-pro bento-tile tone-product">
-                <h3>Bounty Pro</h3><p>Optional monthly or yearly subscription.</p>
+                <h3>Bounty Pro</h3><p>Coming soon.</p>
                 <ul>
 {pro_features}
                 </ul>
-                <p class="product-plan-note">See available plans and localized prices in the app. Google Play checkout confirms the full amount and billing period. Plans renew automatically until canceled.</p>
-                <a class="product-link" href="/bounty/subscriptions/">Subscription details and cancellation</a>
+                <p class="product-plan-note">Bounty Pro isn’t on sale at the moment, so nothing can be bought or charged. If you subscribed through Google Play before 1 December 2026, manage it in Google Play.</p>
+                <a class="product-link" href="/bounty/subscriptions/">Subscription information</a>
             </div>
         </div>
     </section>
@@ -300,8 +308,8 @@ def render_hub(data, marketing):
         <div class="product-band bento-tile tone-navy">
             <div class="product-band-head"><h2 id="local-title">Your ledger, on your device.</h2><p>Start in Local, or explore Demo. No sign-in is needed for either workspace.</p></div>
             <div class="product-band-copy">
-                <p>Local and Demo stay separate. Signing in with Google connects subscription access; it does not automatically upload these records.</p>
-                <p><strong>Cloud sharing is paused.</strong> Invitations, remote receipt transfers and automatic cloud-account deletion are also paused. Previously saved Cloud ledgers remain viewable and exportable, with pending changes preserved.</p>
+                <p>Local and Demo stay separate. Signing in with Google remembers your account on this device; it never uploads these records.</p>
+                <p><strong>No cloud sync yet.</strong> In the web app your records are kept in your browser on this device, so save a ledger backup to keep a copy. To settle up with friends, share a group’s balances or send a payment request as a message from any app.</p>
                 <p>Bounty records what you enter. It does not move money or link to your bank. Keep backups and original receipt files where you can recover them.</p>
                 <a class="product-link" href="/bounty/privacy/">Read how Bounty handles data</a>
             </div>
