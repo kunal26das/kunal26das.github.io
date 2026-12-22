@@ -136,6 +136,10 @@ before deploying `dist/` on pushes to `master`.
   this directory and pushes a commit to `master`, which must then be squashed in (see History);
   the static build copies it unchanged to `/doom/`.
   Do not hand-edit those generated files or remove the directory.
+- `bounty-dist/` is the Bounty web app exported from `kunal26das/bounty` with
+  `scripts/export-web-site.sh <this checkout>`; the static build copies it unchanged to
+  `/bounty/home/`, next to the generated product page. Replace it with a new export rather than
+  hand-editing it, and keep `content/bounty/marketing.json`'s `webUrl` pointing there.
 - Keep `site/.well-known/assetlinks.json`, publisher verification, search verification, icons,
   manifest, RSS and sitemap in the deployed artifact.
 - Old homepage query links, including `?view=interactive`, display the static portfolio.

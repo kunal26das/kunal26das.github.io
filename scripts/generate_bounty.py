@@ -341,6 +341,9 @@ def rendered_sitemap(data):
     """Own only Bounty entries; retain other projects' hand-maintained metadata."""
     source = SITEMAP.read_text()
     routes = ["/bounty/", *(f"/bounty/{slug}/" for slug in SLUGS)]
+    # The web app gets a sitemap entry when the product content points to its address on this site.
+    if load_marketing(data).get("webUrl") == f"{ORIGIN}/bounty/home/":
+        routes.insert(1, "/bounty/home/")
     urls = {f"{ORIGIN}{route}" for route in routes}
 
     def retain_other_routes(match):
@@ -355,7 +358,7 @@ def rendered_sitemap(data):
         marketing_date = load_marketing(data)["updatedOn"]
         notice_date = datetime.strptime(data["reviewedOn"], "%d %B %Y").date().isoformat()
         for route in routes:
-            modified = marketing_date if route == "/bounty/" else notice_date
+            modified = marketing_date if route in ("/bounty/", "/bounty/home/") else notice_date
             entries.append(f"    <url>\n        <loc>{ORIGIN}{route}</loc>\n        <lastmod>{modified}</lastmod>\n    </url>\n")
     return source.replace("</urlset>", "".join(entries) + "</urlset>")
 
