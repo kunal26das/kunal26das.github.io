@@ -6,11 +6,11 @@ notices for the components listed below; component terms remain their own.
 Provider names and marks do not imply endorsement of Bounty.
 
 Kotlin/Kotlinx, Compose Multiplatform, AndroidX and Ktor use the Apache License 2.0
-for their relevant components. Coil 3.6.3 (Coil Contributors) also uses Apache
+for their relevant components. Coil 3.7.0 (Coil Contributors) also uses Apache
 License 2.0; its full license is the Apache text below. Profile images use Coil
 Compose and its Ktor 3 network module. Exact upstream license:
-https://github.com/coil-kt/coil/blob/3.6.3/LICENSE.txt
-Firebase Crashlytics Android and NDK 21.1.0, Firebase Installations and their
+https://github.com/coil-kt/coil/blob/3.7.0/LICENSE.txt
+Firebase Crashlytics Android and NDK 21.1.1, Firebase Installations and their
 Apache-licensed Firebase Android components use Apache License 2.0 (Google LLC).
 Source and license: https://github.com/firebase/firebase-android-sdk
 The full Apache license text is reproduced below.
@@ -249,7 +249,7 @@ Apache License 2.0
    limitations under the License.
 
 ========================================================================
-RevenueCat Android 11.2.1 (MIT)
+RevenueCat Android 11.10.1 (MIT)
 ========================================================================
 
 MIT License
