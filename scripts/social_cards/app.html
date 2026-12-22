@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>{{app}}</title>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/product.css">
+<link rel="stylesheet" href="card.css">
+</head>
+<body class="product-{{key}}">
+<main class="card card-app">
+<header class="card-top"><img class="card-mark product-plate" src="{{icon}}" width="64" height="64" alt=""><p class="card-name">{{app}}</p><p class="card-url">{{host}}</p></header>
+<section class="bento-tile rank-hero tone-product card-hero"><div class="card-words"><p class="card-lede">{{lede}}</p><h1 class="card-title">{{title}}</h1></div><img class="card-icon product-plate" src="{{icon}}" width="168" height="168" alt=""></section>
+<ul class="card-benefits"><!--each benefits--><li class="bento-tile">{{text}}</li><!--/each--></ul>
+</main>
+</body>
+</html>

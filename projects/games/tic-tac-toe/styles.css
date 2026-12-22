@@ -1,0 +1,13 @@
+/* Tic-Tac-Toe: X in cobalt, O in ink; a winning line fills with cobalt. */
+.ttt-layout { --side: 13.5rem; }
+.turn-label { font: 800 var(--title-m)/1.12 var(--font-display); letter-spacing: var(--track-title); }
+.ttt-options { flex-direction: column; }
+.ttt-options select { width: 100%; }
+.ttt-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); aspect-ratio: 1; gap: 10px; padding: 10px; border-radius: var(--radius-m); background: var(--sheet); }
+.ttt-board button { display: grid; place-items: center; min-width: 0; padding: 0; border: 2px solid transparent; border-radius: var(--radius-s); background: var(--sunk); color: var(--signal); font: 800 clamp(44px, 7vw, 88px)/1 var(--font-display); cursor: pointer; }
+.ttt-board button[data-mark='O'] { color: var(--ink); }
+.ttt-board button[aria-disabled='false']:hover { border-color: var(--signal); }
+.ttt-board button[aria-disabled='true'] { cursor: default; }
+.ttt-board button.winning { background: var(--signal-fill); color: var(--on-signal); }
+.ttt-board button.hint { border: 3px solid var(--signal); }
+@media (max-width: 380px) { .ttt-board { gap: 7px; padding: 7px; } }

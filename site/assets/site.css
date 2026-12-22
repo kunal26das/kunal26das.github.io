@@ -1,0 +1,1095 @@
+/* Kunal Das — the Bento design system, shared by every page on the site.
+   Tokens, type, tiles, figures, buttons, header, footer and the reading layout live here. Page
+   stylesheets (home.css, writing.css, product.css, the games, 2048 and Involute) build on them.
+
+   Colour meanings (one meaning per colour):
+   - Cobalt is the brand and Licious, and the signal: links, the current item, and on neutral
+     surfaces the work Kunal built or ran. Magenta is Flickerwall, teal Wish, violet Alle, emerald
+     Koo, pink Powerplay.
+   - Sky carries no employer: libraries, experiments and articles.
+   - Lime is the primary action and nothing else: no lime figures, tiles, links or hovers.
+   - Navy is dark tiles, the runtime base, code blocks and the footer.
+   - An app's own colour (--product) appears only on that app's pages.
+   - A solid fill marks what Kunal created, owned, built or ran; an outline marks the rest, and
+     a legend says so.
+   - No brown, amber, orange, tan or cream anywhere in this file.
+
+   Shape follows rank: 32px hero and role tiles, 24px standard tiles, 16px small tiles and inner
+   panels, 8px marks and controls, pills for buttons and chips. A shape nested less than its
+   parent's radius in uses the parent's radius minus the inset. Flat fills only: no drop shadows,
+   gradients or inset lips.
+
+   Theme contract: localStorage "theme" holds an explicit "light" or "dark", otherwise the system
+   setting applies, and <html data-theme> holds the theme in effect. Light is the default below;
+   dark applies through prefers-color-scheme unless data-theme is "light", or through
+   data-theme="dark". Canvas games read --sheet, --rule and --signal-fill with getComputedStyle,
+   so those three stay plain colours. */
+
+
+/* 1. Fonts ------------------------------------------------------------------------------- */
+
+/* Bricolage Grotesque: display and figures. Latin subset, opsz 12–96 and wght 400–800. */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/assets/fonts/bricolage-grotesque.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
+/* The rupee sign from the latin-ext file, fetched only by pages that contain it. */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/assets/fonts/bricolage-grotesque-rupee.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+20B9;
+}
+/* Figtree: running text. Latin subset, wght 400–800. */
+@font-face {
+    font-family: "Figtree";
+    src: url("/assets/fonts/figtree.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("/assets/fonts/figtree-italic.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("/assets/fonts/figtree-rupee.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+20B9;
+}
+/* JetBrains Mono: code blocks and inline code only. */
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/assets/fonts/jetbrains-mono.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+/* Arrows in text (← ↑ → ↓ and ▶), which the Latin subsets lack or draw unlike one another: one
+   tiny face cut from JetBrains Mono, fetched only by pages whose text contains one, for the
+   display and text families, with each family's own line metrics. */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/assets/fonts/jetbrains-mono-arrows.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+2190-2193, U+25B6;
+    ascent-override: 93%; descent-override: 27%; line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("/assets/fonts/jetbrains-mono-arrows.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+2190-2193, U+25B6;
+    ascent-override: 95%; descent-override: 25%; line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("/assets/fonts/jetbrains-mono-arrows.woff2") format("woff2");
+    font-weight: 400 800;
+    font-style: italic;
+    font-display: swap;
+    unicode-range: U+2190-2193, U+25B6;
+    ascent-override: 95%; descent-override: 25%; line-gap-override: 0%;
+}
+
+
+/* 2. Tokens shared by both themes --------------------------------------------------------- */
+
+:root {
+    /* Colour families. Fills keep their colour in both themes; "deep" is the darker shade. */
+    --cobalt: #2440ff;
+    --cobalt-deep: #1a2bb8;
+    --violet: #7b2ff7;
+    --violet-deep: #5a1fd1;
+    --emerald: #1ed18c;
+    --emerald-deep: #007a52;
+    --pink: #d6146a;
+    --pink-deep: #b0105a;
+    --teal: #00b8a9;
+    --teal-deep: #00766c;
+    --magenta: #c21fd6;
+    --magenta-deep: #8e1a9c;
+    --sky: #58c2ff;
+    --sky-deep: #0b6fb8;
+    --lime: #ccf54a;
+    --night: #0b0f2e;      /* text on bright fills, whatever the theme */
+    --white: #ffffff;
+
+    /* Focus ring: a 2px gap in the surface colour, a 2px white line and a 2px night line. The
+       white line is the outline, so a page's outline-offset can move it but never hide it; the
+       gap and the night line are box-shadows (--focus-ring, section 16). */
+    --focus-inner: #ffffff;
+    --focus-outer: #0b0f2e;
+    --focus-offset: 2px;
+
+    /* Drawn arrows: the Latin subsets have no ← or →. Use them as a mask over currentColor. */
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --arrow-bold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 22'%3E%3Cpath d='M3 11h18M13.5 3.5 21 11l-7.5 7.5' fill='none' stroke='black' stroke-width='4.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+    /* Type. The page's H1 is the largest heading on it; figures may be larger still. */
+    --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-code: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --wide: 100%;          /* Legacy width tokens: Bricolage has no wide cut, so they are neutral */
+    --wider: 100%;
+
+    --display-xl: clamp(46px, 5.85vw, 84px);   /* a page’s H1: the homepage headline, page intros */
+    --display-l: clamp(40px, 4.7vw, 68px);     /* section titles; article and notice titles */
+    --display-m: clamp(34px, 3.9vw, 56px);     /* role names, product and game titles */
+    --title-l: clamp(30px, 3.1vw, 44px);       /* large tile titles */
+    --title-m: clamp(24px, 2.2vw, 30px);       /* headings in tiles and articles */
+    --title-s: clamp(20px, 1.6vw, 22px);       /* small headings */
+    --text-lede: clamp(18px, 1.35vw, 20px);
+    --text-read: 19px;                         /* article body */
+    --text-body: 17px;
+    --text-small: 15px;
+    --text-label: 14px;                        /* labels and captions; never running text */
+    --num-primary: clamp(96px, 28vw, 144px);   /* a primary figure's cap: 144px desktop, ~110px phone */
+    --num-small: clamp(36px, 3.4vw, 52px);     /* supporting figures in a list */
+    /* Tracking, measured with _scripts/touch_test.py so no two glyphs touch, anti-aliased joins
+       included: -0.015em joins "ft" at 24–30px, and -0.03em joins 71, 77, #1 and ",2". */
+    --track-display: -0.01em;                  /* 40px and up, and every bare heading */
+    --track-title: -0.01em;                    /* 24–44px titles */
+    --track-figure: -0.025em;                  /* numerals only; the tightest anywhere */
+
+    /* Shape: radius follows rank. */
+    --radius-xl: 32px;     /* hero and role tiles */
+    --radius-l: 24px;      /* standard tiles */
+    --radius-m: 16px;      /* small tiles and inner panels */
+    --radius-s: 8px;       /* marks, controls, inline code */
+    --radius-pill: 999px;  /* buttons and chips */
+
+    /* Space */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+    --space-9: 96px;
+    --space-10: 128px;
+    --gap: 12px;                               /* between tiles; 10px on phones */
+    --tile-pad: clamp(20px, 2.3vw, 32px);
+    --tile-pad-hero: clamp(24px, 2.5vw, 40px); /* also the reading column's side padding */
+    --tile-pad-small: clamp(16px, 1.6vw, 22px);
+    --section-space: clamp(72px, 9vw, 136px);
+
+    /* Layout */
+    --shell: 1360px;
+    --gutter: clamp(16px, 3.4vw, 40px);
+    --header-h: 72px;
+    --measure: 37.5rem;    /* 600px: full lines of Figtree at 19px average 68–70 characters */
+
+    /* Surface context: every component reads these, and each tile tone sets them. The page
+       canvas is the default context; .bento-tile resets it to a neutral sheet. */
+    --surface: var(--paper);
+    --fg: var(--ink);
+    --fg-2: var(--ink-2);
+    --fg-3: var(--ink-3);
+    --figure: var(--signal-figure);
+    --line: var(--rule);
+    --chip: var(--sheet);
+    --action: var(--lime);
+    --on-action: var(--night);
+    --action-edge: var(--action-edge-neutral);
+}
+
+
+/* 3. Light theme (the default) ------------------------------------------------------------ */
+
+:root {
+    color-scheme: light;
+    --paper: #eef0f8;
+    --sheet: #ffffff;
+    --sunk: #e3e6f3;
+    --ink: #0b0f2e;
+    --ink-2: #464b6b;
+    --ink-3: #5c6184;
+    --rule: rgb(11 15 46 / 0.12);
+    --rule-strong: rgb(11 15 46 / 0.28);
+    --signal: #2440ff;
+    --signal-fill: #2440ff;
+    --signal-edge: #1a2bb8;
+    --signal-wash: #dde3ff;
+    --signal-figure: #2440ff;
+    --on-signal: #ffffff;
+    --scrim: rgb(238 240 248 / 0.94);
+    --veil: rgb(11 15 46 / 0.4);
+
+    --cobalt-tint: #dde3ff;
+    --violet-tint: #ebddff;
+    --emerald-tint: #cdf5e3;
+    --pink-tint: #ffd6e9;
+    --teal-tint: #c9f3ee;
+    --magenta-tint: #f7d9fc;
+    --sky-tint: #d3eeff;
+    --cobalt-ink: #1a2bb8;     /* figures on tints and sheets */
+    --violet-ink: #5a1fd1;
+    --emerald-ink: #007a52;
+    --pink-ink: #b0105a;
+    --teal-ink: #00665d;
+    --magenta-ink: #85178f;
+    --sky-ink: #0a63a6;
+    --navy: #0f1238;
+    --navy-edge: transparent;
+    --tint-chip: rgb(11 15 46 / 0.08);
+    --action-edge-neutral: var(--night);   /* lime pills need an edge on light neutral surfaces */
+}
+
+
+/* 4. Dark theme: the system preference, unless light is chosen, then the explicit choice ----- */
+
+/* The ladder: canvas, then wells, navy, sheet, the signal wash and the tints, each at least
+   1.25:1 or 10 CIEDE2000 from the surfaces it meets. Navy is told apart from the sheet by
+   chroma (a saturated ultramarine against a quiet slate), the tints by lightness and hue. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #0b0e2a;
+        --sheet: #23284a;
+        --sunk: #0d1132;
+        --ink: #f1f3ff;
+        --ink-2: #c9cdef;
+        --ink-3: #b0b6df;
+        --rule: rgb(255 255 255 / 0.14);
+        --rule-strong: rgb(255 255 255 / 0.3);
+        --signal: #9aa8ff;
+        --signal-fill: #3a55ff;
+        --signal-edge: #8c9bff;
+        --signal-wash: #212f8c;
+        --signal-figure: #5b70ff;
+        --on-signal: #ffffff;
+        --scrim: rgb(11 14 42 / 0.94);
+        --veil: rgb(3 5 20 / 0.62);
+
+        --cobalt-tint: #2a3cab;
+        --violet-tint: #561f9c;
+        --emerald-tint: #0b5141;
+        --pink-tint: #5f1866;
+        --teal-tint: #0b4f49;
+        --magenta-tint: #6d1a85;
+        --sky-tint: #0c4478;
+        --cobalt-ink: #b9c2ff;
+        --violet-ink: #d6c0ff;
+        --emerald-ink: #5ae6ab;
+        --pink-ink: #ffa3d6;
+        --teal-ink: #62e3d5;
+        --magenta-ink: #f1a6ff;
+        --sky-ink: #92d8ff;
+        --navy: #10166c;
+        --navy-edge: rgb(255 255 255 / 0.14);
+        --tint-chip: rgb(255 255 255 / 0.12);
+        --action-edge-neutral: transparent;
+    }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0b0e2a;
+    --sheet: #23284a;
+    --sunk: #0d1132;
+    --ink: #f1f3ff;
+    --ink-2: #c9cdef;
+    --ink-3: #b0b6df;
+    --rule: rgb(255 255 255 / 0.14);
+    --rule-strong: rgb(255 255 255 / 0.3);
+    --signal: #9aa8ff;
+    --signal-fill: #3a55ff;
+    --signal-edge: #8c9bff;
+    --signal-wash: #212f8c;
+    --signal-figure: #5b70ff;
+    --on-signal: #ffffff;
+    --scrim: rgb(11 14 42 / 0.94);
+    --veil: rgb(3 5 20 / 0.62);
+
+    --cobalt-tint: #2a3cab;
+    --violet-tint: #561f9c;
+    --emerald-tint: #0b5141;
+    --pink-tint: #5f1866;
+    --teal-tint: #0b4f49;
+    --magenta-tint: #6d1a85;
+    --sky-tint: #0c4478;
+    --cobalt-ink: #b9c2ff;
+    --violet-ink: #d6c0ff;
+    --emerald-ink: #5ae6ab;
+    --pink-ink: #ffa3d6;
+    --teal-ink: #62e3d5;
+    --magenta-ink: #f1a6ff;
+    --sky-ink: #92d8ff;
+    --navy: #10166c;
+    --navy-edge: rgb(255 255 255 / 0.14);
+    --tint-chip: rgb(255 255 255 / 0.12);
+    --action-edge-neutral: transparent;
+}
+
+
+/* 5. Base --------------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 24px); }
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--paper);
+    font: 400 var(--text-body)/1.55 var(--font-sans);
+    font-kerning: normal;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: break-word;
+}
+::selection { color: var(--on-signal); background: var(--signal-fill); }
+/* Bare headings take the display face with display tracking, safe at every size up to 96px.
+   Titles from 24 to 44px take --track-title through the .title-* classes. */
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-display);
+    font-weight: 760;
+    line-height: 1.08;
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+}
+p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+p { text-wrap: pretty; }
+img, svg { max-width: 100%; }
+img { height: auto; }
+a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+a:hover { text-decoration-color: currentColor; }
+button, input, select, textarea { color: inherit; font: inherit; }
+button { cursor: pointer; }
+a, button, summary { -webkit-tap-highlight-color: transparent; }
+strong, b { font-weight: 700; }
+small { font-size: var(--text-label); }
+code, kbd, samp, pre { font-family: var(--font-code); font-size: 0.88em; }
+abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.2em; }
+
+.shell { width: min(var(--shell), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link {
+    position: fixed; top: 12px; left: 12px; z-index: 100;
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+    border-radius: var(--radius-pill);
+    background: var(--ink); color: var(--paper);
+    font-weight: 700; text-decoration: none;
+    transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+
+/* 6. Type scale --------------------------------------------------------------------------- */
+
+.display-xl, .display-l, .display-m {
+    font-family: var(--font-display); font-weight: 800;
+    line-height: 0.95; letter-spacing: var(--track-display);
+}
+.display-xl { font-size: var(--display-xl); }
+.display-l { font-size: var(--display-l); }
+.display-m { font-size: var(--display-m); line-height: 1; }
+.title-l, .title-m, .title-s { font-family: var(--font-display); font-weight: 760; line-height: 1.08; }
+.title-l { font-size: var(--title-l); letter-spacing: var(--track-title); }
+.title-m { font-size: var(--title-m); letter-spacing: var(--track-title); }
+.title-s { font-size: var(--title-s); letter-spacing: 0; line-height: 1.2; }
+.lede { font-size: var(--text-lede); line-height: 1.5; }
+.label { font: 700 var(--text-label)/1.35 var(--font-sans); letter-spacing: 0.005em; }
+
+
+/* 7. Bento grid --------------------------------------------------------------------------- */
+
+/* Twelve columns from 1100px, six below. Below 640px the grid becomes a single column in source
+   order, whatever the page placed, so pages write their DOM in reading order. Span utilities
+   carry no specificity, so page grids (named areas, explicit columns) always win above that. */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); }
+:where(.bento) > * { grid-column: 1 / -1; min-width: 0; }
+:where(.bento) > :where(.span-3) { grid-column: span 3; }
+:where(.bento) > :where(.span-4) { grid-column: span 4; }
+:where(.bento) > :where(.span-5) { grid-column: span 5; }
+:where(.bento) > :where(.span-6) { grid-column: span 6; }
+:where(.bento) > :where(.span-7) { grid-column: span 7; }
+:where(.bento) > :where(.span-8) { grid-column: span 8; }
+:where(.bento) > :where(.span-9) { grid-column: span 9; }
+:where(.bento) > :where(.rows-2) { grid-row: span 2; }
+
+
+/* 8. Tiles -------------------------------------------------------------------------------- */
+
+/* A tile is a flat, rounded surface. Without a tone it is a neutral sheet; a .tone-* class
+   (section 15) recolours it and everything inside it. */
+.bento-tile {
+    --tile-r: var(--radius-l);
+    --pad: var(--tile-pad);
+    --surface: var(--sheet);
+    --fg: var(--ink);
+    --fg-2: var(--ink-2);
+    --fg-3: var(--ink-3);
+    --figure: var(--signal-figure);
+    --line: var(--rule);
+    --chip: var(--sunk);
+    --action: var(--lime);
+    --on-action: var(--night);
+    --action-edge: var(--action-edge-neutral);
+    position: relative;
+    display: flex; flex-direction: column; gap: var(--space-3);
+    min-width: 0;
+    padding: var(--pad);
+    border-radius: var(--tile-r);
+    background-color: var(--surface);
+    color: var(--fg);
+    container-type: inline-size;
+}
+.bento-tile.rank-hero { --tile-r: var(--radius-xl); --pad: var(--tile-pad-hero); gap: var(--space-4); }
+.bento-tile.rank-small { --tile-r: var(--radius-m); --pad: var(--tile-pad-small); gap: var(--space-2); }
+.tile-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-4); color: var(--fg-2); font-weight: 700; font-size: var(--text-small); }
+.tile-text { font-size: var(--text-body); line-height: 1.5; max-width: 56ch; }
+.tile-panel { padding: var(--space-3) var(--space-4); border-radius: var(--radius-m); background: var(--chip); }
+
+/* A whole-tile link: the anchor's ::after covers the tile and carries the focus ring (section
+   17). A tile with a .tile-link holds no other links; any that slip in stay clickable. */
+.tile-link { text-decoration: none; }
+.tile-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--tile-r, var(--radius-l)); }
+.bento-tile:has(.tile-link):hover .tile-link { text-decoration-line: underline; text-decoration-color: currentColor; }
+.bento-tile:has(.tile-link) :is(a:not(.tile-link), button) { position: relative; z-index: 2; }
+
+
+/* 9. Figures ------------------------------------------------------------------------------ */
+
+/* A primary figure fills its tile up to the rank cap: its size is the smaller of --num-max
+   (default --num-primary) and 88% of the tile's width divided by --fit, the figure's width in
+   ems. --fit comes from the glyph table in NOTES.md; set it once on a row to give every figure
+   in the row the same size. Supporting figures share a .stat-list at .num.small. */
+.num {
+    display: block;
+    color: var(--figure);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: min(var(--num-max, var(--num-primary)), 88cqi / var(--fit, 2.2));
+    line-height: 0.88;
+    letter-spacing: var(--track-figure);
+    font-variant-numeric: lining-nums;
+}
+.num.small { font-size: min(var(--num-small), 84cqi / var(--fit, 1.4)); line-height: 0.95; }
+/* A version range on two lines, the drawn arrow ending the first: "0.72.3 →" over "0.86.3". */
+.num-range { display: grid; justify-items: start; row-gap: 0.04em; }
+.num-range > :first-child { white-space: nowrap; }
+.num-range > :first-child::after {
+    content: ""; display: inline-block; width: 0.66em; height: 0.56em; margin-left: 0.14em;
+    background: currentColor;
+    -webkit-mask: var(--arrow-bold) center / contain no-repeat;
+    mask: var(--arrow-bold) center / contain no-repeat;
+}
+/* A figure tile: label, figure and sentence from the top, so figures in a row line up. */
+.stat { display: flex; flex-direction: column; gap: var(--space-3); }
+.stat.beside { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-5); }
+.stat.beside > .stat-label { grid-column: 1 / -1; }
+.stat-label { font: 700 var(--text-label)/1.3 var(--font-sans); letter-spacing: 0.005em; color: var(--fg); }
+.stat-text { font-size: var(--text-body); line-height: 1.45; max-width: 40ch; }
+/* Supporting figures share the list's width in columns no narrower than --stat-min: 10rem
+   suits a sentence, 5.5rem a one- or two-word label (three to a row on a phone). The list
+   stops at 46rem, so a few figures never spread across a wide tile. */
+.stat-list {
+    --stat-min: 10rem;
+    display: grid; gap: var(--space-4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--stat-min)), 1fr));
+    max-width: 46rem; margin: 0; padding: 0; list-style: none;
+}
+.stat-list > * { display: grid; align-content: start; gap: var(--space-2); container-type: inline-size; }
+.stat-list .stat-text { font-size: 16px; }
+/* A share as a fraction, "13/14": the part at the figure's size, then a slash and the whole at
+   half of it. The fraction is aria-hidden: the markup also says it in words ("13 of 14"). */
+.num-share { display: flex; align-items: baseline; white-space: nowrap; }
+.num-whole { font-size: 0.5em; }
+.num-whole::before { content: "/"; margin-inline: 0.04em 0.06em; }
+
+
+/* 10. Buttons, links and chips ------------------------------------------------------------ */
+
+/* Flat pills. Primary is lime with night text; on bright tiles it inverts to night with lime
+   text. Secondary is a 2px outline in the surrounding text colour. */
+.button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 24px;
+    border: 2px solid var(--action-edge); border-radius: var(--radius-pill);
+    background: var(--action); color: var(--on-action);
+    font: 700 16px/1.2 var(--font-sans); text-decoration: none; white-space: nowrap;
+}
+.button:hover { background: var(--white); color: var(--night); }
+.button.secondary { border-color: currentColor; background: transparent; color: var(--fg); }
+.button.secondary:hover { background: var(--fg); color: var(--surface); }
+.button-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+/* Text-like controls and link rows get 4px of side padding, cancelled by margins, so the focus
+   ring clears the glyphs without moving the text. */
+.quiet-button {
+    min-height: 44px; margin-inline: -4px; padding: 0 4px; border: 0; background: none;
+    color: inherit; font-size: var(--text-small); font-weight: 600;
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.quiet-button:hover { text-decoration-color: currentColor; }
+.quiet-button:disabled { cursor: wait; }
+.action-status { min-height: 24px; margin: 6px 0 0; color: inherit; font-size: var(--text-label); overflow-wrap: anywhere; }
+.link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-weight: 700; }
+.link-row a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px; }
+
+/* Chips: a fill is a technology or a fact; an outline is work that is not Kunal's. */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chip {
+    display: inline-flex; align-items: center; min-height: 30px; padding: 3px 12px;
+    border: 1.5px solid transparent; border-radius: var(--radius-pill);
+    background: var(--chip); color: inherit;
+    font: 600 var(--text-label)/1.2 var(--font-sans);
+}
+.chip.outline { border-color: currentColor; background: transparent; }
+
+
+/* 11. Header ------------------------------------------------------------------------------ */
+
+/* Sticky on a nearly opaque canvas with a hairline. Where scroll-driven animations exist and
+   motion is welcome, the hairline appears only once the page scrolls. */
+.site-header {
+    position: sticky; top: 0; z-index: 20;
+    border-bottom: 1px solid var(--rule);
+    background: var(--scrim);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .site-header { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+}
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .site-header { animation: header-edge linear both; animation-timeline: scroll(); animation-range: 0 32px; }
+        @keyframes header-edge { from { border-bottom-color: transparent; } }
+    }
+}
+.header-inner { position: relative; display: flex; align-items: center; gap: var(--space-4); min-height: var(--header-h); }
+.brand {
+    display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto;
+    color: var(--ink); text-decoration: none; white-space: nowrap;
+}
+.brand-mark {
+    display: grid; place-items: center; flex: none; width: 40px; height: 40px;
+    border-radius: var(--radius-s); background: var(--cobalt); color: var(--white);
+    font: 800 15px/1 var(--font-display); letter-spacing: 0.01em;
+}
+.brand-name { font: 800 19px/1 var(--font-display); letter-spacing: -0.005em; }
+.brand:hover .brand-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.header-nav { display: flex; align-items: center; gap: 2px; }
+.header-nav a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+    border-radius: var(--radius-pill);
+    color: var(--ink-2); font-size: 15.5px; font-weight: 600; text-decoration: none;
+}
+.header-nav a:hover { color: var(--ink); background: var(--sheet); }
+/* The current page or section: signal text on the wash, with a dot. */
+.header-nav a[aria-current="page"], .header-nav a[aria-current="location"] { gap: 8px; color: var(--signal); background: var(--signal-wash); }
+.header-nav a[aria-current="page"]:not(.nav-cta)::before, .header-nav a[aria-current="location"]::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+}
+.header-nav .nav-cta { margin-left: 8px; padding: 0 20px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.header-nav .nav-cta:hover, .header-nav .nav-cta[aria-current="page"] { background: var(--signal-fill); color: var(--on-signal); }
+
+/* Theme toggle: the label names the theme it switches to; the drawn icon is half a disc. */
+.theme-toggle {
+    display: inline-flex; align-items: center; gap: 8px; flex: none;
+    min-width: 44px; min-height: 44px; padding: 0 14px;
+    border: 1.5px solid var(--rule-strong); border-radius: var(--radius-pill); background: transparent;
+    color: var(--ink); font-size: 15px; font-weight: 600;
+}
+.theme-toggle::before {
+    content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-toggle:hover { border-color: var(--ink); background: var(--sheet); }
+
+/* Small-screen menu: a <details> that opens a sheet with every main destination over a veil
+   that dims the page (a clipped spread shadow, so nothing above the sheet is dimmed). The
+   Résumé row, last in the markup so the Tab order matches what shows, becomes the ink pill. */
+.home-menu { display: none; }
+.home-menu summary {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px 0 18px;
+    border-radius: var(--radius-pill); background: var(--ink); color: var(--paper);
+    list-style: none; cursor: pointer; font-size: 15px; font-weight: 700;
+}
+.home-menu summary::-webkit-details-marker { display: none; }
+.home-menu summary::after {
+    content: ""; width: 16px; height: 12px;
+    background:
+        linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+        linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+        linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+}
+.home-menu[open] summary { background: var(--signal-fill); color: var(--on-signal); }
+.home-menu[open] summary::after {
+    background:
+        linear-gradient(45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)),
+        linear-gradient(-45deg, transparent calc(50% - 1px), currentColor calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px));
+    width: 14px; height: 14px;
+}
+.home-menu nav {
+    --surface: var(--sheet);
+    position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 30;
+    display: grid; gap: 2px; padding: 10px;
+    border: 1px solid var(--rule); border-radius: var(--radius-l);
+    background: var(--sheet); color: var(--ink);
+    box-shadow: 0 0 0 100vmax var(--veil);
+    clip-path: inset(-5px -100vmax -100vmax -100vmax);
+}
+.home-menu nav a {
+    display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 16px;
+    border-radius: calc(var(--radius-l) - 10px);
+    font: 760 22px/1.1 var(--font-display); letter-spacing: var(--track-title); text-decoration: none;
+}
+.home-menu nav a::after { content: ""; width: 9px; height: 9px; margin-right: 4px; border: solid var(--ink-3); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.home-menu nav a:hover { background: var(--sunk); }
+.home-menu nav a[aria-current="page"] { background: var(--signal-wash); color: var(--signal); }
+.home-menu nav a[aria-current="page"]::after { width: 8px; height: 8px; margin-right: 6px; border: 0; border-radius: 50%; background: currentColor; transform: none; }
+.home-menu nav a[href$="/resume/"] {
+    justify-content: center; min-height: 52px; margin-top: 8px;
+    border-radius: var(--radius-pill); background: var(--ink); color: var(--paper);
+    font: 700 17px/1.2 var(--font-sans); letter-spacing: 0;
+}
+.home-menu nav a[href$="/resume/"]::after { content: none; }
+.home-menu nav a[href$="/resume/"]:hover { background: var(--signal-fill); color: var(--on-signal); }
+
+
+/* 12. Footer ------------------------------------------------------------------------------ */
+
+/* A navy tile closes every page: copyright or a note, then the links. */
+.site-footer {
+    --surface: var(--navy);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px;
+    margin-top: var(--section-space); margin-bottom: var(--gutter); padding: 20px 28px;
+    border: 1px solid var(--navy-edge); border-radius: var(--radius-l);
+    background: var(--navy); color: var(--white);
+    font-size: var(--text-small); font-weight: 600;
+}
+.site-footer p { margin: 0; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+/* The portfolio's five footer links sit three and two on a phone, never one alone. */
+@media (max-width: 639px) {
+    .site-footer .footer-links { display: grid; grid-template-columns: repeat(3, max-content); }
+}
+.site-footer a {
+    display: inline-flex; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px;
+    color: var(--white); font-weight: 700; text-decoration-color: rgb(255 255 255 / 0.45);
+}
+.site-footer a:hover, .site-footer a[aria-current="page"] { text-decoration-color: var(--white); }
+
+
+/* 13. Title tiles: page introductions and the reading header ------------------------------ */
+
+/* The writing index, 404 page, articles and notices open on a family-coloured title tile:
+   cobalt unless a .tone-* class on the same element picks another family (sky for writing). */
+.page-intro, .article-header {
+    --surface: var(--cobalt);
+    --fg: var(--white);
+    --fg-2: var(--white);
+    --fg-3: var(--white);
+    --figure: var(--white);
+    --line: rgb(255 255 255 / 0.34);
+    --chip: rgb(11 15 46 / 0.22);
+    --action: var(--lime);
+    --on-action: var(--night);
+    --action-edge: transparent;
+    margin-top: var(--space-3);
+    padding: var(--tile-pad-hero);
+    border-radius: var(--radius-xl);
+    background-color: var(--surface);
+    color: var(--fg);
+}
+.page-intro h1 { max-width: 18ch; font: 800 var(--display-xl)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.page-intro > p { max-width: 52ch; margin-top: 20px; color: var(--fg-2); font-size: var(--text-lede); line-height: 1.5; }
+
+
+/* 14. Reading layout: articles, the privacy notice and the app notices -------------------- */
+
+.reading-progress {
+    position: fixed; top: 0; left: 0; z-index: 30; width: 100%; height: 4px;
+    background: var(--signal-fill); transform: scaleX(0); transform-origin: left;
+}
+
+/* The header: title on the left; byline, date, reading time and actions in an inner panel.
+   On wide screens the panel takes the right-hand column, its left edge on the contents
+   tile's, and the title's left edge on the body's. The panel is as tall as its rows and
+   starts at the top, so a short one (the privacy notice's two rows) leaves no empty middle. */
+.article-header { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+/* The back link keeps its own width in the title tile's grid, so its target and focus ring hug
+   the label instead of spanning the title column. */
+.back-link {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -6px 0 clamp(12px, 2vw, 24px);
+    justify-self: start; padding-right: 6px;
+    color: inherit; font-size: var(--text-small); font-weight: 700; text-decoration: none;
+}
+.back-link::before { content: ""; width: 8px; height: 8px; margin: 0 2px 0 4px; border: solid currentColor; border-width: 0 0 2.5px 2.5px; transform: rotate(45deg); }
+.back-link:hover { text-decoration: underline; }
+.eyebrow { margin: 0 0 12px; color: var(--fg-2); font: 700 var(--text-label)/1.3 var(--font-sans); }
+.article-title {
+    max-width: 20ch; margin: 0 0 18px;
+    font: 800 var(--display-l)/1 var(--font-display); letter-spacing: var(--track-display);
+}
+.article-subtitle { max-width: 46ch; font-size: var(--text-lede); line-height: 1.45; }
+.article-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px;
+    margin-top: 24px; padding: 10px 18px;
+    border-radius: var(--radius-m); background: var(--chip);
+    font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.article-meta .quiet-button { margin-left: auto; }
+.article-meta .action-status { flex-basis: 100%; margin: 0; }
+.article-meta .action-status:empty { display: none; }
+@media (min-width: 861px) {
+    .article-header {
+        grid-template-columns: minmax(0, 1fr) calc((100% + 2 * var(--tile-pad-hero) + var(--gap)) / 3 - var(--gap) - var(--tile-pad-hero));
+        column-gap: var(--gap);
+    }
+    .article-header > * { grid-column: 1; }
+    .article-header > .article-meta {
+        grid-column: 2; grid-row: 1 / span 6; align-self: start;
+        flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0;
+        margin: 0; padding: 6px 20px;
+    }
+    /* The panel's rows. The copy button and its status may sit in a display:contents wrapper
+       (the React island), so they are named as well as the panel's children. */
+    .article-header > .article-meta > *,
+    .article-header > .article-meta > * > :is(.quiet-button, .action-status) { padding: 10px 0; border-top: 1px solid var(--line); }
+    .article-meta > :first-child { border-top: 0; }
+    .article-meta .quiet-button { justify-content: flex-start; margin-inline: 0; text-align: left; }
+}
+
+/* Body and contents on the same twelve columns as the header: the sheet holding the body takes
+   eight, the sticky contents tile four. The body sits on the column's left at --measure;
+   code blocks and tables may use the column's full width. */
+.reading-layout {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap);
+    align-items: start; padding: var(--gap) 0 0;
+}
+.toc, .toc-mobile, .reading-column, .reading-layout > .prose {
+    --surface: var(--sheet);
+    --fg: var(--ink);
+    --fg-2: var(--ink-2);
+    --fg-3: var(--ink-3);
+    --figure: var(--signal-figure);
+    --line: var(--rule);
+    --chip: var(--sunk);
+    background-color: var(--surface);
+    color: var(--fg);
+}
+.reading-column, .reading-layout > .prose {
+    grid-column: 1 / span 8; grid-row: 1; min-width: 0;
+    padding: var(--tile-pad-hero);
+    border-radius: var(--radius-xl);
+}
+.toc {
+    grid-column: 9 / span 4; grid-row: 1;
+    position: sticky; top: calc(var(--header-h) + var(--space-3));
+    max-height: calc(100vh - var(--header-h) - 2 * var(--space-3)); overflow: auto;
+    padding: 22px 14px 14px; border-radius: var(--radius-l);
+}
+.toc-title { margin: 0 10px 10px; color: var(--fg); font: 760 var(--title-s)/1.2 var(--font-display); }
+.toc ol, .toc-mobile ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.toc a, .toc-mobile a {
+    display: flex; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: var(--radius-s);
+    color: var(--ink-2); font-size: var(--text-small); font-weight: 600; line-height: 1.35; text-decoration: none;
+}
+.toc a:hover, .toc-mobile a:hover { background: var(--sunk); color: var(--ink); }
+.toc a[aria-current="location"], .toc-mobile a[aria-current="location"] { background: var(--signal-wash); color: var(--signal); }
+.toc-mobile { display: none; }
+
+.prose { min-width: 0; font-size: var(--text-read); line-height: 1.65; }
+.prose > * { max-width: var(--measure); }
+.prose > :is(pre, table, .table-scroll, figure) { max-width: none; }
+.prose > * + * { margin-top: 1.1em; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 {
+    margin-top: 2em;
+    font-size: var(--title-m); font-weight: 760; line-height: 1.15; letter-spacing: var(--track-title);
+}
+.prose h3 { margin-top: 1.7em; font-size: var(--title-s); font-weight: 740; line-height: 1.25; letter-spacing: 0; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.55em; }
+/* Links in prose take the signal colour; a link styled as a button keeps its own colours. */
+.prose a:where(:not(.button)) { color: var(--signal); text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.prose a:where(:not(.button)):hover { text-decoration-color: currentColor; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose ul { list-style: none; }
+.prose ul > li { position: relative; }
+.prose ul > li::before {
+    content: ""; position: absolute; left: -1.05em; top: 0.62em;
+    width: 0.4em; height: 0.4em; border-radius: 2px; background: var(--signal-fill);
+}
+.prose ol > li::marker { color: var(--signal); font-family: var(--font-display); font-weight: 800; }
+.prose li + li { margin-top: 0.45em; }
+.prose em { font-style: italic; }
+.prose strong { font-weight: 700; }
+.prose blockquote {
+    padding: 2px 0 2px 24px; border-left: 4px solid var(--signal-fill);
+    font: 650 clamp(20px, 1.9vw, 24px)/1.4 var(--font-display); letter-spacing: 0;
+}
+.prose :not(pre) > code { padding: 0.12em 0.36em; border-radius: 6px; background: var(--sunk); font-size: 0.84em; }
+.prose pre {
+    overflow-x: auto; margin-block: 1.6em; padding: 22px 24px;
+    border: 1px solid var(--navy-edge); border-radius: var(--radius-m);
+    background: var(--navy); color: #e6e9ff;
+    font-size: 14.5px; line-height: 1.7; tab-size: 4;
+}
+.prose pre code { font-size: inherit; }
+.prose .callout {
+    margin-block: 1.6em; padding: 20px 24px; border-radius: var(--radius-m);
+    background: var(--signal-wash); color: var(--ink); font-size: var(--text-body); line-height: 1.6;
+}
+.prose table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.prose caption { padding-bottom: 10px; color: var(--ink-2); font-size: var(--text-small); font-weight: 600; text-align: left; }
+.prose th, .prose td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.prose thead th { border-bottom: 2px solid var(--ink); color: var(--ink); font-size: var(--text-label); font-weight: 700; }
+.table-scroll { overflow-x: auto; }
+.table-scroll > table { min-width: 34rem; }
+.article-end {
+    display: flex; flex-wrap: wrap; gap: var(--space-3);
+    max-width: var(--measure); margin-top: 56px; padding-top: 24px; border-top: 2px solid var(--rule);
+}
+.article-end a {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px;
+    border: 2px solid currentColor; border-radius: var(--radius-pill);
+    color: var(--ink); font-size: 16px; font-weight: 700; text-decoration: none;
+}
+.article-end a:hover { background: var(--ink); color: var(--sheet); }
+
+
+/* 15. Tones: one colour family per meaning ------------------------------------------------- */
+
+/* Placed after the components so a tone on the same element wins. Saturated fills keep their
+   colour in both themes; tints and navy follow the theme. Figures are white on every saturated
+   and deep fill and on navy: lime belongs to the primary action alone. */
+.tone-cobalt, .tone-cobalt-deep, .tone-violet, .tone-violet-deep, .tone-emerald-deep,
+.tone-pink, .tone-pink-deep, .tone-teal-deep, .tone-magenta, .tone-magenta-deep, .tone-sky-deep, .tone-navy {
+    --fg: var(--white);
+    --fg-2: var(--white);
+    --fg-3: var(--white);
+    --figure: var(--white);
+    --line: rgb(255 255 255 / 0.34);
+    --chip: rgb(11 15 46 / 0.22);
+    --action: var(--lime);
+    --on-action: var(--night);
+    --action-edge: transparent;
+    background-color: var(--surface);
+    color: var(--fg);
+}
+.tone-cobalt { --surface: var(--cobalt); }
+.tone-cobalt-deep { --surface: var(--cobalt-deep); }
+.tone-violet { --surface: var(--violet); }
+.tone-violet-deep { --surface: var(--violet-deep); }
+.tone-emerald-deep { --surface: var(--emerald-deep); }
+.tone-pink { --surface: var(--pink); }
+.tone-pink-deep { --surface: var(--pink-deep); }
+.tone-teal-deep { --surface: var(--teal-deep); }
+.tone-magenta { --surface: var(--magenta); }
+.tone-magenta-deep { --surface: var(--magenta-deep); }
+.tone-sky-deep { --surface: var(--sky-deep); }
+.tone-navy { --surface: var(--navy); --chip: rgb(255 255 255 / 0.12); border: 1px solid var(--navy-edge); }
+
+/* Bright fills: night text, and the primary action inverts to night with lime text. */
+.tone-emerald, .tone-teal, .tone-sky {
+    --fg: var(--night);
+    --fg-2: var(--night);
+    --fg-3: var(--night);
+    --figure: var(--night);
+    --line: rgb(11 15 46 / 0.26);
+    --chip: rgb(11 15 46 / 0.1);
+    --action: var(--night);
+    --on-action: var(--lime);
+    --action-edge: var(--night);
+    background-color: var(--surface);
+    color: var(--fg);
+}
+.tone-emerald { --surface: var(--emerald); }
+.tone-teal { --surface: var(--teal); }
+.tone-sky { --surface: var(--sky); }
+
+/* Tints: theme text, with figures in the family's ink. */
+.tone-cobalt-tint, .tone-violet-tint, .tone-emerald-tint, .tone-pink-tint, .tone-teal-tint, .tone-magenta-tint,
+.tone-sky-tint {
+    --fg: var(--ink);
+    --fg-2: var(--ink-2);
+    --fg-3: var(--ink-3);
+    --line: var(--rule);
+    --chip: var(--tint-chip);
+    --action: var(--lime);
+    --on-action: var(--night);
+    --action-edge: var(--action-edge-neutral);
+    background-color: var(--surface);
+    color: var(--fg);
+}
+.tone-cobalt-tint { --surface: var(--cobalt-tint); --figure: var(--cobalt-ink); }
+.tone-violet-tint { --surface: var(--violet-tint); --figure: var(--violet-ink); }
+.tone-emerald-tint { --surface: var(--emerald-tint); --figure: var(--emerald-ink); }
+.tone-pink-tint { --surface: var(--pink-tint); --figure: var(--pink-ink); }
+.tone-teal-tint { --surface: var(--teal-tint); --figure: var(--teal-ink); }
+.tone-magenta-tint { --surface: var(--magenta-tint); --figure: var(--magenta-ink); }
+.tone-sky-tint { --surface: var(--sky-tint); --figure: var(--sky-ink); }
+
+/* An app's own colour, on that app's pages only, supplied by the page as --product and
+   --on-product. The primary action defaults to lime for dark product colours; a bright product
+   colour sets --product-action: var(--night), --product-on-action: var(--lime) and
+   --product-action-edge: var(--night). */
+.tone-product {
+    --surface: var(--product);
+    --fg: var(--on-product);
+    --fg-2: var(--on-product);
+    --fg-3: var(--on-product);
+    --figure: var(--on-product);
+    --line: color-mix(in srgb, var(--on-product) 34%, transparent);
+    --chip: rgb(11 15 46 / 0.16);
+    --action: var(--product-action, var(--lime));
+    --on-action: var(--product-on-action, var(--night));
+    --action-edge: var(--product-action-edge, transparent);
+    background-color: var(--surface);
+    color: var(--fg);
+}
+
+
+/* 16. Focus ------------------------------------------------------------------------------- */
+
+/* Last of the components, so no resting style declared above can replace it. The white line is
+   the outline (2px, 2px off the element); --focus-ring paints the gap in the element's own
+   surface colour and the night line beneath it, out to 6px. If a page moves the outline with
+   outline-offset, the white line moves and the night line stays, so both lines show on every
+   surface. Components with their own box-shadow append var(--focus-ring) in a :focus-visible
+   rule; forced-colours mode keeps the outline in a system colour. */
+:focus-visible {
+    --focus-ring: 0 0 0 2px var(--surface), 0 0 0 6px var(--focus-outer);
+    outline: 2px solid var(--focus-inner);
+    outline-offset: var(--focus-offset);
+    box-shadow: var(--focus-ring);
+}
+/* Text links get a softly rounded ring; a link styled as a pill keeps its own shape. */
+:where(a:not(.button, .skip-link)):focus-visible { border-radius: 4px; }
+/* A focused navigation pill or menu row rises above its neighbours, so the current page's
+   wash, painted later, cannot cover its ring (the rows sit 2px apart; the ring reaches 6px). */
+.header-nav a:focus-visible, .home-menu nav a:focus-visible { position: relative; z-index: 1; }
+/* A whole-tile link rings the tile: white against its edge, night outside. */
+.tile-link:focus-visible { outline: none; box-shadow: none; }
+.tile-link:focus-visible::after { outline: 2px solid var(--focus-inner); outline-offset: 0; box-shadow: 0 0 0 4px var(--focus-outer); }
+/* Canvas boards sit flush in clipping frames and draw their ring inside; ink reads on --sheet
+   in both themes. */
+canvas:focus-visible { outline-color: var(--ink); }
+
+
+/* 17. Responsive -------------------------------------------------------------------------- */
+
+@media (max-width: 1099px) {
+    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    :where(.bento) > :where(.span-3, .span-4, .span-5, .span-6) { grid-column: span 3; }
+    :where(.bento) > :where(.span-7, .span-8, .span-9) { grid-column: 1 / -1; }
+    .header-nav a { padding: 0 11px; }
+}
+@media (max-width: 860px) {
+    .home-nav { display: none; }
+    .home-menu { display: block; }
+    .reading-layout { display: block; }
+    .toc { display: none; }
+    .toc-mobile { display: block; margin-top: var(--gap); padding: 0 10px; border-radius: var(--radius-l); }
+    .toc-mobile summary {
+        display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 0 10px;
+        cursor: pointer; list-style: none; font: 760 var(--title-s)/1.2 var(--font-display);
+    }
+    .toc-mobile summary::-webkit-details-marker { display: none; }
+    .toc-mobile summary::after { content: ""; width: 10px; height: 10px; margin-top: -4px; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+    .toc-mobile[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+    .toc-mobile nav { padding: 0 0 12px; }
+    .toc-mobile a { font-size: 16px; }
+    .reading-column, .reading-layout > .prose { margin-top: var(--gap); }
+}
+@media (max-width: 639px) {
+    :root { --gap: 10px; --header-h: 64px; }
+    .bento { display: flex; flex-direction: column; }
+    .header-inner { gap: 10px; }
+    .prose { font-size: 18px; }
+    .prose pre { padding: 18px; font-size: 13.5px; }
+    .article-meta .quiet-button { margin-left: -4px; }
+    .site-footer { flex-direction: column; align-items: flex-start; padding: 18px 22px 10px; }
+}
+@media (max-width: 480px) {
+    .theme-toggle { padding: 0; width: 44px; justify-content: center; font-size: 0; }
+    .theme-toggle::before { width: 18px; height: 18px; }
+    .brand { gap: 10px; }
+}
+/* Below 340px the KD mark stands alone. The name is hidden only visually: the mark is
+   aria-hidden, so the name stays the brand link's accessible name. */
+@media (max-width: 339px) {
+    .brand-name {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+}
+
+
+/* 18. Motion ------------------------------------------------------------------------------ */
+
+/* Colour changes only. Nothing moves on scroll or lifts on hover. */
+@media (prefers-reduced-motion: no-preference) {
+    a, button, summary, .chip {
+        transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+}
+
+
+/* 19. Forced colours: tiles and pills keep a visible edge when backgrounds are removed ------ */
+
+@media (forced-colors: active) {
+    .bento-tile, .page-intro, .article-header, .toc, .toc-mobile, .reading-column, .reading-layout > .prose,
+    .site-footer, .home-menu nav, .prose pre, .prose .callout { border: 1px solid CanvasText; }
+    .button, .chip, .brand-mark, .header-nav .nav-cta, .home-menu summary { border: 1px solid ButtonText; }
+    .num-range > :first-child::after { forced-color-adjust: none; background: CanvasText; }
+}
+
+
+/* 20. Print ------------------------------------------------------------------------------- */
+
+@media print {
+    :root, :root[data-theme] {
+        color-scheme: light;
+        --paper: #fff; --sheet: #fff; --sunk: #f2f2f2; --ink: #000; --ink-2: #222; --ink-3: #444;
+        --rule: #bbb; --rule-strong: #888; --signal: #000; --signal-fill: #000; --signal-edge: #000;
+        --signal-wash: #f2f2f2; --signal-figure: #000; --navy: #f2f2f2; --navy-edge: #bbb;
+    }
+    body { font-size: 11pt; }
+    .site-header, .skip-link, .reading-progress, .toc, .toc-mobile, .quiet-button, .back-link, .action-status, .theme-toggle, .home-menu { display: none !important; }
+    .shell { width: 100%; }
+    .bento-tile, [class*="tone-"], .page-intro, .article-header, .reading-column, .reading-layout > .prose, .site-footer {
+        --surface: #fff; --fg: #000; --fg-2: #222; --fg-3: #444; --figure: #000; --line: #bbb; --chip: #f2f2f2;
+        border: 1px solid #bbb; background: #fff; color: #000;
+    }
+    .site-footer { margin-top: 24pt; }
+    .article-header { display: block; }
+    .reading-layout { display: block; padding: 12pt 0; }
+    .reading-column, .reading-layout > .prose { padding: 12pt; }
+    .prose { font-size: 11pt; line-height: 1.6; }
+    .prose > * { max-width: none; }
+    .prose h2 { break-after: avoid; }
+    .prose pre { color: #000; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+    .prose .callout { break-inside: avoid; }
+    a { text-decoration: underline; }
+}

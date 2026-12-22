@@ -1,0 +1,177 @@
+/* 2048 in the Bento identity. Tokens, tiles, tones, type, header, footer and the focus ring come
+   from /assets/site.css. The page opens on a sky title tile (games are experiments) and the board
+   sits on a sky tint; lime marks the primary action; the tiles climb a cool ramp of family colours. */
+.game-page {
+    --arrow-turn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19.2 12a7.2 7.2 0 1 1-2.1-5.1' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M19.6 3.6v4.8h-4.8' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.game-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.game-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 60px; color: var(--ink-3); font-size: var(--text-small); }
+.game-breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; margin-inline: -4px; padding-inline: 4px; color: var(--ink-2); font-weight: 600; }
+.game-breadcrumb a:hover { color: var(--ink); }
+.game-breadcrumb > span:last-child { color: var(--ink); font-weight: 700; }
+
+/* The page: the title and autoplay tiles on the left, the board tile on the right, the guide across
+   the foot. Below 861px the tiles stack in reading order. */
+.playroom {
+    display: grid; gap: var(--gap); align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(560px, 62%));
+    grid-template-areas: "intro game" "autoplay game" "guide guide";
+    grid-template-rows: auto 1fr auto;
+}
+.game-intro { grid-area: intro; gap: var(--space-3); }
+.game-area { grid-area: game; gap: var(--space-4); }
+.autoplay { grid-area: autoplay; }
+.game-guide { grid-area: guide; }
+/* Between the stacked layout and the wide one the board tile is far taller than the autoplay tile,
+   so there the autoplay tile ends at its content and stays in view under the header while the
+   board scrolls past, instead of stretching into an empty tile. */
+@media (min-width: 861px) and (max-width: 1199px) {
+    .autoplay { align-self: start; position: sticky; top: calc(var(--header-h) + var(--gap)); }
+}
+
+.game-kicker { font: 700 var(--text-label)/1.3 var(--font-sans); }
+/* "2048" is a figure as much as a title: numeral tracking, and no larger than the figure cap. */
+.game-intro h1 { margin: -0.04em 0 0 -0.03em; font: 800 min(140px, 28cqi)/0.9 var(--font-display); letter-spacing: var(--track-figure); }
+.game-deck { font: 760 var(--title-m)/1.12 var(--font-display); letter-spacing: var(--track-title); }
+.game-invitation { max-width: 40ch; font-size: var(--text-lede); line-height: 1.5; }
+
+/* Buttons: the shared flat pills, reading the tile's action colours. */
+.game-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 48px; padding: 0 22px;
+    border: 2px solid var(--action-edge); border-radius: var(--radius-pill);
+    background: var(--action); color: var(--on-action);
+    font: 700 16px/1.2 var(--font-sans); text-align: center;
+}
+.game-button:hover:not(:disabled) { background: var(--white); color: var(--night); }
+.game-button.secondary { border-color: currentColor; background: transparent; color: var(--fg); }
+.game-button.secondary:hover:not(:disabled) { background: var(--fg); color: var(--surface); }
+.game-button:disabled { opacity: .45; cursor: default; }
+.restart-button::before { content: ""; flex: none; width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--arrow-turn) center / contain no-repeat; mask: var(--arrow-turn) center / contain no-repeat; transform: scaleX(-1); }
+
+/* Scores: white panels on the tint, figures in the sky family's ink. */
+.game-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2) var(--space-3); }
+.scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+.scores > div { display: grid; gap: 4px; min-width: 0; padding: 12px 16px 14px; border-radius: var(--radius-m); background: var(--sheet); }
+.scores dt { color: var(--ink-2); font: 700 var(--text-label)/1.3 var(--font-sans); }
+.scores dd { position: relative; margin: 0; color: var(--sky-ink); font: 800 clamp(28px, 2.6vw, 40px)/1 var(--font-display); letter-spacing: var(--track-figure); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.score-addition { position: absolute; top: -10px; right: 0; z-index: 5; color: var(--signal); font: 800 16px/1 var(--font-display); pointer-events: none; animation: score-rise 700ms ease-out forwards; }
+
+/* The board: a white board whose empty wells are outlined, so the pale 2 and 4 tiles read as
+   tiles in both themes. */
+.game-container { --gap: 12px; position: relative; width: 100%; aspect-ratio: 1; padding: var(--gap); border-radius: var(--radius-m); background: var(--sheet); touch-action: none; user-select: none; -webkit-user-select: none; }
+.grid-container { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: var(--gap); width: 100%; height: 100%; }
+.grid-cell { border: 2px solid var(--rule); border-radius: var(--radius-s); }
+.tile-container { position: absolute; inset: var(--gap); }
+.tile { --x: 0; --y: 0; position: absolute; z-index: 2; width: calc((100% - 3 * var(--gap)) / 4); height: calc((100% - 3 * var(--gap)) / 4); transform: translate(calc(var(--x) * (100% + var(--gap))), calc(var(--y) * (100% + var(--gap)))); transition: transform 110ms ease-in-out; }
+/* The cool tile ramp: pale wells, sky, emerald, violet, pink and cobalt, then navy beyond 2048.
+   Night text on the pale and bright tiles, white on the deep ones. */
+.tile-inner { display: grid; place-items: center; width: 100%; height: 100%; border-radius: var(--radius-s); background: #e3e6f3; color: #0b0f2e; font: 800 clamp(30px, 3.4vw, 46px)/1 var(--font-display); letter-spacing: var(--track-figure); font-variant-numeric: lining-nums tabular-nums; }
+.tile-4 .tile-inner { background: #d3eeff; color: #0b0f2e; }
+.tile-8 .tile-inner { background: #58c2ff; color: #0b0f2e; }
+.tile-16 .tile-inner { background: #1ed18c; color: #0b0f2e; }
+.tile-32 .tile-inner { background: #007a52; color: #ffffff; }
+.tile-64 .tile-inner { background: #0b6fb8; color: #ffffff; }
+.tile-128 .tile-inner { background: #7b2ff7; color: #ffffff; font-size: clamp(26px, 3vw, 40px); }
+.tile-256 .tile-inner { background: #5a1fd1; color: #ffffff; font-size: clamp(26px, 3vw, 40px); }
+.tile-512 .tile-inner { background: #d6146a; color: #ffffff; font-size: clamp(26px, 3vw, 40px); }
+.tile-1024 .tile-inner { background: #b0105a; color: #ffffff; font-size: clamp(21px, 2.6vw, 33px); }
+.tile-2048 .tile-inner { background: #2440ff; color: #ffffff; font-size: clamp(21px, 2.6vw, 33px); }
+.tile-super .tile-inner { border: 1px solid var(--navy-edge); background: var(--navy); color: #ffffff; font-size: clamp(17px, 2.1vw, 27px); }
+.tile-new .tile-inner { animation: tile-appear 150ms ease-out; }
+.tile-merged { z-index: 3; }
+.tile-merged .tile-inner { animation: tile-merge 170ms ease-out; }
+.tile-position-1-1 { --x: 0; --y: 0; }.tile-position-1-2 { --x: 0; --y: 1; }.tile-position-1-3 { --x: 0; --y: 2; }.tile-position-1-4 { --x: 0; --y: 3; }
+.tile-position-2-1 { --x: 1; --y: 0; }.tile-position-2-2 { --x: 1; --y: 1; }.tile-position-2-3 { --x: 1; --y: 2; }.tile-position-2-4 { --x: 1; --y: 3; }
+.tile-position-3-1 { --x: 2; --y: 0; }.tile-position-3-2 { --x: 2; --y: 1; }.tile-position-3-3 { --x: 2; --y: 2; }.tile-position-3-4 { --x: 2; --y: 3; }
+.tile-position-4-1 { --x: 3; --y: 0; }.tile-position-4-2 { --x: 3; --y: 1; }.tile-position-4-3 { --x: 3; --y: 2; }.tile-position-4-4 { --x: 3; --y: 3; }
+.game-message { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 28px; border-radius: inherit; background: color-mix(in srgb, var(--sheet) 92%, transparent); color: var(--ink); text-align: center; }
+.game-message[hidden] { display: none; }
+.message-title { font: 800 var(--title-l)/1.05 var(--font-display); letter-spacing: var(--track-title); }
+.message-detail { max-width: 26ch; margin-bottom: 10px; color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+.message-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+
+/* Direction pad: white keys on the tint with drawn arrows. */
+.direction-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); width: min(100%, 248px); margin-inline: auto; }
+.direction-controls button { display: grid; place-items: center; min-width: 0; min-height: 52px; padding: 0; border: 0; border-radius: var(--radius-m); background: var(--sheet); color: var(--ink); touch-action: manipulation; }
+.direction-controls button::before { content: ""; width: 22px; height: 22px; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transform: rotate(var(--turn, 0deg)); }
+.direction-controls [data-move="0"] { grid-column: 2; --turn: -90deg; }
+.direction-controls [data-move="3"] { grid-column: 1; --turn: 180deg; }
+.direction-controls [data-move="2"] { --turn: 90deg; }
+.direction-controls button:hover:not(:disabled) { background: var(--ink); color: var(--sheet); }
+.direction-controls button:disabled { opacity: .5; cursor: default; }
+.board-instructions { color: var(--fg-2); font-size: 16px; line-height: 1.55; }
+.touch-hint { display: none; }
+
+/* Autoplay */
+.autoplay-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.autoplay-heading h2 { font: 760 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); }
+.autoplay-heading > span { color: var(--fg-2); font-size: var(--text-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.autoplay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.autoplay-speed { display: flex; align-items: center; gap: 10px; margin-left: auto; font: 700 var(--text-label)/1.3 var(--font-sans); }
+.autoplay-speed select { min-height: 44px; max-width: 100%; padding: 8px 12px; border: 2px solid var(--ink-3); border-radius: var(--radius-s); background-color: var(--sheet); color: var(--ink); font: 600 15px/1.3 var(--font-sans); cursor: pointer; }
+.autoplay-speed select:hover { border-color: var(--ink); }
+#autoplay-status { min-height: 3.1em; font-size: 16px; line-height: 1.55; }
+.autoplay-hint { color: var(--fg-2); font-size: 16px; line-height: 1.55; }
+
+/* The guide */
+.game-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); grid-template-areas: "title text" "merge credit"; align-items: start; gap: var(--space-3) var(--space-7); }
+.game-guide h2 { grid-area: title; font: 760 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); }
+.game-guide > p:not(.game-credit) { grid-area: text; max-width: 62ch; color: var(--fg-2); }
+.game-guide > .game-credit { grid-area: credit; color: var(--fg-3); font-size: 16px; }
+.merge-example { grid-area: merge; display: flex; align-items: center; gap: 12px; }
+.merge-example span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius-s); background: #e3e6f3; color: #0b0f2e; font: 800 22px/1 var(--font-display); }
+.merge-example .merged-example { background: #d3eeff; }
+.merge-example i { color: var(--fg-2); font: 700 18px/1 var(--font-sans); }
+.game-notice { padding: 14px 16px; border: 1.5px solid currentColor; border-radius: var(--radius-m); }
+
+/* The footer's way back, with a drawn arrow. */
+.games-back { gap: 10px; }
+.games-back::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transform: scaleX(-1); }
+
+@keyframes tile-appear { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+@keyframes tile-merge { 50% { transform: scale(1.12); } }
+@keyframes score-rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-30px); } }
+
+/* From 1200px the board tile is a console: scores, New game and the pad on the left, in the
+   order the markup gives them before and after the board; the board on the right; the hint across
+   the foot. */
+@media (min-width: 1200px) {
+    .playroom { grid-template-columns: minmax(0, 1fr) minmax(0, min(780px, 62%)); }
+    .game-area { display: grid; grid-template-columns: 12rem minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; align-items: start; gap: var(--space-4); }
+    .game-area > * { grid-column: 1 / -1; }
+    .game-toolbar { grid-column: 1; grid-row: 1; grid-template-columns: minmax(0, 1fr); }
+    .scores { grid-template-columns: minmax(0, 1fr); }
+    .direction-controls { grid-column: 1; grid-row: 2; width: 100%; }
+    .game-container { grid-column: 2; grid-row: 1 / span 3; }
+}
+@media (max-width: 1099px) {
+    .game-guide { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "merge" "text" "credit"; }
+}
+@media (max-width: 860px) {
+    .playroom { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "game" "autoplay" "guide"; grid-template-rows: auto; }
+    /* A full-width board would outgrow a tablet's screen. */
+    .game-container { max-width: 560px; margin-inline: auto; }
+}
+@media (max-width: 639px) {
+    .game-area { --pad: 12px; }
+    .game-toolbar { grid-template-columns: minmax(0, 1fr); }
+    .game-toolbar .restart-button { justify-self: start; }
+    .game-container { --gap: 8px; }
+    .scores > div { padding: 10px 12px 12px; }
+    .tile-inner { font-size: clamp(26px, 8vw, 40px); }
+    .tile-128 .tile-inner, .tile-256 .tile-inner, .tile-512 .tile-inner { font-size: clamp(22px, 6.6vw, 34px); }
+    .tile-1024 .tile-inner, .tile-2048 .tile-inner { font-size: clamp(18px, 5.4vw, 28px); }
+    .tile-super .tile-inner { font-size: clamp(15px, 4.4vw, 23px); }
+    .game-page .site-footer > span { display: none; }
+}
+@media (max-width: 380px) {
+    .game-button { padding-inline: 16px; }
+    .autoplay-speed { margin-left: 0; }
+}
+@media (pointer: coarse) { .keyboard-hint { display: none; } .touch-hint { display: inline; } }
+@media (forced-colors: active) {
+    .direction-controls button::before, .restart-button::before, .games-back::before { forced-color-adjust: none; background: ButtonText; }
+    .scores > div, .game-container, .direction-controls button, .tile-inner { border: 1px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { .score-addition { display: none; } .game-page *, .game-page *::before, .game-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<main class="card card-experiment">
+<header class="card-top"><img class="card-mark" src="/favicon.svg" width="64" height="64" alt=""><p class="card-name">{{name}}</p><p class="card-url">{{host}}</p></header>
+<div class="card-grid">
+<section class="bento-tile rank-hero tone-sky card-hero"><p class="card-topic">Experiment</p><div class="card-words"><h1 class="card-title">{{title}}</h1><p class="card-subtitle">{{tagline}}</p></div></section>
+<figure class="bento-tile card-diagram">
+<svg viewBox="0 0 {{size}} {{size}}" aria-hidden="true">
+<defs><pattern id="grid" width="{{cell}}" height="{{cell}}" patternUnits="userSpaceOnUse" x="{{gridX}}" y="{{gridY}}"><path d="M {{cell}} 0 L 0 0 0 {{cell}}" class="grid-line" fill="none"/></pattern></defs>
+<rect width="{{size}}" height="{{size}}" fill="url(#grid)"/>
+<line class="axis" x1="0" y1="{{cy}}" x2="{{size}}" y2="{{cy}}"/><line class="axis" x1="{{cx}}" y1="0" x2="{{cx}}" y2="{{size}}"/>
+<circle class="base-circle" cx="{{cx}}" cy="{{cy}}" r="{{r}}"/>
+<path class="full-path" d="{{full}}"/>
+<path class="involute-path" d="{{traced}}"/>
+<line class="radial-line" x1="{{cx}}" y1="{{cy}}" x2="{{px}}" y2="{{py}}"/>
+<line class="string-line" x1="{{tx}}" y1="{{ty}}" x2="{{px}}" y2="{{py}}"/>
+<circle class="centre-dot" cx="{{cx}}" cy="{{cy}}" r="4.5"/>
+<circle class="tangent-dot" cx="{{tx}}" cy="{{ty}}" r="6"/>
+<circle class="marker-halo" cx="{{px}}" cy="{{py}}" r="16"/>
+<circle class="marker-dot" cx="{{px}}" cy="{{py}}" r="8"/>
+<text class="svg-label" x="{{ox}}" y="{{oy}}">O</text>
+<text class="svg-label" x="{{tlx}}" y="{{tly}}">T</text>
+<text class="point-label" x="{{plx}}" y="{{ply}}">P</text>
+</svg>
+</figure>
+</div>
+</main>
+</body>
+</html>
