@@ -1,0 +1,14 @@
+{
+  "name": "kunal26das-openspec",
+  "private": true,
+  "description": "Pinned OpenSpec CLI for validating openspec/ specs and changes. Not part of the website build.",
+  "scripts": {
+    "validate": "cd ../.. && openspec validate --all --strict --no-interactive"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.1"
+  },
+  "overrides": {
+    "skills": "1.11.0"
+  }
+}

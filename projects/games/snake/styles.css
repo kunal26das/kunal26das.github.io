@@ -1,0 +1,12 @@
+/* Snake: the board fills its frame; a pad of drawn arrows steers on touch screens. */
+.snake-actions .game-button { flex: 1 1 0; }
+#snake-board { display: block; width: 100%; height: auto; aspect-ratio: 1; background: var(--sheet); touch-action: none; outline-offset: -4px; }
+.snake-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 24px; text-align: center; pointer-events: none; background: color-mix(in srgb, var(--sheet) 88%, transparent); color: var(--ink); }
+.snake-overlay[hidden] { display: none; }
+/* The overlay covers the board, so while the board has focus it repeats the board's inset ring. */
+#snake-board:focus-visible + .snake-overlay { box-shadow: inset 0 0 0 4px var(--sheet), inset 0 0 0 6px var(--ink); }
+.snake-overlay p { max-width: 14ch; font: 800 var(--title-l)/1.05 var(--font-display); letter-spacing: var(--track-title); }
+.snake-overlay span { max-width: 28ch; color: var(--ink-2); font-size: 16px; line-height: 1.5; }
+.snake-instructions { color: var(--fg-2); font-size: 16px; line-height: 1.55; }
+.snake-help .game-keys { margin: var(--space-2) 0 var(--space-3); }
+@media (max-width: 860px) { .snake-help { display: none; } }

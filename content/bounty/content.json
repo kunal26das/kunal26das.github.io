@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "isDraft": false,
+  "reviewedOn": "22 December 2026",
+  "supportEmail": "kunal26das@gmail.com",
+  "appName": "Bounty",
+  "appId": "io.github.kunal26das.bounty",
+  "developerName": "Kudos Labs",
+  "draftNotice": "",
+  "documents": [
+    {
+      "id": "PRIVACY",
+      "slug": "privacy",
+      "title": "Privacy policy",
+      "summary": "How Bounty handles your records in the web app and the Android app, backups, shared messages, sign-in, crash diagnostics and support requests.",
+      "sections": [
+        {
+          "heading": "Bounty and your choices",
+          "paragraphs": [
+            "Bounty is operated by Kunal Das personally under the developer name Kudos Labs. It runs as a web app at https://kunal26das.github.io/bounty/home/. The Android app (identifier io.github.kunal26das.bounty) was available on Google Play until 1 December 2026 and is not currently distributed; this policy also covers copies already installed. Contact kunal26das@gmail.com for privacy questions or account requests.",
+            "You can use your own Local ledger and the Demo without signing in. Google sign-in connects an account for Bounty Pro; it never uploads your Local or Demo ledgers. This version of Bounty has no cloud sync or online shared groups, so your groups, expenses, loans and receipts are not sent to Bounty's servers. If an earlier version saved Cloud data on this device, you can still view and export it, and its unsent changes stay on the device."
+          ]
+        },
+        {
+          "heading": "Audience and availability",
+          "paragraphs": [
+            "Bounty is a general-audience expense-recordkeeping app. The web app works in current versions of Chrome, Edge, Firefox and Safari. It is not designed or marketed specifically for children under 13. Provider services and applicable rights can differ by country.",
+            "Use sign-in and purchase features only when you meet the applicable provider's age and consent requirements. A parent or guardian should assist where the law or provider requires it. If you believe a child's information was provided without appropriate authorization, contact support with the minimum information needed to explain the concern. Do not send a child's private ledger, passwords or verification codes."
+          ]
+        },
+        {
+          "heading": "Ledger and receipt data on your device",
+          "paragraphs": [
+            "The app stores the information you enter: your profile name, currency and spending targets; group and participant names or optional email addresses; expense amounts, dates, categories, payer contributions and shares; settlements, notes, comments, recurring rules, receipt itemization, exchange-rate records and activity history. Private loan records can include loan and counterparty names, borrowed or lent direction, opening principal and date, supplied dues, repayment amounts and dates, principal/interest/fee classifications, applications to dues, reversals and notes. Selected receipt images or PDFs are stored as attachments in the workspace.",
+            "Bounty doesn't upload your Local or Demo ledgers to its own servers. Android backup, browser storage, exports, shared messages and crash diagnostics are described below. Private loans stay in your Local or Demo ledger and don't change group balances. A Bounty ledger backup file contains receipt references, not the receipt images or PDFs themselves, so keep separate copies of receipt files you need. Bounty doesn't read your contacts or open other files unless you choose them.",
+            "In the web app, your ledgers are kept in your browser’s site storage on this device. Bounty asks the browser to keep them, but a browser can still remove them, for example when you clear site data, when storage runs low or after a long time without a visit, and private or guest windows discard them when closed. Save a ledger backup to keep a copy. The web app is served by GitHub Pages, a GitHub service, which processes your IP address and browser information to deliver it. Google sign-in on the web uses Firebase Authentication’s sign-in page on bounty-ca1e4.firebaseapp.com.",
+            "Receipt scanning, part of Bounty Pro, runs only when you choose a receipt to scan. Android reads it with on-device ML Kit text recognition and fills in the amount, date and merchant for you to check. Nothing is saved until you save the expense, and the receipt text is added to notes only if you choose. Bounty doesn't send receipt images to a Bounty server for scanning.",
+            "Google's bundled ML Kit SDK processes installation identifiers, device and app information, and feature configuration, performance, usage and error information for diagnostics and usage analytics. On-device receipt recognition does not mean that the SDK sends no technical data."
+          ]
+        },
+        {
+          "heading": "Google sign-in and account information",
+          "paragraphs": [
+            "When you choose Google sign-in, Google and Firebase Authentication process the request. Bounty receives an account identifier, provider identity and available name, email and profile-image URL. Bounty uses the Firebase user identifier to associate account access and Bounty Pro status. When displaying an available profile image, the app requests it from its HTTPS image host; that host receives ordinary network request information. Initials are shown when no image is available or it cannot load. Profile images are not saved to a persistent image disk cache.",
+            "Firebase Authentication processes technical information such as IP addresses and user-agent information for authentication and abuse prevention. Bounty can remember up to ten accounts on the device so you can switch without repeatedly opening the provider chooser while a saved sign-in remains valid. Android session secrets use Keystore-backed encryption and are never included in Android backup or phone transfer. Signing out removes only the selected account’s saved sign-in and does not automatically select another remembered account. You can remove other saved sign-ins through the account menu. Removing a saved sign-in does not delete that account’s retained Cloud ledger or pending edits; those stay separately scoped on the device.",
+            "Accounts are not automatically joined by matching email addresses. Self-service account linking is unavailable; do not assume that signing in to another account transfers records or joins identities."
+          ]
+        },
+        {
+          "heading": "Subscriptions and service providers",
+          "paragraphs": [
+            "Bounty Pro isn’t on sale at the moment. The web app shows it as coming soon, offers no purchase and doesn’t contact a store or RevenueCat. Android copies installed from Google Play before 1 December 2026 use RevenueCat and Google Play after you sign in, to check Pro status and restore earlier purchases: RevenueCat receives the Firebase user identifier and purchase information, including the product, transaction and entitlement status, along with SDK and platform information needed to provide its service. Bounty’s billing adapter does not send ledger notes, expense amounts or receipt attachments to RevenueCat. RevenueCat can determine a country from a transaction or, when unavailable, the last-seen network IP address; its documentation states that it drops the IP address after determining the country.",
+            "Google Play handled payment details for Android purchases; Bounty’s billing adapter does not receive full payment-card details. Google, Firebase and RevenueCat have their own data-processing practices. No other store or web checkout sells Bounty Pro.",
+            "Neither the web app nor the Android app has an advertising SDK, advertising-identifier collection, cross-app advertising tracking integration or data-sale feature, and neither integrates a separate general-purpose analytics SDK. Crash reporting is described below; account, purchase, support and other technical processing still apply."
+          ]
+        },
+        {
+          "heading": "Crash reporting on Android",
+          "paragraphs": [
+            "Android releases use Firebase Crashlytics to diagnose crashes and app-not-responding problems. Google receives crash traces, exception details, relevant app state, app and device information, and installation and session identifiers and timing for stability metrics. Native crashes can also include crash-memory dumps. The web app doesn’t include crash reporting.",
+            "Bounty does not attach account IDs, email addresses, ledger records, receipt files, chat prompts or authentication secrets as custom Crashlytics data, and does not add Google Analytics or user-action breadcrumbs for this integration. Automatic reports may still contain data present in exception messages or captured native memory; they are not guaranteed anonymous.",
+            "Google states that Crashlytics keeps crash traces, extracted native-crash data and associated identifiers for 90 days before beginning removal from live and backup systems. Raw native minidumps are held temporarily for processing and then discarded. This provider process is separate from the support-record retention periods below. The current Firebase privacy information is available at https://firebase.google.com/support/privacy."
+          ]
+        },
+        {
+          "heading": "Exports, sharing, support and security",
+          "paragraphs": [
+            "You control when Bounty opens a file picker, exports records, copies text or opens the share sheet. On Android, each export or backup offers Save to device, which opens Android's file picker so you choose where the file is saved (for example in Files), or Share, which hands the file to an app you pick. Files or messages you send are handled by the destination you select. An export may include other participants' names, notes and financial records; review it before sharing.",
+            "Share balances on a group, and Request on a suggested repayment, send a plain-text message through an app you pick, such as a messaging app. The message contains the group name, people's names and amounts, and a link to Bounty's web page (kunal26das.github.io/bounty); the link contains no account, device or ledger identifier and no tracking label. Bounty doesn't send the message or your records to its own servers, and the app you pick handles the message under its own terms. Check the text before you send it.",
+            "If you export recorded loan due dates, Bounty creates a calendar file for unpaid dates on active loans in the next 12 months, up to 600 events. The file uses a generic recorded-loan-due label and excludes lender names, amounts and alarms. The file does not update after payments or schedule changes. Opening or importing it in another app is your choice; review old calendar entries yourself. Bounty does not schedule automatic loan notifications.",
+            "If you contact support by email, your address, message and attachments are processed to respond to your request. Send only the minimum information needed; do not send passwords, sign-in codes, authentication tokens, full payment-card details or unredacted private ledgers. Support records are restricted to the operator.",
+            "Bounty uses encrypted HTTPS connections for its authentication and subscription services. Device and account security also depend on protecting your device and Google account. The public information pages receive ordinary hosting requests, including network information; they have no analytics scripts, external fonts, embedded trackers or submission form."
+          ]
+        },
+        {
+          "heading": "Storage, retention and deletion",
+          "paragraphs": [
+            "Bounty keeps your ledgers and receipt files in its private storage on this device (in the web app, your browser’s site storage). Deleting an expense or a group removes it from your ledger, but its receipt file stays in that storage until you clear Bounty's app data. If Android backup is on, Android 9 and later can also include Bounty's saved ledgers (your Local ledger, the Demo, any saved Cloud data and the copies Bounty keeps before an import or restore) and its app settings in your Google backup, but only when that backup is end-to-end encrypted with your screen lock. Receipt files stay out of Google backup. When you move apps and data to a new phone, Android copies the ledgers and your Local receipt files, including the files of receipts whose expenses you deleted. Google keeps and deletes these backups under your Google account's backup settings. Saved sign-ins are never included, so a restored or new phone opens signed out. Android 7–8.1 don't back up Bounty. Signing out doesn't erase saved ledgers or unsent Cloud changes. Clearing Bounty's app data removes the copies on this device. Exported files and copies you send elsewhere remain outside Bounty's control.",
+            "We retain sign-in and subscription account records while your Bounty account exists. When a verified deletion request is fulfilled, we remove the account-associated records we control, except specific records retained for a legitimate reason as explained below. Support checks Firebase Authentication, RevenueCat customer identifiers and aliases, any configured downstream integrations and any pre-existing hosted Bounty data. Temporarily disabling an account is not completed deletion.",
+            "We delete raw diagnostic support attachments 30 days after a request is closed and retain a minimal ordinary-support summary for 12 months after closure to follow up recurring issues and document the response. An account-deletion request also covers those account-associated support records unless a specific legitimate retention need applies. For verification or deletion handling, we keep a separate minimal record for 90 days after completion to help protect against unauthorized account changes and resolve questions about the handling. A deletion request does not also receive a duplicate 12-month support record. These records contain only the necessary reference, relevant dates, actions and retention reasons, rather than reusable credentials or full private ledgers.",
+            "Where an active dispute, security or fraud-prevention need, or a legal obligation requires longer retention, we keep only the necessary records, document the specific reason and review when that need ends. We explain the affected records and applicable retention criteria in the request result. These exceptions do not permit indefinite retention of unrelated personal information.",
+            "Google Play may retain transaction records under its own obligations. Firebase, RevenueCat and other service providers have their own security, transaction and backup retention practices. Removing a Bounty account does not delete your Google account or erase independent provider records. We distinguish provider-controlled records from records Bounty can remove and explain any request that remains unfinished.",
+            "You can request account or associated-data deletion from the You tab → Delete my account and data, through the Account and data deletion page, or by emailing support. In the app, this opens a prefilled email to support with the account ID for you to send, then signs the account out and forgets its saved sign-in on this device; the account ID and support address stay on the You tab in case the email doesn't open. Support independently verifies ownership and confirms the completed and retained data separately. We aim to acknowledge requests within 7 calendar days and handle them within 30 days; we explain additional verification, outstanding steps or delays. These aims do not limit applicable rights or guarantee that every provider finishes deletion within that period. An email composer or submitted request is not itself proof of deletion, and account deletion does not cancel a subscription.",
+            "Bounty does not add your account identity to Crashlytics reports. Removing a Bounty account does not by itself identify or immediately erase installation-based crash diagnostics held by Google. Support explains any provider-controlled retention or deletion limitation when handling a request."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TERMS",
+      "slug": "terms",
+      "title": "Terms of use",
+      "summary": "Using Bounty expense and private loan records and optional Pro features.",
+      "sections": [
+        {
+          "heading": "Purpose and availability",
+          "paragraphs": [
+            "Bounty is operated by Kunal Das personally. It helps you keep shared-expense records, calculate allocations, record settlements, share balances and payment requests as text and track private borrowed or lent loans with supplied dues and actual repayments. Recording a settlement or repayment, or sending a payment request, does not transfer or collect money or verify that a bank payment occurred. Supplied EMI schedules are records you enter, not a calculated interest split or a lender-confirmed balance. Unknown principal or payment components remain unknown. Bounty does not connect a bank account or provide a bank, wallet, lending or money-transfer service.",
+            "Your Local ledger and the Demo stay separate, and signing in never uploads either. This version of Bounty has no cloud sync or online shared groups. Features depend on supported devices, provider availability and Bounty Pro status. Bounty is intended as a general-audience app in Google Play-supported countries."
+          ]
+        },
+        {
+          "heading": "Your records and account",
+          "paragraphs": [
+            "Review amounts, participants, currencies, shares, receipt text and imported data before relying on them. Review loan opening balances, schedule coverage, payment classifications and due applications against your own records. An incomplete supplied schedule does not mean nothing else is owed. Calendar exports are snapshots that do not update after payments or schedule changes. Keep your own records for payments, taxes or agreements with others. A balance records what users entered; it does not establish that a payment occurred or resolve a dispute between participants. A shared balance or payment request is a message you send, not a bill or proof that anyone owes or paid.",
+            "Only use or share information you have permission to use. Avoid unnecessary sensitive information about yourself or other people. Protect your device and Google account, and contact support if you believe your Bounty account is being used without authorization.",
+            "Keep exports and original receipt files where you can recover them. A ledger backup file includes attachment references, not the attachments themselves. Android backup can restore ledgers on Android 9 and later when it's on, but it doesn't include receipt files, and Android 7–8.1 aren't backed up. Device loss, cleared app storage or unsupported storage can affect access to local records."
+          ]
+        },
+        {
+          "heading": "Bounty Pro",
+          "paragraphs": [
+            "Bounty Pro adds receipt scanning on supported Android devices, which fills in the amount, date and merchant for you to check; deeper insights, with month-by-month trends, each person's totals and filters by category, person or date; and flexible repeats, which repeat every 2 or more days, weeks, months or years or stop on an end date. Splitting, basic repeats (every day, week, month or year with no end date), recorded payments, sharing balances and payment requests, private loan and repayment tracking, supplied loan schedules, calendar exports, manual itemization, backups and exports do not require Pro. When Pro ends, your records stay, repeats you already set up keep adding entries, and you can still view, edit and export your records.",
+            "Bounty Pro isn’t on sale at the moment. Where Bounty shows Pro as coming soon, nothing can be bought and nothing is charged. Before Pro goes on sale again, these terms and Subscription information will say where it is sold, at what price and on what renewal terms. If you subscribed through Google Play before 1 December 2026, cancel renewal in Google Play; uninstalling Bounty, signing out or deleting your account doesn’t cancel a subscription.",
+            "Subscription information explains availability, purchases made through Google Play before 1 December 2026, cancellation and account limits. Bounty Pro doesn’t include cloud sync or online shared groups. Refund and cancellation rights for those purchases follow Google Play and applicable requirements."
+          ]
+        },
+        {
+          "heading": "Questions and account requests",
+          "paragraphs": [
+            "Contact kunal26das@gmail.com for support, privacy questions or account requests. Do not send passwords, sign-in codes, tokens or full payment-card details. A support request does not itself cancel a purchase or confirm account deletion.",
+            "Privacy policy and Account and data deletion explain data handling, retention and verified requests. We aim to acknowledge requests within 7 calendar days and handle them within 30 days, with an explanation of additional verification or delays. These operating aims do not limit applicable consumer or privacy rights."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUBSCRIPTIONS",
+      "slug": "subscriptions",
+      "title": "Subscription information",
+      "summary": "What Bounty Pro includes, its availability, and help with subscriptions bought through Google Play.",
+      "sections": [
+        {
+          "heading": "What Bounty Pro includes",
+          "paragraphs": [
+            "Bounty Pro adds three things. Receipt scanning on supported Android devices: choose a receipt and Bounty fills in the amount, date and merchant for you to check before you save. Deeper insights: month-by-month trends, each person's totals, and filters by category, person or date, including exporting a filtered view. Flexible repeats: repeating every 2 or more days, weeks, months or years, or stopping on an end date. Bounty Pro doesn't include cloud sync or online shared groups.",
+            "Always free: groups, every split method, currency-separated ledgers, basic repeats (every day, week, month or year with no end date), recorded payments, sharing balances and payment requests, private loan and repayment tracking, supplied loan schedules, calendar exports, manual receipt itemization, attachments, backups and exports. When Pro ends, your records stay, repeats you already set up keep adding entries and can still be edited or stopped, and you can still view and export everything you recorded. Setting a new flexible repeat option, such as a later end date, needs Pro again. The Demo lets you try Pro tools on sample records; it doesn't create a subscription or give Pro in your own ledger."
+          ]
+        },
+        {
+          "heading": "Availability",
+          "paragraphs": [
+            "Bounty Pro isn’t on sale at the moment. Bounty shows it as coming soon and offers no purchase, so nothing is charged and there is nothing to cancel.",
+            "Before 1 December 2026 the Android app sold monthly and yearly subscriptions through Google Play. Google Play removed Bounty on that date, so no new purchases or trials are possible there.",
+            "If you subscribed through Google Play, Google Play manages it: open the Google Play app and tap your profile picture → Payments & subscriptions → Subscriptions → Bounty → Cancel subscription. Cancelling stops the next charge, and Pro stays on until the end of the period you’ve paid for. Refunds follow Google Play’s policies and applicable rights."
+          ]
+        },
+        {
+          "heading": "Sign-in, restore and changing devices",
+          "paragraphs": [
+            "Signing in is optional and never uploads your Local or Demo records. In an Android copy installed from Google Play, Pro bought there is linked to the Bounty account (its Firebase user identifier) that bought or restored it. RevenueCat updates access if Pro moves to another Bounty account; expense records remain separate and are not merged.",
+            "Restore purchases needs Google Play, which no longer lists Bounty, so restoring on a new device may not work. Contact kunal26das@gmail.com if Pro you paid for is missing. Account linking and cross-platform purchase continuity are not offered.",
+            "When Bounty can’t reach its sign-in or subscription services, saved Local records remain available."
+          ]
+        },
+        {
+          "heading": "Deletion and billing help",
+          "paragraphs": [
+            "Deleting app data, deleting a Bounty account, signing out or uninstalling does not cancel a Google Play subscription. Manage renewal separately with Google Play. You may keep a purchase reference for support; never send full card details or a store password.",
+            "Use Google Play for its cancellation and refund controls, and contact kunal26das@gmail.com if Bounty access is incorrect. A support email does not itself change billing. Account and data deletion explains how verified account requests are handled."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SUPPORT",
+      "slug": "support",
+      "title": "Support",
+      "summary": "Contact support, protect local records and request account help.",
+      "sections": [
+        {
+          "heading": "Contact Bounty",
+          "paragraphs": [
+            "Contact the monitored Bounty inbox at kunal26das@gmail.com. Include the version shown at the bottom of the You tab, your browser or Android version, what you expected, what happened and the steps to reproduce the problem. Include only the minimum information needed. Screenshots are optional; remove other people's names, expense details and private information.",
+            "Never send passwords, sign-in codes, session tokens, private keys, full card details or an unredacted ledger. The support action opens your email app; it does not send automatically.",
+            "We aim to acknowledge requests within 7 calendar days and handle them within 30 days. We explain extra verification, outstanding provider steps or delays. These aims are not guaranteed completion deadlines and do not limit applicable rights. Privacy policy explains support-record retention."
+          ]
+        },
+        {
+          "heading": "Protect a saved ledger",
+          "paragraphs": [
+            "Before reinstalling, clearing app data, importing a replacement backup or changing accounts, save a copy: open the You tab → Your data → Ledger backup → Save, then choose Save to device to pick a folder in Android's file picker (for example in Files), or Share to send it to an app. It includes the current ledger’s expenses, notes, history and private loans. Keep original receipt files separately: backups contain receipt references, not the receipt images. Exports may contain other people’s data; store them privately. Keep lender statements or payment evidence independently. Exported calendar entries do not update automatically after repayments or corrections.",
+            "Changing phones: if Android backup is on, Android 9 and later can include your Local and Demo ledgers in your Google backup when it's end-to-end encrypted with your screen lock, and Android copies the ledgers and your Local receipt files when you move apps and data to a new phone. Google backup doesn't include receipt files. Saved sign-ins are never copied, so sign in again on the new phone. Android 7–8.1 don't back up Bounty; save a Ledger backup to your device before changing phones.",
+            "This version of Bounty has no cloud sync. If an earlier version saved Cloud data on this device, it stays read-only so you can view and export it, and its unsent changes stay on the device. Signing out does not erase these records or transfer them to another account.",
+            "If a saved session used retired email/password sign-in, preserve it and export before signing out. A supported provider must already identify the same account to recover access. Matching email text does not prove account ownership; no automatic account merge is available."
+          ]
+        },
+        {
+          "heading": "Subscriptions and account deletion",
+          "paragraphs": [
+            "Bounty Pro isn’t on sale at the moment. If you subscribed through Google Play before 1 December 2026, manage or cancel it in the Google Play app. A purchase reference can help investigate access, but never send card details or a store password.",
+            "To delete your account and associated data, choose Delete my account and data on the You tab, or follow Account and data deletion. Bounty opens an email to support for you to send, then signs the account out on this device. Support verifies ownership before making changes, then confirms what was removed and anything kept. Cancelling a subscription and deleting an account are separate actions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "DELETE_ACCOUNT",
+      "slug": "delete-account",
+      "title": "Account and data deletion",
+      "summary": "Request Bounty account or associated-data deletion without reinstalling the app.",
+      "sections": [
+        {
+          "heading": "Account deletion requests",
+          "paragraphs": [
+            "Bounty accepts account and associated-data deletion requests at kunal26das@gmail.com. In Bounty, open the You tab → Delete my account and data. Bounty explains what is kept and where, opens an email with the account ID for you to review and send, then signs the account out and forgets its saved sign-in on this device. A Finish your deletion request card on the You tab keeps the account ID and support address, with Open email again, in case the email didn't open. You can also request deletion directly by email without reinstalling Bounty or creating another account.",
+            "Support handles requests manually and independently verifies ownership before changes. Opening the email composer does not send automatically. A drafted or sent request, signing out, uninstalling or removing local files does not confirm account deletion. You receive the actual result and any retained-data explanation separately.",
+            "Bounty has no automatic account cleanup, so support handles every request by hand. Support checks for any existing hosted data associated with the account as part of that handling. If a system or record cannot yet be inspected or removed, we explain the unfinished work and do not report the request complete."
+          ]
+        },
+        {
+          "heading": "How to request account or data deletion",
+          "paragraphs": [
+            "Email kunal26das@gmail.com with the subject Bounty account deletion or Bounty data request. State whether you want the account and associated data removed, a copy of data or help removing particular data. Include the sign-in provider, platform and account email shown in Bounty if available. The Support ID can help locate the account but is not proof of ownership.",
+            "Do not send a Google password, sign-in code, ID/access/refresh token, full card details or private ledger. Support confirms ownership using contact details independently checked against the account or another appropriate verification method. An incoming address, display name, screenshot or purchase reference alone does not authorize deletion.",
+            "We aim to acknowledge within 7 calendar days and handle the request within 30 days. We explain additional verification, provider steps, legitimate retention or delays. These aims do not guarantee that every provider completes erasure within that period and do not limit applicable rights.",
+            "You may export records and keep original receipts before removal; this is optional and not a condition for requesting deletion. Deleting the Bounty account can end access to its identity and Pro. It does not cancel a Google Play subscription; manage renewal separately with Google Play."
+          ]
+        },
+        {
+          "heading": "What account handling covers",
+          "paragraphs": [
+            "After verification, support checks the exact Firebase account, RevenueCat customer identifiers and aliases, configured downstream integrations and any pre-existing hosted Bounty account data. We remove records under our control that are associated with the account, subject to specific legitimate retention explained in the result. Firebase account deletion does not delete your Google account.",
+            "Deleting a RevenueCat customer does not cancel the Google Play subscription or erase Google Play order records. Provider security, transaction and backup retention is handled separately. We distinguish an accepted removal operation from confirmed completion and do not use temporary account disablement as a substitute for deletion.",
+            "We do not assume that all RevenueCat aliases belong to one person, or that relabelling a participant removes personal information. If historical shared records contain personal text or identifiers, support reviews that data and any specific necessary retention. Unrelated personal information is not retained indefinitely merely to preserve a display name or financial total. The actual scope, reason and duration or retention criteria are explained to the requester.",
+            "Crashlytics diagnostics use installation and session identifiers; Bounty does not attach your account identity. Account deletion does not by itself identify or immediately erase those reports held by Google. See the privacy policy for Google’s crash-data retention process, and contact support about an applicable data request."
+          ]
+        },
+        {
+          "heading": "Retention of request records",
+          "paragraphs": [
+            "Raw diagnostic attachments are deleted 30 days after request closure. A minimal ordinary-support summary is retained for 12 months after closure to follow up recurring issues and document the response. Account-deletion requests also cover those account-associated support records unless a specific legitimate retention need applies. A separate minimal verification or deletion record is kept for 90 days after completion to protect against unauthorized account changes and resolve questions about the handling; the same deletion request does not receive a duplicate 12-month support record. Reusable passwords or tokens are not requested or retained as proof.",
+            "Only necessary records are retained longer for an active dispute, a security or fraud-prevention need, or a legal obligation. We document the specific reason and review when it ends. Privacy policy describes the remaining account, provider and device-data limits."
+          ]
+        },
+        {
+          "heading": "Local records and exported copies",
+          "paragraphs": [
+            "Your Local ledger and the Demo are separate from the signed-in account, so deleting the account doesn't erase them. To remove them from this phone, save anything you need, then clear Bounty's app data in Android settings; sign out first when possible. If Android backup is on, your Google backup may also hold a copy of your ledgers. Account deletion can't remove it; manage it in your Google account's backup settings.",
+            "Exports, original receipt files and copies held by other people are independent copies. Remove them from their saved locations or ask recipients where appropriate. Account deletion cannot remotely erase an exported copy on another device."
+          ]
+        }
+      ]
+    }
+  ],
+  "operatorName": "Kunal Das"
+}

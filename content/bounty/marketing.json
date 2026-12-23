@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "title": "Bounty — Split bills and track shared expenses",
+  "description": "Split bills for trips, roommates and meals with Bounty in your browser. Track shared expenses, unequal splits and balances, with free core tools.",
+  "playUrl": "https://play.google.com/store/apps/details?id=io.github.kunal26das.bounty",
+  "playListed": false,
+  "webUrl": "https://kunal26das.github.io/bounty/home/",
+  "hero": {
+    "title": "Split bills. Track shared expenses.",
+    "description": "Trips, shared homes, dinner with friends. Keep track of who paid, how to split it and what’s left to settle.",
+    "note": "Start with Local or Demo, without an account. Core expense tools are free; Bounty Pro is coming soon."
+  },
+  "useCases": [
+    {
+      "title": "A trip together",
+      "description": "Keep accommodation, transport and everyone’s smaller purchases in one group. See the balance before heading home."
+    },
+    {
+      "title": "A shared home",
+      "description": "Track rent, groceries and household bills with your roommates. Set a different share for each expense when equal isn’t fair."
+    },
+    {
+      "title": "A meal with friends",
+      "description": "Split the whole bill or itemize it by person. Record a settlement when someone pays you back."
+    }
+  ],
+  "tools": [
+    {
+      "title": "Split it the way you agreed",
+      "description": "Use equal shares, exact amounts, percentages, weights or adjustments. Record each person’s payment separately from what they owe."
+    },
+    {
+      "title": "Keep the details with the expense",
+      "description": "Add notes, attach a receipt or itemize it manually. Keep each currency’s ledger separate and record exchange rates explicitly."
+    },
+    {
+      "title": "Take your records with you",
+      "description": "Export CSV records or save a ledger backup. Backups contain receipt references, so keep original receipt images and PDFs separately."
+    }
+  ],
+  "freeFeatures": [
+    "Groups, shared expenses and equal or unequal splits",
+    "Balances, recorded payments and settle-up suggestions",
+    "Share balances and payment requests as a message",
+    "Separate currency ledgers and exchange-rate records",
+    "Basic repeating expenses, like monthly rent",
+    "CSV exports and ledger backups"
+  ],
+  "proFeatures": [
+    "Receipt scanning that fills in the amount, date and merchant",
+    "Month-by-month trends, per-person totals and filters",
+    "Flexible repeats: custom intervals and end dates"
+  ],
+  "faqs": [
+    {
+      "question": "Do I need an account?",
+      "answer": "No. You can use Local and Demo without signing in. Signing in with Google remembers your account on this device and never uploads your records."
+    },
+    {
+      "question": "Can friends sync a group together?",
+      "answer": "Not yet. Bounty keeps shared-expense records on your device. You can share a group’s balances or send a payment request as a message through any app, and export records."
+    },
+    {
+      "question": "Does recording a settlement send money?",
+      "answer": "No. Bounty records expenses, balances and settlements you enter. Arrange the actual payment separately, then record it in the app."
+    },
+    {
+      "question": "When can I get Bounty Pro?",
+      "answer": "Bounty Pro is coming soon and can’t be bought at the moment. Everything listed as free stays free."
+    },
+    {
+      "question": "I subscribed through Google Play. How do I cancel?",
+      "answer": "Google Play no longer lists Bounty, but it still manages existing subscriptions: open the Google Play app, tap your profile picture, then Payments & subscriptions → Subscriptions. Uninstalling Bounty, signing out or deleting your Bounty account does not cancel renewal.",
+      "link": {
+        "href": "/bounty/subscriptions/",
+        "label": "Read subscription information"
+      }
+    },
+    {
+      "question": "How can I get help or request account deletion?",
+      "answer": "Use the You tab → Delete my account and data in the app, or follow the website’s support and account-deletion instructions. Requests are handled manually after ownership verification. Opening an email link does not submit a request or confirm deletion.",
+      "link": {
+        "href": "/bounty/delete-account/",
+        "label": "Account and data deletion"
+      }
+    }
+  ]
+}

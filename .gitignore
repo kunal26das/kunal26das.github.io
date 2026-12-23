@@ -1,0 +1,25 @@
+# Generated static output
+/dist/
+__pycache__/
+*.pyc
+
+# Old local build caches (not part of the website)
+.gradle/
+build/
+**/build/
+.kotlin/
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Local config
+local.properties
+
+# React build (web/)
+web/node_modules/
+web/dist/
+
+# Pinned OpenSpec CLI (tools/openspec/)
+tools/openspec/node_modules/

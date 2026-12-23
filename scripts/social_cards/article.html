@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>{{slug}}</title>
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="card.css">
+</head>
+<body>
+<main class="card card-article">
+<header class="card-top"><img class="card-mark" src="/favicon.svg" width="64" height="64" alt=""><p class="card-name">{{name}}</p><p class="card-url">{{host}}</p></header>
+<div class="card-grid">
+<section class="bento-tile rank-hero tone-sky card-hero"><p class="card-topic">{{topic}}</p><div class="card-words"><h1 class="card-title">{{title}}</h1><p class="card-subtitle">{{subtitle}}</p></div></section>
+<div class="bento-tile tone-sky-deep card-read"><p class="num">{{minutes}}</p><p class="card-read-label">minute read</p></div>
+<div class="bento-tile tone-sky-tint card-date"><p class="card-date-label">Published</p><p class="card-date-value">{{published}}</p></div>
+</div>
+</main>
+<script>
+// The title takes the largest size, from 112px down to 64px, at which the title and subtitle
+// fit under the topic with at least 28px between them, in no more than three lines.
+(async () => {
+  await document.fonts.ready;
+  const tile = document.querySelector('.card-hero');
+  const topic = tile.querySelector('.card-topic');
+  const title = tile.querySelector('.card-title');
+  for (let size = 112; size >= 64; size -= 2) {
+    tile.style.setProperty('--title-size', size + 'px');
+    const lines = Math.round(title.getBoundingClientRect().height / (size * 0.98));
+    const room = title.getBoundingClientRect().top - topic.getBoundingClientRect().bottom;
+    if (lines <= 3 && room >= 28 && tile.scrollHeight <= tile.clientHeight) break;
+  }
+  document.documentElement.dataset.fitted = getComputedStyle(tile).getPropertyValue('--title-size');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+/* App product pages and notices: Bounty, Multidex and Touché. Builds on site.css.
+
+   An app's own colour (--product) appears only on that app's pages. Through .tone-product it fills
+   the hero tile, the paid plan, the help tile, the calls to action and the title tiles of the
+   notices and Touché's guide, and it keeps its fill in both themes. Bounty's colour is its icon's own field, so the icon
+   sits straight on the tile, with white text. Touché's and Multidex's colours are bright: their
+   tiles take night text, and the primary action becomes a night pill with lime text. Their icons'
+   own fields (a dark green and a red) would clash with those fills, so the icons sit on white
+   plates, at icon size, and no interface colour is taken from them.
+   Everything else comes from the design system: neutral sheet tiles, navy dark tiles, the lime
+   primary action, the type scale, focus and the reading layout. */
+
+
+/* 1. The apps' colours --------------------------------------------------------------------- */
+
+.product-bounty { --product: #6458d7; --on-product: #ffffff; }
+.product-touche { --product: #18b877; }
+.product-multidex { --product: #58c2ff; }
+.product-touche, .product-multidex {
+    --on-product: var(--night);
+    --product-action: var(--night);
+    --product-on-action: var(--lime);
+    --product-action-edge: var(--night);
+}
+
+/* A white plate behind an icon whose field clashes with the app's colour. The image's corners
+   follow the plate's, less the padding; Multidex's image carries its own margin. */
+.product-plate { background: var(--white); }
+
+
+/* 2. Header: the app's icon and name, its own links and a way back to the portfolio ---------- */
+
+.product-header .brand { margin-right: 0; }
+.product-nav { margin-left: auto; }
+.product-nav a { white-space: nowrap; }
+.product-brand img { display: block; flex: none; width: 40px; height: 40px; border-radius: var(--radius-s); }
+.product-brand .product-plate { border-radius: 11px; }
+.product-touche .product-brand .product-plate { padding: 4px; }
+
+
+/* 3. Landing page: the hero ------------------------------------------------------------------ */
+
+.product-main { padding-top: var(--gap); }
+.product-hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap); }
+/* Touché has no example beside its hero, so the section is the tile. */
+.product-hero.bento-tile { display: flex; }
+.product-hero-copy { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.product-name { display: flex; align-items: center; gap: 14px; margin-bottom: var(--space-2); font: 800 var(--title-s)/1.1 var(--font-display); }
+.product-name img { display: block; flex: none; width: 56px; height: 56px; border-radius: 13px; }
+.product-name small { display: block; margin-top: 3px; font: 600 var(--text-small)/1.3 var(--font-sans); }
+.product-mark { order: -1; margin-bottom: var(--space-2); }
+.product-mark img { display: block; width: 72px; height: 72px; padding: 8px; border-radius: 20px; }
+.product-hero h1 { max-width: 13em; font: 800 var(--display-xl)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+.product-lede { max-width: 46ch; font-size: var(--text-lede); line-height: 1.5; }
+.product-actions { margin-top: var(--space-2); }
+/* Beside a taller example, the hero's content centres in its tile instead of leaving a gap. */
+.product-hero > .product-hero-copy { justify-content: center; }
+.product-note { max-width: 75ch; font-size: 16px; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.product-note + .product-note { margin-top: calc(var(--space-1) - var(--space-4)); }
+
+/* The worked example beside the hero: a navy tile, its figure white, its table on hairlines. */
+.product-example { margin: 0; gap: var(--space-4); }
+.product-example figcaption { font: 700 var(--text-label)/1.3 var(--font-sans); letter-spacing: 0.005em; }
+.product-example-total { display: grid; justify-items: start; gap: var(--space-2); container-type: inline-size; }
+.product-example-total span { font-size: var(--text-body); line-height: 1.4; }
+.product-example-total span:first-child { font: 700 var(--text-label)/1.3 var(--font-sans); letter-spacing: 0.005em; }
+.product-example-total strong {
+    color: var(--figure);
+    font: 800 min(var(--num-primary), 88cqi / var(--fit, 3.6))/0.88 var(--font-display);
+    letter-spacing: var(--track-figure);
+    font-variant-numeric: lining-nums;
+}
+.product-bounty .product-example-total strong { --fit: 2.62; }
+/* Multidex's example is a name rather than a number, so it tracks as a title. */
+.product-multidex .product-example-total strong { --fit: 3.55; letter-spacing: var(--track-title); }
+.product-example table { width: 100%; border-collapse: collapse; font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.product-example th, .product-example td { padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.product-example thead th { font: 700 var(--text-label)/1.3 var(--font-sans); }
+.product-example th:first-child { text-align: left; }
+.product-example th:not(:first-child), .product-example td { padding-left: 12px; text-align: right; }
+.product-example-result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; font-weight: 700; }
+.product-example-result strong {
+    color: var(--figure);
+    font: 800 var(--title-l)/1 var(--font-display); letter-spacing: var(--track-figure);
+    font-variant-numeric: lining-nums;
+}
+.product-example-note { font-size: 16px; line-height: 1.5; }
+
+
+/* 4. Landing page: sections ------------------------------------------------------------------ */
+
+.product-section { padding-top: clamp(56px, 7vw, 104px); }
+.product-section h2 { max-width: 16ch; font: 800 var(--display-l)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+/* A section's head sits on the canvas: the title, with its introduction beside it. */
+.product-section > h2, .product-section-intro:not(.bento-tile) { margin-bottom: clamp(20px, 2.6vw, 36px); }
+.product-section-intro:not(.bento-tile) {
+    display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: var(--space-3) var(--gap);
+}
+.product-section-intro:not(.bento-tile) > p { max-width: 50ch; padding-bottom: 6px; color: var(--ink-2); font-size: var(--text-lede); line-height: 1.5; }
+
+/* Feature tiles are peers, three to a row. Each tile is sized by what it holds, so tiles share a
+   row only with tiles like them, and longer content gets its own row or wider column instead of
+   leaving its neighbours half empty. */
+.product-grid, .product-plans { display: grid; gap: var(--gap); }
+.product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.product-grid h3 { font: 760 var(--title-m)/1.1 var(--font-display); letter-spacing: var(--track-title); }
+.product-grid p, .product-faq p { max-width: 56ch; font-size: var(--text-body); line-height: 1.5; }
+/* Questions: one sheet, the answers in two balanced columns, each question on a hairline. A grid
+   of question tiles would stretch every short answer to the height of its neighbour. */
+.product-faq { display: block; columns: 2 22rem; column-gap: var(--space-7); }
+.product-faq-item { display: grid; gap: var(--space-2); padding: var(--space-4) 0 var(--space-5); border-top: 1px solid var(--line); break-inside: avoid; }
+.product-faq h3 { font: 760 var(--title-s)/1.25 var(--font-display); letter-spacing: 0; }
+.product-faq a, .product-split-copy a:not(.product-link), .product-band-copy a:not(.product-link) { font-weight: 700; }
+
+/* Links that stand alone: bold, with room for the focus ring and a 44px target. */
+.product-link {
+    display: inline-flex; align-items: center; align-self: flex-start; min-height: 44px; margin-inline: -4px; padding-inline: 4px;
+    font-weight: 700;
+}
+
+/* Plans: the free plan on a sheet, the paid plan in the app's colour, a row each, so each tile is
+   as tall as its own plan however much the other holds. From 640px a plan sets its name and
+   summary beside what it includes; the paid plan's billing note and link follow its features. */
+.product-plans { grid-template-columns: minmax(0, 1fr); }
+.product-plan h3 { font: 800 var(--display-m)/1 var(--font-display); letter-spacing: var(--track-display); }
+.product-plan > p { max-width: 52ch; color: var(--fg-2); }
+.product-plan ul { display: grid; gap: 8px; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.product-plan li { position: relative; padding-left: 22px; }
+.product-plan li::before { content: ""; position: absolute; left: 3px; top: 0.58em; width: 8px; height: 8px; border-radius: 2px; background: currentColor; }
+.product-plan .product-plan-note { margin-top: var(--space-2); font-size: 16px; line-height: 1.5; }
+@media (min-width: 640px) {
+    .product-plan {
+        display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr;
+        align-content: start; gap: var(--space-3) var(--space-7);
+    }
+    .product-plan > h3 { grid-area: 1 / 1; }
+    .product-plan > p:not(.product-plan-note) { grid-area: 2 / 1; align-self: start; }
+    .product-plan > ul { grid-area: 1 / 2 / span 2; margin: 0; }
+    .product-plan > .product-plan-note { grid-area: 3 / 2; margin: 0; }
+    .product-plan > .product-link { grid-area: 4 / 2; }
+}
+
+/* Bounty's and Multidex's data sections: one navy tile, the title and introduction beside the
+   detail, so the title never sits alone in a tile of its own. */
+.product-band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-5) var(--space-7); }
+.product-band-head { display: grid; align-content: start; gap: var(--space-4); }
+.product-band-head > p { max-width: 40ch; font-size: var(--text-lede); line-height: 1.5; }
+.product-band-copy { display: grid; align-content: start; gap: var(--space-3); }
+.product-band-copy p { max-width: 62ch; }
+
+/* Two tiles side by side: Touché's plans pair the free plan's introduction with Touché Pro. */
+.product-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); }
+.product-split .product-section-intro > p { max-width: 46ch; font-size: var(--text-lede); line-height: 1.5; }
+.product-split-copy p { max-width: 60ch; }
+.product-split-copy h3 { font: 800 var(--display-m)/1 var(--font-display); letter-spacing: var(--track-display); }
+.product-split-copy .product-note { font-weight: 400; }
+/* Touché's plans: the free plan's introduction takes the wider column, Touché Pro the narrower. */
+@media (min-width: 1100px) {
+    .product-touche .product-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+/* Help: the app's colour beside its notices, one row each with a drawn arrow. */
+.product-help { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap); }
+.product-help-intro > p:not(.product-email-note) { max-width: 40ch; font-size: var(--text-lede); line-height: 1.5; }
+.product-help-intro .button { align-self: flex-start; margin-top: var(--space-2); }
+.product-help-intro .product-email-note { font-size: 16px; font-weight: 600; }
+.product-notices { display: grid; align-content: start; gap: 8px; }
+.product-notices a {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 64px; padding: 10px 22px 10px 24px; border-radius: var(--radius-m);
+    background: var(--sheet); color: var(--ink);
+    font: 760 var(--title-s)/1.2 var(--font-display); text-decoration: none;
+}
+.product-notices a::after {
+    content: ""; flex: none; width: 22px; height: 22px; background: currentColor;
+    -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat;
+}
+.product-notices a:hover > span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
+/* Touché's questions: one tile each, opening in place. */
+.product-questions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--gap); }
+.product-questions > h2 { grid-column: 1 / -1; margin-bottom: calc(clamp(20px, 2.6vw, 36px) - var(--gap)); }
+.product-questions details { --surface: var(--sheet); padding: 0 var(--tile-pad); border-radius: var(--radius-l); background: var(--sheet); }
+.product-questions summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 72px; padding: 14px 0; cursor: pointer; list-style: none;
+    font: 760 var(--title-s)/1.25 var(--font-display);
+}
+.product-questions summary::-webkit-details-marker { display: none; }
+/* A drawn plus that becomes a minus when the answer is open. */
+.product-questions summary::after {
+    content: ""; flex: none; width: 16px; height: 16px;
+    background:
+        linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat,
+        linear-gradient(currentColor 0 0) center / 2.5px 100% no-repeat;
+}
+.product-questions details[open] summary::after { background: linear-gradient(currentColor 0 0) center / 100% 2.5px no-repeat; }
+.product-questions summary:focus-visible { border-radius: var(--radius-s); }
+.product-questions details p { max-width: 64ch; padding-bottom: 22px; }
+.product-questions > .product-guide-link { grid-column: 1 / -1; margin-top: var(--space-2); color: var(--ink-2); }
+
+/* The closing call to action: the app's colour once more. */
+.product-closing {
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-6);
+    margin-top: clamp(56px, 7vw, 104px);
+}
+.product-closing h2 { max-width: 22ch; font: 800 var(--display-l)/0.95 var(--font-display); letter-spacing: var(--track-display); }
+
+
+/* 5. Notices (privacy, terms, subscriptions, support, deletion) ------------------------------ */
+
+/* The title tile takes the app's colour (.tone-product). Its meta panel holds two or three short
+   rows, so it sits at the top of its column instead of stretching to the tile's height. */
+.product-page .article-header > .article-meta { align-self: start; }
+.product-page .article-meta { overflow-wrap: anywhere; }
+.product-status {
+    margin-top: var(--gap); padding: var(--tile-pad);
+    border: 2px solid var(--ink); border-radius: var(--radius-l); background: var(--sheet);
+}
+/* On a product page the status opens the page, above the hero. */
+.product-main > .product-status { margin: 0 0 var(--gap); }
+.product-status strong { display: block; font: 760 var(--title-s)/1.2 var(--font-display); }
+.product-status p { max-width: 85ch; margin-top: 6px; color: var(--ink-2); }
+/* The app's five documents as pills, the open one marked like the current page in the header. */
+.product-document-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--gap); }
+.product-document-nav a {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border-radius: var(--radius-pill); background: var(--sheet); color: var(--ink-2);
+    font-size: var(--text-small); font-weight: 600; text-decoration: none;
+}
+.product-document-nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.product-document-nav a[aria-current="page"] { background: var(--signal-wash); color: var(--signal); }
+.product-document-nav a[aria-current="page"]::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* The email action on the support and deletion notices, in a well inside the reading column. */
+.product-contact { display: grid; justify-items: start; gap: 12px; padding: 22px 24px 24px; border-radius: var(--radius-m); background: var(--sunk); }
+.prose > .product-contact { margin-top: 2em; }
+.product-contact p { color: var(--ink-2); font-size: 16px; line-height: 1.55; }
+
+
+/* 6. Touché's guide: a title tile, the reading column and its contents beside it ------------ */
+
+/* The column beside the reading column holds the guide's contents (.toc, from site.css) and,
+   while the app is listed on Google Play, a call to action under them; the column sticks as one. */
+.product-guide-aside {
+    grid-column: 9 / span 4; grid-row: 1; display: grid; gap: var(--gap);
+    position: sticky; top: calc(var(--header-h) + var(--space-3));
+}
+.product-guide-aside > .toc { position: static; max-height: none; }
+.product-guide-cta { gap: var(--space-5); }
+.product-guide-cta h2 { font: 800 var(--title-l)/1.05 var(--font-display); letter-spacing: var(--track-title); }
+.product-guide-cta .button { align-self: flex-start; }
+
+
+/* 7. Footer: every app page links to its policies -------------------------------------------- */
+
+.product-footer { display: grid; justify-content: stretch; gap: 4px; }
+
+
+/* 8. Responsive ------------------------------------------------------------------------------ */
+
+@media (max-width: 1099px) {
+    .product-split, .product-help { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .product-band { grid-template-columns: minmax(0, 1fr); }
+    .product-band-head > p { max-width: 56ch; }
+}
+/* On a tablet the example goes under the hero, its figure beside its table. */
+@media (min-width: 861px) and (max-width: 1099px) {
+    .product-hero { grid-template-columns: minmax(0, 1fr); }
+    .product-example {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; column-gap: var(--space-7);
+        grid-template-areas: "caption table" "total table" "total result" "total note";
+    }
+    .product-example > figcaption { grid-area: caption; }
+    .product-example-total { grid-area: total; align-self: start; }
+    .product-example > table { grid-area: table; }
+    .product-example-result { grid-area: result; }
+    .product-example-note { grid-area: note; }
+}
+@media (max-width: 860px) {
+    .product-hero, .product-grid, .product-split, .product-help, .product-questions { grid-template-columns: minmax(0, 1fr); }
+    .product-section-intro:not(.bento-tile) { grid-template-columns: minmax(0, 1fr); }
+    .product-section-intro:not(.bento-tile) > p { padding-bottom: 0; }
+    .product-guide-aside { position: static; margin-top: var(--gap); }
+    .product-guide-aside:not(:has(.product-guide-cta)) { display: none; }
+}
+@media (max-width: 639px) {
+    .product-questions > h2 { margin-bottom: 0; }
+}
+@media (max-width: 560px) {
+    .product-header .header-inner { gap: 4px; }
+    .product-nav a { padding: 0 10px; }
+    .product-nav .product-owner { display: none; }
+}
+/* On narrow phones the app's name no longer fits beside its links and the theme toggle, so the
+   icon stands alone; the name stays as the link's accessible name. Long button labels wrap
+   inside their pill instead of running past the tile. */
+@media (max-width: 400px) {
+    .product-brand .brand-name {
+        display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+    }
+    .product-nav a { padding: 0 8px; }
+    .product-nav a[aria-current="page"]::before { content: none; }
+    .product-page .button { padding-block: 10px; white-space: normal; text-align: center; }
+    .product-contact { padding: 18px 18px 20px; }
+}
+/* On the narrowest phones the longest words of the hero and notice titles ("notifications",
+   "Subscription") would break mid-word at the display sizes' floors, so the titles step down. */
+@media (max-width: 359px) {
+    .product-hero h1 { font-size: 38px; }
+    .product-page .article-title { font-size: 36px; }
+}
+@media (forced-colors: active) {
+    .product-notices a, .product-questions details, .product-document-nav a, .product-contact, .product-status { border: 1px solid CanvasText; }
+    .product-notices a::after { forced-color-adjust: none; background: CanvasText; }
+}
+@media print {
+    .product-hero, .product-grid, .product-plans, .product-band, .product-split, .product-help, .product-questions { display: block; }
+    .product-faq { columns: auto; }
+    .product-hero > *, .product-grid > *, .product-plans > *, .product-band > *, .product-split > *, .product-help > *, .product-questions > * { margin-top: 12pt; }
+    .product-notices a, .product-questions details, .product-document-nav a { border: 1px solid #bbb; background: #fff; color: #000; }
+    .product-plate { border: 1px solid #bbb; }
+}
